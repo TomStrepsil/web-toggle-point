@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - use the renamed `web-toggle-point-*` packages
+- updated to v16 of [Next.js](https://nextjs.org/)
+  - use the `--webpack` flag, since [Turbopack](https://nextjs.org/docs/app/api-reference/turbopack) is now the default and does not support webpack plugins
+  - lint with `eslint`, since `next lint` has been removed
+- updated [Playwright](https://playwright.dev/) to 1.66
 
 ### Fixed
 
