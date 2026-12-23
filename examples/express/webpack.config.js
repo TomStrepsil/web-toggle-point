@@ -1,6 +1,6 @@
 import { resolve, basename, dirname, posix } from "path";
 import externals from "webpack-node-externals";
-import { TogglePointInjection } from "web-toggle-point-webpack/plugins";
+import { TogglePointInjection } from "@web-toggle-point/webpack/plugins";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import { fileURLToPath } from "url";
 import parallelFolderConventionPointCutConfig from "./src/routes/parallel-folder-convention/toggle-plumbing/pointCutConfig.js";

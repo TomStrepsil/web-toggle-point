@@ -1,4 +1,4 @@
-# web-toggle-point-ssr
+# @web-toggle-point/ssr
 
 > Previously published as `@asos/web-toggle-point-ssr`. To move over, swap the dependency and update any imports (or configuration) that mention the old name.
 

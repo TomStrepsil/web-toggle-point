@@ -2,7 +2,7 @@ const generatePointCut = ({ pointCuts, joinPointPath }) => {
   const pointCutName = joinPointPath.slice(1);
   const {
     togglePointModule,
-    toggleHandler = "web-toggle-point-webpack/pathSegmentToggleHandler"
+    toggleHandler = "@web-toggle-point/webpack/pathSegmentToggleHandler"
   } = pointCuts.find(({ name }) => name === pointCutName);
 
   return `import togglePoint from "${togglePointModule}";

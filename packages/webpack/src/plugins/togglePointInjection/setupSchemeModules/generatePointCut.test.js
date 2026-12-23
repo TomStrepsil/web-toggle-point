@@ -47,7 +47,7 @@ describe("generatePointCut", () => {
 
     it("should return a script that imports the default toggle handler (a path segment toggle handler)", () => {
       expect(result).toMatch(
-        `import handler from "web-toggle-point-webpack/pathSegmentToggleHandler";`
+        `import handler from "@web-toggle-point/webpack/pathSegmentToggleHandler";`
       );
     });
 

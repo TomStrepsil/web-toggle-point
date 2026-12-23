@@ -20,10 +20,10 @@
     "lint:docs": "eslint *.md --flag v10_config_lookup_from_file"
   },
   "dependencies": {
-    "web-toggle-point-features": "file:../../packages/features",
-    "web-toggle-point-react-pointcuts": "file:../../packages/react-pointcuts",
-    "web-toggle-point-ssr": "file:../../packages/ssr",
-    "web-toggle-point-webpack": "file:../../packages/webpack",
+    "@web-toggle-point/features": "file:../../packages/features",
+    "@web-toggle-point/react-pointcuts": "file:../../packages/react-pointcuts",
+    "@web-toggle-point/ssr": "file:../../packages/ssr",
+    "@web-toggle-point/webpack": "file:../../packages/webpack",
     "@reduxjs/toolkit": "^2.8.2",
     "cross-env": "^7.0.3",
     "express": "^4.17.1",
