@@ -16,7 +16,7 @@ jobs:
       pages: write
     steps:
       - name: Checkout git folder
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: |
             .git/**
@@ -27,7 +27,7 @@ jobs:
         shell: bash
   
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
         uses: ./.github/actions/setup-node
@@ -36,9 +36,9 @@ jobs:
         run: npm run docs
 
       - name: Pack
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs/html/
 
       - name: Deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

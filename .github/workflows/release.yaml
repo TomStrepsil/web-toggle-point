@@ -24,7 +24,7 @@ jobs:
     name: 🗂️ Identify Publishable Packages
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: |
             **/package.json
@@ -45,7 +45,7 @@ jobs:
     name: ${{ format('🏷️ Version "{0}" Package', matrix.package.shortName) }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: |
             ${{ matrix.package.location }}
@@ -77,7 +77,7 @@ jobs:
 
       - name: Upload updated package.json to artifact
         if: steps.pre-release-version.outcome == 'success'
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ format('{0}-{1}', env.PACKAGE_ARTIFACT, matrix.package.shortName) }}
           path: |
@@ -96,7 +96,7 @@ jobs:
 
       - name: Upload to publish matrix
         if: steps.artifact-json.outcome == 'success'
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ format('{0}-{1}', env.UPDATED_MATRIX_ARTIFACT, matrix.package.shortName) }}
           path: |
@@ -111,7 +111,7 @@ jobs:
       matrix: ${{ steps.updatedPackages.outputs.packageArray }}
     name: 👨‍🍳 Prepare Publishing Matrix
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           pattern: ${{ env.UPDATED_MATRIX_ARTIFACT }}-*
           merge-multiple: true
@@ -127,7 +127,7 @@ jobs:
 
       - name: Set failure output
         if: steps.check-for-an-update.outcome == 'failure'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: core.setFailed('No packages to publish')
 
@@ -142,7 +142,7 @@ jobs:
     name: 🏗️ Reify Package Versions
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: |
             **/package.json
@@ -151,7 +151,7 @@ jobs:
             .github/**
           sparse-checkout-cone-mode: false
 
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           pattern: ${{ env.PACKAGE_ARTIFACT }}-*
           merge-multiple: true
@@ -175,7 +175,7 @@ jobs:
         shell: bash
 
       - name: Upload (potentially reified) package.jsons to artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PACKAGE_ARTIFACT }}
           path: ${{ steps.createPathArray.outputs.pathArray }}
@@ -191,7 +191,7 @@ jobs:
     name: ${{ format('📤 Publish "{0}" Package', matrix.package.shortName) }}
     steps:
       - name: Checkout git folder
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: |
             .git/**
@@ -202,9 +202,9 @@ jobs:
         shell: bash
 
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ env.PACKAGE_ARTIFACT }}
 
