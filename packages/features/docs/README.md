@@ -1,4 +1,6 @@
-# @asos/web-toggle-point-features
+# web-toggle-point-features
+
+> Previously published as `@asos/web-toggle-point-features`. To move over, swap the dependency and update any imports (or configuration) that mention the old name.
 
 This package provides utility modules for managing features state in applications.
 
@@ -8,7 +10,7 @@ A store should be chosen based on the requirement for global or partitioned stat
 
 ## Usage
 
-See: [JSDoc output](https://asos.github.io/web-toggle-point/module-web-toggle-point-features.html)
+See: [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-toggle-point-features.html)
 
 ## Exports
 

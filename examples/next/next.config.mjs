@@ -1,6 +1,6 @@
 import createMDX from "@next/mdx";
 import remarkGfm from "remark-gfm";
-import { TogglePointInjection } from "@asos/web-toggle-point-webpack/plugins";
+import { TogglePointInjection } from "web-toggle-point-webpack/plugins";
 import experimentPointCutConfig from "./src/app/fixtures/experiments/__pointCutConfig.js";
 import contentManagementPointCutConfig from "./src/app/fixtures/content-management/__pointCutConfig.js";
 import webpackNormalModule from "next/dist/compiled/webpack/NormalModule.js";

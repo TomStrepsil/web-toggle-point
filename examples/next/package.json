@@ -1,6 +1,6 @@
 {
   "name": "web-toggle-point-next-example",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,9 +17,9 @@
     "lint:docs": "eslint **/*.mdx"
   },
   "dependencies": {
-    "@asos/web-toggle-point-features": "file:../../packages/features",
-    "@asos/web-toggle-point-react-pointcuts": "file:../../packages/react-pointcuts",
-    "@asos/web-toggle-point-webpack": "file:../../packages/webpack",
+    "web-toggle-point-features": "file:../../packages/features",
+    "web-toggle-point-react-pointcuts": "file:../../packages/react-pointcuts",
+    "web-toggle-point-webpack": "file:../../packages/webpack",
     "@mdx-js/loader": "^3.1.0",
     "@mdx-js/react": "^3.1.0",
     "@next/mdx": "^15.0.3",

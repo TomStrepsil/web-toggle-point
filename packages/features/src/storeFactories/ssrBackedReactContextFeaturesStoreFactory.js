@@ -1,4 +1,4 @@
-import { withJsonIsomorphism } from "@asos/web-toggle-point-ssr";
+import { withJsonIsomorphism } from "web-toggle-point-ssr";
 import reactContextFeaturesStoreFactory from "./reactContextFeaturesStoreFactory";
 
 /**

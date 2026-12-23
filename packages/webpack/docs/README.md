@@ -1,4 +1,6 @@
-# @asos/web-toggle-point-webpack
+# web-toggle-point-webpack
+
+> Previously published as `@asos/web-toggle-point-webpack`. To move over, swap the dependency and update any imports (or configuration) that mention the old name.
 
 This package provides a [webpack plugin](https://webpack.js.org/concepts/plugins/) that's designed to identify [join points](https://en.wikipedia.org/wiki/Join_point) during a build process based on a configurable filesystem convention, then re-direct requests to those modules to a proxy.  The proxy makes a decision at runtime, based on some context, to either enact the original module, or a variant.
 
@@ -20,7 +22,7 @@ The join points are configured using a [glob](https://en.wikipedia.org/wiki/Glob
 
 ### Configuration
 
-See [JSDoc output](https://asos.github.io/web-toggle-point/module-web-toggle-point-webpack.html)
+See [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-toggle-point-webpack.html)
 
 Different code paths may have different toggling needs, and may want a toggle point applied in differing ways. Independent point cuts should be configured for each different:
 
@@ -95,13 +97,13 @@ If not supplied, a default `glob` of `/**/__variants__/*/*/!(*.test).{js,jsx,ts,
 
 [^2]: This is done for efficiency, since the assumption is that a small proportion of modules are variations, so the plugin just seeks these out at the start of the compilation, then identifies suitable candidates for base/default module based on them.
 
-[^3]: The double underscore aligns with a convention from jest (that used `__mocks__`) and supports natively opting-out of the filesystem conventions used by popular filesystem routing frameworks [Next.js](https://nextjs.org/) and [Remix](https://remix.run/) (rollup/vite version of this plugin to be made available in [Issue #7](https://github.com/ASOS/web-toggle-point/issues/7))
+[^3]: The double underscore aligns with a convention from jest (that used `__mocks__`) and supports natively opting-out of the filesystem conventions used by popular filesystem routing frameworks [Next.js](https://nextjs.org/) and [Remix](https://remix.run/) (rollup/vite version of this plugin to be made available in [Issue #7](https://github.com/TomStrepsil/web-toggle-point/issues/7))
 
 #### _`toggleHandler`_
 
 This module unpicks a `variantPathMap` (a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) of full paths to [module namespace objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import#module_namespace_object)) produced by enacting the configured `variantGlobs` and converts it into a form suitable for the configured `togglePoint`.
 
-If not supplied, a default handler (`@asos/web-toggle-point-webpack/pathSegmentToggleHandler`) is used, compatible with the default `variantGlobs`, that converts the matched paths into a tree data structure held in a `Map`, with each path segment as a node in the tree, and the variant modules as the leaf nodes.
+If not supplied, a default handler (`web-toggle-point-webpack/pathSegmentToggleHandler`) is used, compatible with the default `variantGlobs`, that converts the matched paths into a tree data structure held in a `Map`, with each path segment as a node in the tree, and the variant modules as the leaf nodes.
 
 #### _`joinPointResolver`_
 

@@ -5,14 +5,14 @@
 A library providing a means to toggle or branch web application code.
 </p>
 <p align="center">
-   <img src="https://github.com/ASOS/web-toggle-point/workflows/Pull Request Checks/badge.svg" alt="Current test status" />
+   <img src="https://github.com/TomStrepsil/web-toggle-point/workflows/Pull Request Checks/badge.svg" alt="Current test status" />
    <a href="http://makeapullrequest.com"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs are welcome" /></a>
-   <a href="https://github.com/ASOS/web-toggle-point/issues/"><img src="https://img.shields.io/github/issues/ASOS/web-toggle-point" alt="toggle point issues" /></a>
-   <a href="https://github.com/ASOS/web-toggle-point/discussions/"><img src="https://img.shields.io/github/discussions/ASOS/web-toggle-point" alt="toggle point discussions" /></a>
-   <img src="https://img.shields.io/github/stars/ASOS/web-toggle-point" alt="toggle point stars" />
-   <img src="https://img.shields.io/github/forks/ASOS/web-toggle-point" alt="toggle point forks" />
-   <img src="https://img.shields.io/github/license/ASOS/web-toggle-point" alt="toggle point license" />
-   <a href="https://github.com/ASOS/web-toggle-point/graphs/commit-activity"><img src="https://img.shields.io/badge/Maintained%3F-yes-green.svg" alt="toggle point is maintained" /></a>
+   <a href="https://github.com/TomStrepsil/web-toggle-point/issues/"><img src="https://img.shields.io/github/issues/TomStrepsil/web-toggle-point" alt="toggle point issues" /></a>
+   <a href="https://github.com/TomStrepsil/web-toggle-point/discussions/"><img src="https://img.shields.io/github/discussions/TomStrepsil/web-toggle-point" alt="toggle point discussions" /></a>
+   <img src="https://img.shields.io/github/stars/TomStrepsil/web-toggle-point" alt="toggle point stars" />
+   <img src="https://img.shields.io/github/forks/TomStrepsil/web-toggle-point" alt="toggle point forks" />
+   <img src="https://img.shields.io/github/license/TomStrepsil/web-toggle-point" alt="toggle point license" />
+   <a href="https://github.com/TomStrepsil/web-toggle-point/graphs/commit-activity"><img src="https://img.shields.io/badge/Maintained%3F-yes-green.svg" alt="toggle point is maintained" /></a>
 </p>
 
 ---
@@ -64,19 +64,22 @@ Then:
    - For a [React](https://react.dev/) application, the `withTogglePointFactory` or `withToggledHookFactory` from the [`react pointcuts package`](../packages/react-pointcuts/docs/README.md) can be used, to construct one.
     - Again, use [the examples](../examples/README.md) as a guide.
 
-[^2]: Currently, only webpack is supported.  See [Issue #7](https://github.com/ASOS/web-toggle-point/issues/7) for plans to introduce a Rollup / Vite equivalent.
+[^2]: Currently, only webpack is supported.  See [Issue #7](https://github.com/TomStrepsil/web-toggle-point/issues/7) for plans to introduce a Rollup / Vite equivalent.
 
 ## 📦 Packages
 
 This repository is made up of four packages:
 
-1. [@asos/web-toggle-point-features](../packages/features/docs/README.md) - Stores for holding feature toggle state.
+1. [web-toggle-point-features](../packages/features/docs/README.md) - Stores for holding feature toggle state.
 
-2. [@asos/web-toggle-point-react-pointcuts](../packages/react-pointcuts/docs/README.md) - React application code for varying a [component](https://reactjs.org/docs/react-component.html) or [hook](https://reactjs.org/docs/hooks-intro.html), based on a given feature toggle state.
+2. [web-toggle-point-react-pointcuts](../packages/react-pointcuts/docs/README.md) - React application code for varying a [component](https://reactjs.org/docs/react-component.html) or [hook](https://reactjs.org/docs/hooks-intro.html), based on a given feature toggle state.
 
-3. [@asos/web-toggle-point-ssr](../packages/ssr/docs/README.md) - Code for serializing [JSON](https://www.json.org/) as part of a server rendering process, to be deserialized in client code into an appropriate feature toggle state store. Includes additional React-specific exports, for use in React applications.
+3. [web-toggle-point-ssr](../packages/ssr/docs/README.md) - Code for serializing [JSON](https://www.json.org/) as part of a server rendering process, to be deserialized in client code into an appropriate feature toggle state store. Includes additional React-specific exports, for use in React applications.
 
-4. [@asos/web-toggle-point-webpack](../packages/webpack/docs/README.md) - Detection and insertion of toggle point code during a [webpack](https://webpack.js.org/) build process.
+4. [web-toggle-point-webpack](../packages/webpack/docs/README.md) - Detection and insertion of toggle point code during a [webpack](https://webpack.js.org/) build process.
+
+> [!NOTE]
+> These were previously published with an `@asos/` prefix, from [the original repository](https://github.com/ASOS/web-toggle-point). To move over, swap the dependencies and update any imports (or configuration) that mention the old names.
 
 ### 🎁 Examples
 
@@ -84,8 +87,8 @@ Please see separate [examples documentation](../examples/README.md).
 
 ### 🔜 Future Plans
 
-Please see [discussions](https://github.com/ASOS/web-toggle-point/discussions) and [issues](https://github.com/ASOS/web-toggle-point/issues), and please consider [contributing](./CONTRIBUTING.md)!
+Please see [discussions](https://github.com/TomStrepsil/web-toggle-point/discussions) and [issues](https://github.com/TomStrepsil/web-toggle-point/issues), and please consider [contributing](./CONTRIBUTING.md)!
 
 ### 🔗 Links
 
-- [Developer Documentation](https://asos.github.io/web-toggle-point/)
+- [Developer Documentation](https://tomstrepsil.github.io/web-toggle-point/)

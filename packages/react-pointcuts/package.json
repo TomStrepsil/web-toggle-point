@@ -1,7 +1,7 @@
 {
-  "name": "@asos/web-toggle-point-react-pointcuts",
+  "name": "web-toggle-point-react-pointcuts",
   "description": "react pointcut code",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "license": "MIT",
   "type": "module",
   "main": "./lib/main.es5.cjs",
@@ -23,13 +23,13 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/asos/web-toggle-point.git",
+    "url": "git+https://github.com/TomStrepsil/web-toggle-point.git",
     "directory": "packages/react-pointcuts"
   },
   "bugs": {
-    "url": "https://github.com/asos/web-toggle-point/issues"
+    "url": "https://github.com/TomStrepsil/web-toggle-point/issues"
   },
-  "homepage": "https://github.com/asos/web-toggle-point/tree/main/packages/react-pointcuts",
+  "homepage": "https://github.com/TomStrepsil/web-toggle-point/tree/main/packages/react-pointcuts",
   "directories": {
     "doc": "docs"
   },
@@ -73,8 +73,8 @@
     "transform-markdown-links": "^2.1.0"
   },
   "peerDependencies": {
-    "@asos/web-toggle-point-features": "file:../features",
-    "@asos/web-toggle-point-webpack": "file:../webpack",
+    "web-toggle-point-features": "file:../features",
+    "web-toggle-point-webpack": "file:../webpack",
     "prop-types": "^15.7.2",
     "react": ">=17"
   }

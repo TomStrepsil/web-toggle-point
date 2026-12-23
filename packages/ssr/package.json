@@ -1,7 +1,7 @@
 {
-  "name": "@asos/web-toggle-point-ssr",
+  "name": "web-toggle-point-ssr",
   "description": "toggle point server side rendering code",
-  "version": "0.2.7",
+  "version": "0.3.0",
   "license": "MIT",
   "type": "module",
   "main": "./lib/main.es5.cjs",
@@ -25,13 +25,13 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/asos/web-toggle-point.git",
+    "url": "git+https://github.com/TomStrepsil/web-toggle-point.git",
     "directory": "packages/ssr"
   },
   "bugs": {
-    "url": "https://github.com/asos/web-toggle-point/issues"
+    "url": "https://github.com/TomStrepsil/web-toggle-point/issues"
   },
-  "homepage": "https://github.com/asos/web-toggle-point/tree/main/packages/ssr",
+  "homepage": "https://github.com/TomStrepsil/web-toggle-point/tree/main/packages/ssr",
   "directories": {
     "doc": "docs"
   },

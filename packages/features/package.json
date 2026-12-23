@@ -1,7 +1,7 @@
 {
-  "name": "@asos/web-toggle-point-features",
+  "name": "web-toggle-point-features",
   "description": "toggle point features code, used to store toggle state",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "license": "MIT",
   "type": "module",
   "main": "./lib/global.js",
@@ -27,13 +27,13 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/asos/web-toggle-point.git",
+    "url": "git+https://github.com/TomStrepsil/web-toggle-point.git",
     "directory": "packages/features"
   },
   "bugs": {
-    "url": "https://github.com/asos/web-toggle-point/issues"
+    "url": "https://github.com/TomStrepsil/web-toggle-point/issues"
   },
-  "homepage": "https://github.com/asos/web-toggle-point/tree/main/packages/features",
+  "homepage": "https://github.com/TomStrepsil/web-toggle-point/tree/main/packages/features",
   "directories": {
     "doc": "docs"
   },
@@ -84,12 +84,12 @@
     "transform-markdown-links": "^2.1.0"
   },
   "peerDependencies": {
-    "@asos/web-toggle-point-ssr": "file:../ssr",
+    "web-toggle-point-ssr": "file:../ssr",
     "prop-types": "^15.7.2",
     "react": ">=17"
   },
   "peerDependenciesMeta": {
-    "@asos/web-toggle-point-ssr": {
+    "web-toggle-point-ssr": {
       "optional": true
     },
     "prop-types": {

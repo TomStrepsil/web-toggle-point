@@ -1,6 +1,6 @@
 {
   "name": "web-toggle-point-serve-example",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "type": "module",
   "private": true,
   "scripts": {
@@ -15,8 +15,8 @@
     "lint:docs": "eslint *.md --flag v10_config_lookup_from_file"
   },
   "dependencies": {
-    "@asos/web-toggle-point-webpack": "file:../../packages/webpack",
-    "@asos/web-toggle-point-features": "file:../../packages/features",
+    "web-toggle-point-webpack": "file:../../packages/webpack",
+    "web-toggle-point-features": "file:../../packages/features",
     "serve": "^14.2.4"
   },
   "devDependencies": {
