@@ -2,7 +2,7 @@
 
 > Previously published as `@asos/web-toggle-point-react-pointcuts`. To move over, swap the dependency and update any imports (or configuration) that mention the old name.
 
-This package provides react application pointcut code, acting as a target toggle point injected by [`web-toggle-point-webpack/plugin`](../../webpack/docs/README.md)
+This package provides react application pointcut code, acting as a target toggle point injected by [`web-toggle-point-webpack/plugins`](../../webpack/docs/README.md)
 
 It contains the following exports:
 
