@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **BREAKING**: renamed package from `@asos/web-toggle-point-react-pointcuts` to `web-toggle-point-react-pointcuts`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
 
+### Fixed
+
+- corrected the import path of the webpack plugin in the documentation
+
 ## [0.5.1] - 2025-11-14
 
 ### Fixed
