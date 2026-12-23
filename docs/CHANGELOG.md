@@ -21,6 +21,10 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 - continue independently of [the original repository](https://github.com/ASOS/web-toggle-point), with packages published without the `@asos` scope
 - repository, issue and documentation links, and code ownership, to point to [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
 
+### Fixed
+
+- pin the automation tests to `ubuntu-24.04`, since `ubuntu-latest` has moved to a version unsupported by the installed [Playwright](https://playwright.dev/)
+
 ## [0.13.1] - 2025-11-14
 
 ### Changed
