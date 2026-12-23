@@ -1,4 +1,4 @@
-import { withTogglePointFactory } from "@asos/web-toggle-point-react-pointcuts";
+import { withTogglePointFactory } from "web-toggle-point-react-pointcuts";
 import { useFeatures as getActiveFeatures } from "../featuresStore";
 
 const togglePoint = withTogglePointFactory({

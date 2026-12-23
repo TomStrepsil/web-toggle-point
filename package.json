@@ -1,8 +1,8 @@
 {
-  "name": "@asos/web-toggle-point",
-  "version": "0.13.1",
-  "repository": "git@github.com:asos/web-toggle-point.git",
-  "homepage": "https://asos.github.io/web-toggle-point/",
+  "name": "web-toggle-point",
+  "version": "0.14.0",
+  "repository": "git@github.com:TomStrepsil/web-toggle-point.git",
+  "homepage": "https://tomstrepsil.github.io/web-toggle-point/",
   "license": "MIT",
   "private": true,
   "engines": {
