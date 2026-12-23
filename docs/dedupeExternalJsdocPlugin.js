@@ -21,7 +21,7 @@ exports.defineTags = function (dictionary) {
 const seen = new Map();
 exports.handlers = {
   jsdocCommentFound: function (e) {
-    if (e.filename.endsWith("external.js")) {
+    if (e.filename.endsWith("external.ts")) {
       const match = e.comment.match(/(?:[\s\S]*@typedef \{.+\} (?<typedef>.+))?[\s\S]+external:(?<external>\S+)/);
       if (match) {
         const symbol = match.groups.typedef || match.groups.external;

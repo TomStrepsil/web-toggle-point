@@ -5,8 +5,10 @@ import external from "rollup-plugin-auto-external";
 import commonjs from "@rollup/plugin-commonjs";
 import keepExternalComments from "./keepExternalComments.mjs";
 
+const extensions = [".mjs", ".js", ".ts", ".tsx"];
+
 export default {
-  input: "./src/index.js",
+  input: "./src/index.ts",
   output: [
     {
       file: pkg.exports.import,
@@ -24,10 +26,12 @@ export default {
     keepExternalComments,
     babel({
       exclude: [/node_modules/],
-      babelHelpers: "bundled"
+      babelHelpers: "bundled",
+      extensions
     }),
     resolve({
-      preferBuiltins: true
+      preferBuiltins: true,
+      extensions: [...extensions, ".json", ".node"]
     }),
     commonjs(),
     external()

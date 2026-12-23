@@ -5,6 +5,8 @@ import commonjs from "@rollup/plugin-commonjs";
 import keepExternalComments from "./keepExternalComments.js";
 import { readdir } from "node:fs/promises";
 
+const extensions = [".mjs", ".js", ".ts", ".tsx"];
+
 const input = (await readdir("./src/storeFactories"))
   .filter((file) => !file.endsWith(".test.js"))
   .map((factory) => `./src/storeFactories/${factory}`);
@@ -30,10 +32,12 @@ export default {
     keepExternalComments,
     babel({
       exclude: /node_modules/,
-      babelHelpers: "bundled"
+      babelHelpers: "bundled",
+      extensions
     }),
     resolve({
-      preferBuiltins: true
+      preferBuiltins: true,
+      extensions: [...extensions, ".json", ".node"]
     }),
     commonjs(),
     external()

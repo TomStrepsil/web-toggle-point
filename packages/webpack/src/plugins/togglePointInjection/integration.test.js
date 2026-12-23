@@ -1,5 +1,5 @@
 import { build } from "webpack-test-utils";
-import { readFile } from "fs/promises";
+import { transformFileAsync } from "@babel/core";
 import { posix } from "path";
 import TogglePointInjection from "./index.js";
 import { PLUGIN_NAME } from "./constants.js";
@@ -32,17 +32,22 @@ describe("togglePointInjection", () => {
 
   beforeEach(async () => {
     fileSystem = {
-      "node_modules/@web-toggle-point/webpack/pathSegmentToggleHandler":
-        await readFile(
+      "node_modules/@web-toggle-point/webpack/pathSegmentToggleHandler": (
+        await transformFileAsync(
           posix.resolve(
             __dirname,
             "..",
             "..",
             "toggleHandlers",
-            "pathSegmentToggleHandler.js"
+            "pathSegmentToggleHandler.ts"
           ),
-          "utf8"
+          {
+            babelrc: false,
+            configFile: false,
+            presets: ["@babel/preset-typescript"]
+          }
         )
+      ).code
     };
   });
 

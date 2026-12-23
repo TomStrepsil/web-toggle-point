@@ -7,10 +7,16 @@
   "main": "./lib/main.cjs",
   "exports": {
     "./plugins": {
+      "types": {
+        "import": "./lib/main.d.ts"
+      },
       "import": "./lib/main.js",
       "require": "./lib/main.cjs"
     },
-    "./pathSegmentToggleHandler": "./lib/pathSegmentToggleHandler.js"
+    "./pathSegmentToggleHandler": {
+      "types": "./lib/pathSegmentToggleHandler.d.ts",
+      "default": "./lib/pathSegmentToggleHandler.js"
+    }
   },
   "keywords": [
     "toggle point",
@@ -37,7 +43,7 @@
     "postpublish": "shx rm ./README.md LICENSE",
     "clean": "rimraf ./lib",
     "docs": "rimraf ./docs/**/*.html && jsdoc -c ../jsdoc.conf.js",
-    "lint": "eslint build src docs --flag v10_config_lookup_from_file",
+    "lint": "tsc && eslint build src docs --flag v10_config_lookup_from_file",
     "lint:fix": "npm run lint -- --fix",
     "test": "jest"
   },
@@ -45,6 +51,8 @@
     "fast-glob": "^3.2.12"
   },
   "devDependencies": {
+    "@babel/core": "^7.23.2",
+    "@babel/preset-typescript": "^7.27.1",
     "@rollup/plugin-babel": "^6.0.2",
     "@rollup/plugin-commonjs": "^25.0.4",
     "@rollup/plugin-json": "^6.1.0",
@@ -57,13 +65,13 @@
     "memfs": "^4.15.0",
     "rimraf": "^6.0.1",
     "rollup-plugin-auto-external": "^2.0.0",
-    "rollup-plugin-copy": "^3.5.0",
+    "rollup-plugin-dts": "^6.5.1",
     "schema-utils": "^4.2.0",
+    "shx": "^0.4.0",
+    "transform-markdown-links": "^2.1.0",
     "webpack": "^5.88.2",
     "webpack-cli": "^4.10.0",
-    "webpack-test-utils": "^2.1.0",
-    "shx": "^0.4.0",
-    "transform-markdown-links": "^2.1.0"
+    "webpack-test-utils": "^2.1.0"
   },
   "peerDependencies": {
     "webpack": ">=5.70"
