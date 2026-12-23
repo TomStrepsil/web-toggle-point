@@ -70,16 +70,16 @@ Then:
 
 This repository is made up of four packages:
 
-1. [web-toggle-point-features](../packages/features/docs/README.md) - Stores for holding feature toggle state.
+1. [@web-toggle-point/features](../packages/features/docs/README.md) - Stores for holding feature toggle state.
 
-2. [web-toggle-point-react-pointcuts](../packages/react-pointcuts/docs/README.md) - React application code for varying a [component](https://reactjs.org/docs/react-component.html) or [hook](https://reactjs.org/docs/hooks-intro.html), based on a given feature toggle state.
+2. [@web-toggle-point/react-pointcuts](../packages/react-pointcuts/docs/README.md) - React application code for varying a [component](https://reactjs.org/docs/react-component.html) or [hook](https://reactjs.org/docs/hooks-intro.html), based on a given feature toggle state.
 
-3. [web-toggle-point-ssr](../packages/ssr/docs/README.md) - Code for serializing [JSON](https://www.json.org/) as part of a server rendering process, to be deserialized in client code into an appropriate feature toggle state store. Includes additional React-specific exports, for use in React applications.
+3. [@web-toggle-point/ssr](../packages/ssr/docs/README.md) - Code for serializing [JSON](https://www.json.org/) as part of a server rendering process, to be deserialized in client code into an appropriate feature toggle state store. Includes additional React-specific exports, for use in React applications.
 
-4. [web-toggle-point-webpack](../packages/webpack/docs/README.md) - Detection and insertion of toggle point code during a [webpack](https://webpack.js.org/) build process.
+4. [@web-toggle-point/webpack](../packages/webpack/docs/README.md) - Detection and insertion of toggle point code during a [webpack](https://webpack.js.org/) build process.
 
 > [!NOTE]
-> These were previously published with an `@asos/` prefix, from [the original repository](https://github.com/ASOS/web-toggle-point). To move over, swap the dependencies and update any imports (or configuration) that mention the old names.
+> These were previously published as `@asos/web-toggle-point-*`, from [the original repository](https://github.com/ASOS/web-toggle-point). To move over, swap the dependencies and update any imports (or configuration) that mention the old names.
 
 ### 🎁 Examples
 

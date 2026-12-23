@@ -1,4 +1,4 @@
-import { withTogglePointFactory } from "web-toggle-point-react-pointcuts";
+import { withTogglePointFactory } from "@web-toggle-point/react-pointcuts";
 import featuresStore from "./featuresStore.js";
 
 const { getFeatures: getActiveFeatures } = featuresStore;

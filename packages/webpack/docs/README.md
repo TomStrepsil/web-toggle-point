@@ -1,4 +1,4 @@
-# web-toggle-point-webpack
+# @web-toggle-point/webpack
 
 > Previously published as `@asos/web-toggle-point-webpack`. To move over, swap the dependency and update any imports (or configuration) that mention the old name.
 
@@ -103,7 +103,7 @@ If not supplied, a default `glob` of `/**/__variants__/*/*/!(*.test).{js,jsx,ts,
 
 This module unpicks a `variantPathMap` (a [`Map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) of full paths to [module namespace objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import#module_namespace_object)) produced by enacting the configured `variantGlobs` and converts it into a form suitable for the configured `togglePoint`.
 
-If not supplied, a default handler (`web-toggle-point-webpack/pathSegmentToggleHandler`) is used, compatible with the default `variantGlobs`, that converts the matched paths into a tree data structure held in a `Map`, with each path segment as a node in the tree, and the variant modules as the leaf nodes.
+If not supplied, a default handler (`@web-toggle-point/webpack/pathSegmentToggleHandler`) is used, compatible with the default `variantGlobs`, that converts the matched paths into a tree data structure held in a `Map`, with each path segment as a node in the tree, and the variant modules as the leaf nodes.
 
 #### _`joinPointResolver`_
 

@@ -4,7 +4,7 @@ import audience from "./src/fixtures/audience/__pointCutConfig.js";
 import config from "./src/fixtures/config/__pointCutConfig.js";
 import translation from "./src/fixtures/translation/__pointCutConfig.js";
 import event from "./src/fixtures/event/__pointCutConfig.js";
-import { TogglePointInjection } from "web-toggle-point-webpack/plugins";
+import { TogglePointInjection } from "@web-toggle-point/webpack/plugins";
 import { fileURLToPath } from "url";
 
 export default {

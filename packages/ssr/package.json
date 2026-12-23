@@ -1,5 +1,5 @@
 {
-  "name": "web-toggle-point-ssr",
+  "name": "@web-toggle-point/ssr",
   "description": "toggle point server side rendering code",
   "version": "0.3.0",
   "license": "MIT",

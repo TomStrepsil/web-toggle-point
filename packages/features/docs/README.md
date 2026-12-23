@@ -1,4 +1,4 @@
-# web-toggle-point-features
+# @web-toggle-point/features
 
 > Previously published as `@asos/web-toggle-point-features`. To move over, swap the dependency and update any imports (or configuration) that mention the old name.
 
