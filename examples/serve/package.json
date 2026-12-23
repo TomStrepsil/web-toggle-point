@@ -28,6 +28,6 @@
     "webpack-node-externals": "^3.0.0"
   },
   "peerDependencies": {
-    "@playwright/test": "^1.56.0"
+    "@playwright/test": "^1.66.1"
   }
 }

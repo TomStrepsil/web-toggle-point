@@ -58,8 +58,7 @@ jobs:
       fail-fast: false
       matrix:
         type: ["next", "serve", "express"]
-        # ubuntu-latest is now 26.04, which the installed version of playwright does not support
-        runner: [ubuntu-24.04, windows-latest]
+        runner: [ubuntu-latest, windows-latest]
     steps:
       - name: Checkout git folder
         uses: actions/checkout@v7
