@@ -1,19 +1,10 @@
 {
   "presets": [
-    [
-      "./peripheral/babel-preset-asos",
-      {
-        "targets": "extends browserslist-config-asos",
-        "reactRuntime": "automatic",
-        "corejs": false
-      }
-    ]
+    "@babel/preset-env",
+    ["@babel/preset-react", { "runtime": "automatic" }]
   ],
   "plugins": [
     "@babel/plugin-transform-runtime",
     "@babel/plugin-syntax-import-attributes"
-  ],
-  "ignore": [
-    "peripheral/babel-preset-asos/index.js"
   ]
 }

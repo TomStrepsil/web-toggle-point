@@ -1,6 +1,6 @@
 {
   "name": "web-toggle-point",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "repository": "git@github.com:TomStrepsil/web-toggle-point.git",
   "homepage": "https://tomstrepsil.github.io/web-toggle-point/",
   "license": "MIT",
@@ -25,9 +25,10 @@
   "devDependencies": {
     "@babel/cli": "^7.23.0",
     "@babel/core": "^7.23.2",
-    "@babel/eslint-parser": "^7.22.15",
     "@babel/plugin-syntax-import-attributes": "^7.26.0",
     "@babel/plugin-transform-runtime": "^7.22.15",
+    "@babel/preset-env": "^7.28.3",
+    "@babel/preset-react": "^7.27.1",
     "@eslint/eslintrc": "^3.2.0",
     "@eslint/js": "^9.15.0",
     "@eslint/markdown": "^6.2.1",
@@ -37,15 +38,14 @@
     "@rollup/plugin-replace": "^5.0.1",
     "@rollup/plugin-terser": "^1.1.0",
     "babel-jest": "^27.0.6",
-    "browserslist-config-asos": "file:./peripheral/browserslist-config-asos",
-    "core-js": "^3.0.0",
     "cross-env": "^7.0.3",
     "danger": "^13.0.3",
     "eslint": "^9.38.0",
     "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jest": "^28.9.0",
-    "eslint-plugin-jest-formatting": "^3.1.0",
     "eslint-plugin-jsdoc": "^50.5.0",
+    "eslint-plugin-playwright": "^1.8.3",
     "eslint-plugin-prettier": "^5.2.1",
     "eslint-plugin-workspaces": "^0.11.0",
     "globals": "^15.12.0",
@@ -62,7 +62,6 @@
     "packages/ssr",
     "packages/webpack",
     "examples/*",
-    "peripheral/*",
     "test/**/*"
   ]
 }

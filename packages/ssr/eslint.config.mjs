@@ -1,22 +1,13 @@
-import asosConfigRTL from "../../peripheral/eslint-config-asosconfig/rtl.js";
-import packagesConfig from "../eslint.config.mjs";
+import { defineConfig } from "eslint/config";
+import reactConfig from "../eslint.react.config.mjs";
 
-export default [
-  ...asosConfigRTL.map((config) => ({
-    files: ["**/*.js"],
-    ignores: ["**/docs/**"],
-    ...config
-  })),
-  ...packagesConfig,
+export default defineConfig([
+  reactConfig,
   {
-    rules: {
-      "react/react-in-jsx-scope": "off",
-      "testing-library/no-render-in-lifecycle": "off"
-    },
     languageOptions: {
       globals: {
         CLIENT: "writable"
       }
     }
   }
-];
+]);

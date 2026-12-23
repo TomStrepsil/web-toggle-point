@@ -50,6 +50,7 @@ describe("serializationFactory", () => {
     });
 
     it("should return a react element containing a JSON script tag, appropriately quoted by jsesc", () => {
+      // eslint-disable-next-line testing-library/no-node-access -- script elements have no role to query by
       expect(result.firstChild).toMatchSnapshot();
     });
   });

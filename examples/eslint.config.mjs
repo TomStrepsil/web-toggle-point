@@ -1,24 +1,18 @@
-import asosConfigPlaywright from "../peripheral/eslint-config-asosconfig/playwright.js";
+import { defineConfig } from "eslint/config";
+import globals from "globals";
+import playwright from "eslint-plugin-playwright";
 import rootConfig from "../eslint.config.mjs";
 
-export default [
-  ...rootConfig,
-  ...asosConfigPlaywright.map((config) => ({
+export default defineConfig([
+  rootConfig,
+  {
     files: ["**/playwright.spec.{ts,js}"],
-    ...config,
+    extends: [playwright.configs["flat/recommended"]],
     languageOptions: {
-      parserOptions: {
-        requireConfigFile: false
+      globals: {
+        ...globals.node,
+        ...globals.browser
       }
-    },
-    rules: {
-      "prettier/prettier": [
-        "error",
-        {
-          trailingComma: "none",
-          endOfLine: "auto"
-        }
-      ]
     }
-  }))
-];
+  }
+]);

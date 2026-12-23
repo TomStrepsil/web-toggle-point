@@ -14,6 +14,19 @@ N.B. See changelogs for individual packages, where most change will occur:
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
+## [0.15.0] - 2026-12-23
+
+### Changed
+
+- use standard configuration for [Babel](https://babeljs.io/), [Browserslist](https://browsersl.ist/) and [ESLint](https://eslint.org/)
+  - build for [widely available Baseline](https://web.dev/baseline) browsers
+  - lint with the recommended rules of each plugin, also now applied to the Next example and the automation tests
+  - move [Prettier](https://prettier.io/) options to `.prettierrc.json`
+
+### Removed
+
+- `peripheral` folder, containing `babel-preset-asos`, `browserslist-config-asos` and `eslint-config-asosconfig`
+
 ## [0.14.0] - 2026-12-23
 
 ### Changed

@@ -1,10 +1,13 @@
+import { defineConfig } from "eslint/config";
+import globals from "globals";
 import examplesConfig from "../eslint.config.mjs";
-import asosConfigBrowser from "../../peripheral/eslint-config-asosconfig/browser.js";
 
-export default [
-  ...asosConfigBrowser.map((config) => ({
+export default defineConfig([
+  {
     files: ["**/*.js"],
-    ...config
-  })),
-  ...examplesConfig
-];
+    languageOptions: {
+      globals: globals.browser
+    }
+  },
+  examplesConfig
+]);

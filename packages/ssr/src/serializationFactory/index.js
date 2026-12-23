@@ -20,7 +20,7 @@ const getScriptMarkup = (id, { content }) => {
  * @function
  * @param {object} params parameters
  * @param {string} params.id The id attribute of the backing application/json script.
- * @param {external:HostApplication.logWarning} params.logWarning A method that logs warnings; will be used when malformed JSON is found in the backing store when deserialize on the client, which should only be possible if processed in a system downstream from the origin.
+ * @param {function} params.logWarning A {@link external:HostApplication.logWarning|method that logs warnings}; will be used when malformed JSON is found in the backing store when deserialize on the client, which should only be possible if processed in a system downstream from the origin.
  * @returns {module:web-toggle-point-ssr.serialization} Some serialization / deserialization methods
  * @example
  * const logWarning = (warning) => console.log(warning);

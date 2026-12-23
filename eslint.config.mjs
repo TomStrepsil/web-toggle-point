@@ -1,39 +1,34 @@
-import asosConfig from "./peripheral/eslint-config-asosconfig/index.js";
+import { defineConfig } from "eslint/config";
 import globals from "globals";
+import importPlugin from "eslint-plugin-import";
+import js from "@eslint/js";
 import jsdoc from "eslint-plugin-jsdoc";
 import markdown from "@eslint/markdown";
+import prettier from "eslint-plugin-prettier/recommended";
 import workspaces from "eslint-plugin-workspaces";
 
 const scripts = ["*.{js,mjs}", "**/*.{js,mjs}"];
 const markDowns = ["*.md", "**/*.md"];
 
-export default [
+export default defineConfig([
   workspaces.configs["flat/recommended"],
-  ...asosConfig.map((config) => ({
+  {
     files: scripts,
     ignores: ["**/docs/**", "**/danger/**"],
-    ...config,
-    rules: {
-      ...config.rules,
-      "prettier/prettier": [
-        "error",
-        {
-          trailingComma: "none",
-          endOfLine: "auto"
-        }
-      ]
+    extends: [
+      js.configs.recommended,
+      importPlugin.flatConfigs.recommended,
+      prettier
+    ],
+    languageOptions: {
+      ecmaVersion: "latest"
     }
-  })),
+  },
   {
     files: scripts,
     ...jsdoc.configs["flat/recommended"],
     rules: {
       "jsdoc/valid-types": "off" // Needed to allow JSDoc external: types (needed for documentation) in "mode:typescript" (needed for types)
-    },
-    languageOptions: {
-      parserOptions: {
-        requireConfigFile: false
-      }
     }
   },
   {
@@ -55,4 +50,4 @@ export default [
       globals: globals.node
     }
   }
-];
+]);

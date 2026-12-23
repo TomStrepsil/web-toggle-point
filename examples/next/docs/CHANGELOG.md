@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.3] - 2026-12-23
+
+### Changed
+
+- lint with the recommended rules of each [ESLint](https://eslint.org/) plugin
+  - resolve imports using `tsconfig.json`
+
+### Fixed
+
+- problems found by the above, including re-attaching key listeners on every render in the "toggled twice" experiment
+- removed an unsupported `logError` option from the "content management" example
+
 ## [0.4.2] - 2026-12-23
 
 ### Changed

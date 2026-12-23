@@ -1,4 +1,4 @@
-import babel from "@rollup/plugin-babel";
+import { babel } from "@rollup/plugin-babel";
 import resolve from "@rollup/plugin-node-resolve";
 import external from "rollup-plugin-auto-external";
 import commonjs from "@rollup/plugin-commonjs";

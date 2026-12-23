@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-23
+
+### Changed
+
+- **BREAKING**: now built for [widely available Baseline](https://web.dev/baseline) browsers, reducing the size of the package. This is currently Safari & iOS 17.5+, Chrome & Edge 125+ and Firefox 127+, and will move forward over time
+  - previously Safari & iOS 13+, and the latest versions of other browsers
+- JSDoc types that TypeScript could not parse, so that all options are recognized when inferring types from the package
+
 ## [0.3.0] - 2026-12-23
 
 ### Changed

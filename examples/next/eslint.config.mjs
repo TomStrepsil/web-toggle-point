@@ -1,45 +1,37 @@
-import examplesConfig from "../eslint.config.mjs";
-import asosConfigReact from "../../peripheral/eslint-config-asosconfig/react.js";
-import pluginNext from "@next/eslint-plugin-next";
-import parser from "@typescript-eslint/parser";
+import { defineConfig } from "eslint/config";
+import globals from "globals";
+import importPlugin from "eslint-plugin-import";
+import js from "@eslint/js";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 import * as mdx from "eslint-plugin-mdx";
+import parser from "@typescript-eslint/parser";
+import pluginNext from "@next/eslint-plugin-next";
+import prettier from "eslint-plugin-prettier/recommended";
+import react from "eslint-plugin-react";
+import reactHooks from "eslint-plugin-react-hooks";
+import examplesConfig from "../eslint.config.mjs";
 
-const scripts = ["**/*.{js,mjs,cjs,ts,jsx,tsx}"];
-
-export default [
-  ...asosConfigReact.map((config) => ({
-    files: scripts,
-    ...config,
-    rules: {
-      "prettier/prettier": [
-        "error",
-        {
-          trailingComma: "none",
-          endOfLine: "auto"
-        }
-      ]
-    }
-  })),
-  ...examplesConfig,
+export default defineConfig([
   {
-    files: ["**/*.mdx"],
-    ...mdx.flat
-  },
-  {
-    files: scripts,
+    files: ["**/*.{js,mjs,cjs,ts,jsx,tsx}"],
+    extends: [
+      js.configs.recommended,
+      importPlugin.flatConfigs.recommended,
+      react.configs.flat.recommended,
+      react.configs.flat["jsx-runtime"],
+      reactHooks.configs["recommended-latest"],
+      jsxA11y.flatConfigs.recommended,
+      prettier
+    ],
     rules: {
       ...pluginNext.configs.recommended.rules,
-      "no-console": "off",
-      "react/react-in-jsx-scope": "off"
+      "react/prop-types": "off"
     },
     languageOptions: {
       parser,
-      parserOptions: {
-        ecmaVersion: "latest",
-        sourceType: "module",
-        ecmaFeatures: {
-          jsx: true
-        }
+      globals: {
+        ...globals.browser,
+        ...globals.node
       }
     },
     plugins: {
@@ -47,16 +39,16 @@ export default [
     },
     settings: {
       "import/resolver": {
-        alias: {
-          map: [["@/components", "./components/*"]]
-        },
-        node: {
-          extensions: [".js", ".jsx", ".tsx", ".ts"]
-        }
+        typescript: true
       },
       react: {
         version: "detect"
       }
     }
+  },
+  examplesConfig,
+  {
+    files: ["**/*.mdx"],
+    ...mdx.flat
   }
-];
+]);
