@@ -26,6 +26,10 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 - updated dependencies with `npm audit fix --force`, to resolve all reported vulnerabilities
   - add platform-specific packages that were missing from the lockfile
 
+### Fixed
+
+- merging of automation test reports, which overwrote each other when downloaded in the pull request checks
+
 ## [0.13.1] - 2025-11-14
 
 ### Changed
