@@ -1,6 +1,8 @@
-# @asos/web-toggle-point-react-pointcuts
+# @web-toggle-point/react-pointcuts
 
-This package provides react application pointcut code, acting as a target toggle point injected by [`@asos/web-toggle-point-webpack/plugin`](../../webpack/docs/README.md)
+> Previously published as `@asos/web-toggle-point-react-pointcuts`. To move over, swap the dependency and update any imports (or configuration) that mention the old name.
+
+This package provides react application pointcut code, acting as a target toggle point injected by [`@web-toggle-point/webpack/plugins`](../../webpack/docs/README.md)
 
 It contains the following exports:
 
@@ -18,7 +20,7 @@ Both accept plugins, currently supporting a hook called during code activation (
 
 ## Usage
 
-See: [JSDoc output](https://asos.github.io/web-toggle-point/module-web-toggle-point-react-pointcuts.html)
+See: [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-toggle-point-react-pointcuts.html)
 
 > [!WARNING]
 > ### Use with React 17

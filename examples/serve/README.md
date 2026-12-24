@@ -40,7 +40,7 @@ It demonstrates a setup that utilises the `toggleHandler`, `variantGlobs`, and `
     - This uses a bespoke `controlResolver` which matches an alternate file name for the default to the variants.
     - This uses a bespoke toggle handler which unpicks the filename rather than the path to match the event.
     - This demonstrates toggling a `.css` file (reliant on the webpack `css-loader` etc.)
-      - N.B. Since the toggle point can currently only handle `default` exports (see [issue #4](https://github.com/ASOS/web-toggle-point/issues/4)), disabling the `namedExports` option of the css modules setup is required.
+      - N.B. Since the toggle point can currently only handle `default` exports (see [issue #4](https://github.com/TomStrepsil/web-toggle-point/issues/4)), disabling the `namedExports` option of the css modules setup is required.
 
 All fall back to the default if no variant matches.
 

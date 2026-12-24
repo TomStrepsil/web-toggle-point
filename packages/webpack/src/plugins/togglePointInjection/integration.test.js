@@ -32,7 +32,7 @@ describe("togglePointInjection", () => {
 
   beforeEach(async () => {
     fileSystem = {
-      "node_modules/@asos/web-toggle-point-webpack/pathSegmentToggleHandler":
+      "node_modules/@web-toggle-point/webpack/pathSegmentToggleHandler":
         await readFile(
           posix.resolve(
             __dirname,

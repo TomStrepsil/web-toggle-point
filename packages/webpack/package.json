@@ -1,7 +1,7 @@
 {
-  "name": "@asos/web-toggle-point-webpack",
+  "name": "@web-toggle-point/webpack",
   "description": "toggle point webpack plugin",
-  "version": "0.9.2",
+  "version": "0.10.0",
   "license": "MIT",
   "type": "module",
   "main": "./lib/main.cjs",
@@ -21,13 +21,13 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/asos/web-toggle-point.git",
+    "url": "git+https://github.com/TomStrepsil/web-toggle-point.git",
     "directory": "packages/webpack"
   },
   "bugs": {
-    "url": "https://github.com/asos/web-toggle-point/issues"
+    "url": "https://github.com/TomStrepsil/web-toggle-point/issues"
   },
-  "homepage": "https://github.com/asos/web-toggle-point/tree/main/packages/webpack",
+  "homepage": "https://github.com/TomStrepsil/web-toggle-point/tree/main/packages/webpack",
   "directories": {
     "doc": "docs"
   },

@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-23
+
+### Changed
+
+- **BREAKING**: renamed package from `@asos/web-toggle-point-react-pointcuts` to `@web-toggle-point/react-pointcuts`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
+- built with a version of [Babel](https://babeljs.io/) that works around a destructuring bug in Safari & iOS versions before 14.1 / 14.5, slightly increasing the size of the package
+
+### Fixed
+
+- corrected the import path of the webpack plugin in the documentation
+
 ## [0.5.1] - 2025-11-14
 
 ### Fixed

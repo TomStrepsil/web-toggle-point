@@ -25,7 +25,7 @@ describe("fillDefaultOptionalValues", () => {
   ];
   const defaultJoinPointResolver = expect.any(Function);
   const defaultToggleHandler =
-    "@asos/web-toggle-point-webpack/pathSegmentToggleHandler";
+    "@web-toggle-point/webpack/pathSegmentToggleHandler";
   const toggleHandler = Symbol("test-toggle-handler");
   const webpackNormalModule = Symbol("test-webpack-normal-module");
 

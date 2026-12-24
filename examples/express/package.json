@@ -1,6 +1,6 @@
 {
   "name": "web-toggle-point-express-example",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "type": "module",
   "engines": {
     "node": ">=20.6.0"
@@ -20,10 +20,10 @@
     "lint:docs": "eslint *.md --flag v10_config_lookup_from_file"
   },
   "dependencies": {
-    "@asos/web-toggle-point-features": "file:../../packages/features",
-    "@asos/web-toggle-point-react-pointcuts": "file:../../packages/react-pointcuts",
-    "@asos/web-toggle-point-ssr": "file:../../packages/ssr",
-    "@asos/web-toggle-point-webpack": "file:../../packages/webpack",
+    "@web-toggle-point/features": "file:../../packages/features",
+    "@web-toggle-point/react-pointcuts": "file:../../packages/react-pointcuts",
+    "@web-toggle-point/ssr": "file:../../packages/ssr",
+    "@web-toggle-point/webpack": "file:../../packages/webpack",
     "@reduxjs/toolkit": "^2.8.2",
     "cross-env": "^7.0.3",
     "express": "^4.17.1",
@@ -48,6 +48,6 @@
     "webpack-node-externals": "^3.0.0"
   },
   "peerDependencies": {
-    "@playwright/test": "^1.56.0"
+    "@playwright/test": "^1.66.1"
   }
 }

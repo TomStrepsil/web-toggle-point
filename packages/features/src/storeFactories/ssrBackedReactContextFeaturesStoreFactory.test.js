@@ -1,4 +1,4 @@
-import { withJsonIsomorphism } from "@asos/web-toggle-point-ssr";
+import { withJsonIsomorphism } from "@web-toggle-point/ssr";
 import { render, screen } from "@testing-library/react";
 import reactContextFeaturesStoreFactory from "./reactContextFeaturesStoreFactory";
 import ssrBackedReactContextFeaturesStoreFactory from "./ssrBackedReactContextFeaturesStoreFactory";
@@ -6,7 +6,7 @@ import ssrBackedReactContextFeaturesStoreFactory from "./ssrBackedReactContextFe
 const MockSSRBackedFeaturesProvider = jest.fn(({ children }) => (
   <div data-testid="test-ssr-backed-features-provider">{children}</div>
 ));
-jest.mock("@asos/web-toggle-point-ssr", () => ({
+jest.mock("@web-toggle-point/ssr", () => ({
   withJsonIsomorphism: jest.fn(() => MockSSRBackedFeaturesProvider)
 }));
 const mockOtherStuff = {

@@ -1,4 +1,6 @@
-# @asos/web-toggle-point-ssr
+# @web-toggle-point/ssr
+
+> Previously published as `@asos/web-toggle-point-ssr`. To move over, swap the dependency and update any imports (or configuration) that mention the old name.
 
 This package provides react application code for serializing JSON server-side and making it available as a prop client-side.
 
@@ -28,7 +30,7 @@ For the browser:
 
 ## Usage
 
-See: [JSDoc output](https://asos.github.io/web-toggle-point/module-web-toggle-point-ssr.html)
+See: [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-toggle-point-ssr.html)
 
 > [!WARNING]
 > ### Use with React 17

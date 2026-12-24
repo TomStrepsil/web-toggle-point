@@ -1,6 +1,6 @@
 "use client";
 
-import featuresStoreFactory from "@asos/web-toggle-point-features/storeFactories/reactContextFeaturesStoreFactory";
+import featuresStoreFactory from "@web-toggle-point/features/storeFactories/reactContextFeaturesStoreFactory";
 
 const reactContextStore = featuresStoreFactory({
   toggleType: "Content Management"

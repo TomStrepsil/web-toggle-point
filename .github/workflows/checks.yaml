@@ -28,7 +28,7 @@ jobs:
     name: ${{ matrix.action.name }}
     steps:
       - name: Checkout git folder
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           sparse-checkout: |
@@ -40,7 +40,7 @@ jobs:
         shell: bash
 
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
@@ -61,7 +61,7 @@ jobs:
         runner: [ubuntu-latest, windows-latest]
     steps:
       - name: Checkout git folder
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           sparse-checkout: |
@@ -73,7 +73,7 @@ jobs:
         shell: bash
 
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
@@ -87,9 +87,12 @@ jobs:
       - name: Run automation tests
         run: npm run test:${{ matrix.type }}
         working-directory: ./test/automation
+        env:
+          CI_ENVIRONMENT_NAME: "@${{ matrix.type }}-${{ runner.os }}"
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.type }}-${{ runner.os }}.zip
 
       - name: Upload results for shard
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: blob-report-${{ matrix.type }}-${{ runner.os }}
@@ -103,7 +106,7 @@ jobs:
 
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           sparse-checkout: |
@@ -111,23 +114,26 @@ jobs:
             package-lock.json
             .nvmrc
             .github/**
+            test/automation/**
           sparse-checkout-cone-mode: false
 
       - name: Setup Node
         uses: ./.github/actions/setup-node
 
       - name: Download blob reports from GitHub Actions Artifacts
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           path: all-blob-reports
           pattern: blob-report-*
           merge-multiple: true
 
       - name: Merge into HTML Report
-        run: npx playwright merge-reports --reporter=html ./all-blob-reports
+        run: npx playwright merge-reports --reporter=html --config=./test/automation/merge.config.ts ./all-blob-reports
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report
 
       - name: Upload HTML report
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: html-report--attempt-${{ github.run_attempt }}
           path: playwright-report

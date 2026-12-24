@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { withTogglePointFactory } from "@asos/web-toggle-point-react-pointcuts";
+import { withTogglePointFactory } from "@web-toggle-point/react-pointcuts";
 import { FEATURE_KEY, VARIANT_KEY } from "./constants";
 
 const getActiveFeatures = () => {

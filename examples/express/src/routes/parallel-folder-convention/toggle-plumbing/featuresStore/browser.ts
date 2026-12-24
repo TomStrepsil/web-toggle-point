@@ -1,5 +1,5 @@
 import { proxy, useSnapshot } from "valtio";
-import featuresStoreFactory from "@asos/web-toggle-point-features/storeFactories/globalFeaturesStoreFactory";
+import featuresStoreFactory from "@web-toggle-point/features/storeFactories/globalFeaturesStoreFactory";
 import { getJSONFromScript } from "../serialization";
 
 const { setValue: storeSetValue, getFeatures } = featuresStoreFactory({

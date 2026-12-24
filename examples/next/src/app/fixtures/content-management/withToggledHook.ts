@@ -1,6 +1,6 @@
 "use client";
 
-import { withToggledHookFactory } from "@asos/web-toggle-point-react-pointcuts";
+import { withToggledHookFactory } from "@web-toggle-point/react-pointcuts";
 import featuresStore from "./featuresStore";
 
 const { getFeatures } = featuresStore;
