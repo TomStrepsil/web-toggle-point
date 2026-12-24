@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - updated [Playwright](https://playwright.dev/) to 1.66
 
+### Added
+
+- a config for merging reports recorded on different operating systems
+
 ## [0.1.5] - 2025-11-14
 
 ### Changed
