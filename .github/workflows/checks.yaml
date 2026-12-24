@@ -88,6 +88,7 @@ jobs:
         run: npm run test:${{ matrix.type }}
         working-directory: ./test/automation
         env:
+          CI_ENVIRONMENT_NAME: "@${{ matrix.type }}-${{ runner.os }}"
           PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.type }}-${{ runner.os }}.zip
 
       - name: Upload results for shard

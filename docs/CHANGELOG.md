@@ -28,7 +28,7 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
 ### Fixed
 
-- merging of automation test reports, which overwrote each other when downloaded in the pull request checks
+- merging of automation test reports, which overwrote each other when downloaded in the pull request checks ([issue 15](https://github.com/TomStrepsil/web-toggle-point/issues/15))
 
 ## [0.13.1] - 2025-11-14
 

@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - a config for merging reports recorded on different operating systems
+- tag tests with the `CI_ENVIRONMENT_NAME` environment variable, when set, to identify the example and operating system of each test in the merged report
 
 ## [0.1.5] - 2025-11-14
 
