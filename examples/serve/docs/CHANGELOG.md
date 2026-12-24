@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- use the renamed `web-toggle-point-*` packages
+- use the renamed `@web-toggle-point/*` packages
 - updated [Playwright](https://playwright.dev/) to 1.66
 
 ## [0.4.0] - 2025-10-21

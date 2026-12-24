@@ -20,8 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **BREAKING**: renamed package from `@asos/web-toggle-point-features` to `web-toggle-point-features`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
+- **BREAKING**: renamed package from `@asos/web-toggle-point-features` to `@web-toggle-point/features`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
 - built with a version of [Babel](https://babeljs.io/) that works around a destructuring bug in Safari & iOS versions before 14.1 / 14.5, slightly increasing the size of the package
+
+### Fixed
+
+- include the store factories in the npm package, missing since [version 0.4.0](#040---2025-07-15)
 
 ## [0.5.1] - 2025-11-14
 

@@ -6,7 +6,7 @@ const fillDefaultPointcutValues = (pointCut) => {
     variantGlobs = ["./**/__variants__/*/*/!(*.test).{js,jsx,ts,tsx}"],
     joinPointResolver = (variantPath) =>
       posix.resolve(variantPath, ...Array(4).fill(".."), basename(variantPath)),
-    toggleHandler = "web-toggle-point-webpack/pathSegmentToggleHandler"
+    toggleHandler = "@web-toggle-point/webpack/pathSegmentToggleHandler"
   } = pointCut;
   return {
     ...pointCut,

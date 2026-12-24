@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **BREAKING**: renamed package from `@asos/web-toggle-point-ssr` to `web-toggle-point-ssr`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
+- **BREAKING**: renamed package from `@asos/web-toggle-point-ssr` to `@web-toggle-point/ssr`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
 - built with a version of [Babel](https://babeljs.io/) that works around a destructuring bug in Safari & iOS versions before 14.1 / 14.5, slightly increasing the size of the package
 - updated to v6 of [`html-react-parser`](https://github.com/remarkablemark/html-react-parser), to resolve vulnerabilities
   - N.B. some of its dependencies are only published as ES modules, so CommonJS consumers need a version of Node that supports [`require(esm)`](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require) (20.19+ or 22.12+), and [Jest](https://jestjs.io/) may need to transform them

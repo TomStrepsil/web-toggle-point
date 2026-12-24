@@ -87,6 +87,9 @@ jobs:
       - name: Run automation tests
         run: npm run test:${{ matrix.type }}
         working-directory: ./test/automation
+        env:
+          CI_ENVIRONMENT_NAME: "@${{ matrix.type }}-${{ runner.os }}"
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.type }}-${{ runner.os }}.zip
 
       - name: Upload results for shard
         uses: actions/upload-artifact@v7
@@ -111,6 +114,7 @@ jobs:
             package-lock.json
             .nvmrc
             .github/**
+            test/automation/**
           sparse-checkout-cone-mode: false
 
       - name: Setup Node
@@ -124,7 +128,9 @@ jobs:
           merge-multiple: true
 
       - name: Merge into HTML Report
-        run: npx playwright merge-reports --reporter=html ./all-blob-reports
+        run: npx playwright merge-reports --reporter=html --config=./test/automation/merge.config.ts ./all-blob-reports
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report
 
       - name: Upload HTML report
         uses: actions/upload-artifact@v7

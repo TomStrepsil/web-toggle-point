@@ -15,8 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **BREAKING**: renamed package from `@asos/web-toggle-point-webpack` to `web-toggle-point-webpack`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
-- the default `toggleHandler` is now resolved from `web-toggle-point-webpack/pathSegmentToggleHandler`
+- **BREAKING**: renamed package from `@asos/web-toggle-point-webpack` to `@web-toggle-point/webpack`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
+- the default `toggleHandler` is now resolved from `@web-toggle-point/webpack/pathSegmentToggleHandler`
 - bundled dependencies, including [`schema-utils`](https://github.com/webpack/schema-utils) and [`fast-uri`](https://github.com/fastify/fast-uri), updated to resolve vulnerabilities
 
 ## [0.9.2] - 2025-11-14

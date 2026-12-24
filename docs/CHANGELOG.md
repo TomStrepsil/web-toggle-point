@@ -7,10 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 N.B. See changelogs for individual packages, where most change will occur:
 
-- [web-toggle-point-features CHANGELOG](../packages/features/docs/CHANGELOG.md)
-- [web-toggle-point-react-pointcuts CHANGELOG](../packages/react-pointcuts/docs/CHANGELOG.md)
-- [web-toggle-point-ssr CHANGELOG](../packages/ssr/docs/CHANGELOG.md)
-- [web-toggle-point-webpack CHANGELOG](../packages/webpack/docs/CHANGELOG.md)
+- [@web-toggle-point/features CHANGELOG](../packages/features/docs/CHANGELOG.md)
+- [@web-toggle-point/react-pointcuts CHANGELOG](../packages/react-pointcuts/docs/CHANGELOG.md)
+- [@web-toggle-point/ssr CHANGELOG](../packages/ssr/docs/CHANGELOG.md)
+- [@web-toggle-point/webpack CHANGELOG](../packages/webpack/docs/CHANGELOG.md)
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
@@ -31,13 +31,17 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
 ### Changed
 
-- continue independently of [the original repository](https://github.com/ASOS/web-toggle-point), with packages published without the `@asos` scope
+- continue independently of [the original repository](https://github.com/ASOS/web-toggle-point), with packages published under the `@web-toggle-point` scope, rather than `@asos`
 - repository, issue and documentation links, and code ownership, to point to [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
 - updated all GitHub actions to their latest major versions
   - remove `always-auth`, no longer an input of [`setup-node`](https://github.com/actions/setup-node)
 - updated [Playwright](https://playwright.dev/) to 1.66, which supports the version of Ubuntu now used by `ubuntu-latest`
 - updated dependencies with `npm audit fix --force`, to resolve all reported vulnerabilities
   - add platform-specific packages that were missing from the lockfile
+
+### Fixed
+
+- merging of automation test reports, which overwrote each other when downloaded in the pull request checks ([issue 15](https://github.com/TomStrepsil/web-toggle-point/issues/15))
 
 ## [0.13.1] - 2025-11-14
 

@@ -1,5 +1,5 @@
 {
-  "name": "web-toggle-point-react-pointcuts",
+  "name": "@web-toggle-point/react-pointcuts",
   "description": "react pointcut code",
   "version": "0.7.0",
   "license": "MIT",
@@ -75,7 +75,7 @@
   "peerDependencies": {
     "prop-types": "^15.7.2",
     "react": ">=17",
-    "web-toggle-point-features": "file:../features",
-    "web-toggle-point-webpack": "file:../webpack"
+    "@web-toggle-point/features": "file:../features",
+    "@web-toggle-point/webpack": "file:../webpack"
   }
 }
