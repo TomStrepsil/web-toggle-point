@@ -4,7 +4,6 @@ const baseConfig = {
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   workers: process.env.CI ? 1 : undefined,
-  // identifies the example and operating system of each test in the merged report
   tag: process.env.CI_ENVIRONMENT_NAME,
   reporter: (process.env.CI
     ? [["blob"], ["github"]]
