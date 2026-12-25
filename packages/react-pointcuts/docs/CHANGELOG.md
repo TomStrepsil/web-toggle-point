@@ -9,9 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **BREAKING**: now built for [widely available Baseline](https://web.dev/baseline) browsers, reducing the size of the package. This is currently Safari & iOS 17.5+, Chrome & Edge 125+ and Firefox 127+, and will move forward over time
-  - previously Safari & iOS 13+, and the latest versions of other browsers
+- **BREAKING**: published as ES2022, and no longer transpiled or minified for browsers. Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
+  - previously built for Safari & iOS 13+, and the latest versions of other browsers
+- a single build for all environments, rather than separate builds for browsers and servers
 - JSDoc types that TypeScript could not parse, so that all options are recognized when inferring types from the package
+
+### Removed
+
+- `@babel/runtime` dependency
 
 ## [0.6.0] - 2026-12-23
 

@@ -5,8 +5,5 @@ export default {
   // dependencies of html-react-parser are only published as ES modules
   transformIgnorePatterns: [
     "/node_modules/(?!(dom-serializer|domelementtype|domhandler|domutils|entities|html-dom-parser|htmlparser2)/)"
-  ],
-  globals: {
-    CLIENT: false
-  }
+  ]
 };

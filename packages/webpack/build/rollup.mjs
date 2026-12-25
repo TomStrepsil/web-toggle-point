@@ -30,7 +30,7 @@ export default {
     }),
     babel({
       exclude: [/node_modules/],
-      babelHelpers: "runtime"
+      babelHelpers: "bundled"
     }),
     resolve({
       preferBuiltins: true

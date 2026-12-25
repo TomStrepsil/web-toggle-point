@@ -8,15 +8,14 @@
   "sideEffects": false,
   "exports": {
     ".": null,
+    "./storeFactories/nodeRequestScopedFeaturesStoreFactory": {
+      "browser": null,
+      "import": "./lib/storeFactories/nodeRequestScopedFeaturesStoreFactory.js",
+      "require": "./lib/storeFactories/nodeRequestScopedFeaturesStoreFactory.cjs"
+    },
     "./*": {
-      "browser": {
-        "import": "./lib/*.browser.js",
-        "require": "./lib/*.browser.es5.cjs"
-      },
-      "default": {
-        "import": "./lib/*.js",
-        "require": "./lib/*.es5.cjs"
-      }
+      "import": "./lib/*.js",
+      "require": "./lib/*.cjs"
     }
   },
   "keywords": [
@@ -40,9 +39,8 @@
   "scripts": {
     "build-dependencies": "path-exists ../../packages/ssr/lib || npm run --prefix ../../packages/ssr build",
     "prebuild": "npm run build-dependencies",
-    "build": "npm run clean && npm run build:browser && npm run build:server && npm run build:eslint-import-backfill",
-    "build:browser": "cross-env BABEL_ENV=browser rollup -c build/rollup.mjs --config_isBrowser true",
-    "build:server": "rollup -c build/rollup.mjs --config_isBrowser false",
+    "build": "npm run clean && npm run build:stores && npm run build:eslint-import-backfill",
+    "build:stores": "rollup -c build/rollup.mjs",
     "prepublishOnly": "node ../prepare-publish.mjs && npm run build",
     "postpublish": "shx rm ./README.md LICENSE",
     "build:eslint-import-backfill": "rollup -c build/eslint-import-backfill.rollup.mjs",
@@ -54,17 +52,12 @@
     "pretest": "npm run build-dependencies",
     "test": "jest"
   },
-  "dependencies": {
-    "@babel/runtime": "^7.26.0"
-  },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
     "@eslint/js": "^9.15.0",
     "@rollup/plugin-babel": "^6.0.2",
     "@rollup/plugin-commonjs": "^25.0.4",
     "@rollup/plugin-node-resolve": "^15.2.1",
-    "@rollup/plugin-replace": "^5.0.1",
-    "@rollup/plugin-terser": "^1.1.0",
     "@testing-library/jest-dom": "^6.1.3",
     "@testing-library/react": "^16.0.1",
     "@types/webpack-env": "^1.18.0",

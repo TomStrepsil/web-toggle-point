@@ -18,8 +18,10 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
 ### Changed
 
-- use standard configuration for [Babel](https://babeljs.io/), [Browserslist](https://browsersl.ist/) and [ESLint](https://eslint.org/)
-  - build for [widely available Baseline](https://web.dev/baseline) browsers
+- publish packages as ES2022, without transpiling for browsers
+  - [Babel](https://babeljs.io/) is only used to compile [JSX](https://react.dev/learn/writing-markup-with-jsx), and to run unit tests
+  - syntax newer than ES2022 is prevented by [ESLint](https://eslint.org/)
+- use standard configuration for ESLint
   - lint with the recommended rules of each plugin, also now applied to the Next example and the automation tests
   - move [Prettier](https://prettier.io/) options to `.prettierrc.json`
 

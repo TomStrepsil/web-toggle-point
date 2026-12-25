@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- use its own [Babel](https://babeljs.io/) and [Browserslist](https://browsersl.ist/) configuration
 - lint with the recommended rules of each [ESLint](https://eslint.org/) plugin
 
 ## [0.4.1] - 2026-12-23

@@ -9,7 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- built with the standard [`@babel/preset-env`](https://babeljs.io/docs/babel-preset-env), slightly reducing the size of the package
+- published as ES2022, rather than transpiled with [`@babel/preset-env`](https://babeljs.io/docs/babel-preset-env), slightly reducing the size of the package
+
+### Removed
+
+- `@babel/runtime` dependency
 
 ## [0.10.0] - 2026-12-23
 

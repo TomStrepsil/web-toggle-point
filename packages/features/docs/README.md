@@ -12,6 +12,9 @@ A store should be chosen based on the requirement for global or partitioned stat
 
 See: [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-toggle-point-features.html)
 
+> [!NOTE]
+> This package is published as ES2022, and is not transpiled for browsers. To support older browsers, see [browser support](../../../docs/README.md#-browser-support).
+
 ## Exports
 
 > [!WARNING]

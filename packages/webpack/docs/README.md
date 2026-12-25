@@ -105,6 +105,9 @@ This module unpicks a `variantPathMap` (a [`Map`](https://developer.mozilla.org/
 
 If not supplied, a default handler (`@web-toggle-point/webpack/pathSegmentToggleHandler`) is used, compatible with the default `variantGlobs`, that converts the matched paths into a tree data structure held in a `Map`, with each path segment as a node in the tree, and the variant modules as the leaf nodes.
 
+> [!NOTE]
+> The default handler is published as ES2022, and is not transpiled for browsers. To support older browsers, see [browser support](../../../docs/README.md#-browser-support).
+
 #### _`joinPointResolver`_
 
 This marries with the `variantGlobs`, in that it "undoes" the variation in file path made to the base/default module.

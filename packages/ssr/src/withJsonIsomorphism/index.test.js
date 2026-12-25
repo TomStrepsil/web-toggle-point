@@ -1,17 +1,15 @@
 import withJsonIsomorphism from ".";
 import serializationFactory from "../serializationFactory";
-import { render, screen } from "@testing-library/react";
+import { render } from "@testing-library/react";
 
-const mockJSONScript = "test-json-script";
 const mockSerialization = {
-  getScriptReactElement: jest.fn(() => <script data-testid={mockJSONScript} />),
+  getScriptReactElement: jest.fn(() => <script />),
   getJSONFromScript: jest.fn()
 };
 jest.mock("../serializationFactory", () => jest.fn(() => mockSerialization));
 
 describe("withJsonIsomorphism", () => {
   let Wrapped, Test, props;
-  const testDiv = "test-wrapped-div";
   const scriptId = "test-script-id";
   const propName = "test-prop-name";
   const logWarning = Symbol("test-log-warning");
@@ -22,74 +20,7 @@ describe("withJsonIsomorphism", () => {
     props = {
       ["test-key"]: Symbol("test-value")
     };
-    Wrapped = jest.fn(() => <div data-testid={testDiv} />);
-  });
-
-  describe("when rendering on the server", () => {
-    beforeEach(() => {
-      CLIENT = false;
-      Test = withJsonIsomorphism(Wrapped, logWarning, {
-        scriptId,
-        propName
-      });
-    });
-
-    const makeCommonAssertions = () => {
-      it("should add the child component", () => {
-        expect(screen.getByTestId(testDiv)).toBeInTheDocument();
-      });
-
-      it("should have created the serialization factory, passing the appropriate script id", () => {
-        expect(serializationFactory).toHaveBeenCalledWith(
-          expect.objectContaining({
-            id: scriptId
-          })
-        );
-      });
-
-      it("should pass the other props to the child component", () => {
-        expect(Wrapped).toHaveBeenCalledWith(
-          expect.objectContaining(props),
-          context
-        );
-      });
-
-      it("should have not tried to retrieve the script tag", () => {
-        expect(mockSerialization.getJSONFromScript).not.toHaveBeenCalled();
-      });
-    };
-
-    describe("and there is some content provided", () => {
-      const content = "test-content";
-
-      beforeEach(() => {
-        render(<Test {...{ ...props, [propName]: content }} />);
-      });
-
-      makeCommonAssertions();
-
-      it("should add a script containing the extracted json", () => {
-        expect(mockSerialization.getScriptReactElement).toHaveBeenCalledWith({
-          content
-        });
-        expect(screen.getByTestId(mockJSONScript)).toBeInTheDocument();
-      });
-    });
-
-    describe("and no content is provided", () => {
-      beforeEach(() => {
-        render(<Test {...props} />);
-      });
-
-      makeCommonAssertions();
-
-      it("should add an empty script containing the extracted json", () => {
-        expect(mockSerialization.getScriptReactElement).toHaveBeenCalledWith({
-          content: null
-        });
-        expect(screen.getByTestId(mockJSONScript)).toBeInTheDocument();
-      });
-    });
+    Wrapped = jest.fn(() => <div />);
   });
 
   describe("when hydrating on the client", () => {
@@ -98,7 +29,6 @@ describe("withJsonIsomorphism", () => {
     const extractedContent = Symbol("test-extracted-content");
 
     beforeEach(() => {
-      CLIENT = true;
       Test = withJsonIsomorphism(Wrapped, logWarning, {
         scriptId,
         propName

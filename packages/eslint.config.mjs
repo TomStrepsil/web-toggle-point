@@ -7,6 +7,13 @@ export default defineConfig([
   jest.configs["flat/recommended"],
   rootConfig,
   {
+    files: ["src/**/*.js"],
+    ignores: ["**/*.test.js"],
+    languageOptions: {
+      ecmaVersion: 2022
+    }
+  },
+  {
     files: ["**/*.test.js", "prepare-publish.mjs"],
     languageOptions: {
       globals: globals.node

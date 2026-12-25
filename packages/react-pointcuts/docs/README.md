@@ -22,6 +22,9 @@ Both accept plugins, currently supporting a hook called during code activation (
 
 See: [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-toggle-point-react-pointcuts.html)
 
+> [!NOTE]
+> This package is published as ES2022, and is not transpiled for browsers. To support older browsers, see [browser support](../../../docs/README.md#-browser-support).
+
 > [!WARNING]
 > ### Use with React 17
 > The package should work with React 17 and above, but due to [a bug](https://github.com/facebook/react/issues/20235) that they are not back-filling, the use of `"type": "module"` in the package means webpack will be unable to resolve the extensionless import.

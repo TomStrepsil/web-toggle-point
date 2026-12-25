@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
  * A React Higher-Order-Component that allows serializing data during server-side rendering, via a preceding "application/json" script,
  * which are then realised into a prop when first hydrating on the client. It will be reactive to subsequent non-`undefined` prop values,
  * for that prop.
- * The package "browser" export includes the code to read the script, omitted from the "import" / "require" export (server package).
+ * The script is only read where there is a `document`, otherwise the value passed as a prop is used.
  * @memberof module:web-toggle-point-ssr
  * @inner
  * @function
@@ -31,7 +31,7 @@ const withJsonIsomorphism = (
   const serialization = serializationFactory({ id: scriptId, logWarning });
   const WithJsonIsomorphism = ({ [propName]: value, ...rest }) => {
     const [state, setState] = useState(() => {
-      if (!CLIENT) {
+      if (typeof document === "undefined") {
         return value;
       }
       return serialization.getJSONFromScript();
