@@ -1,6 +1,6 @@
 {
   "name": "web-toggle-point",
-  "version": "0.14.0",
+  "version": "0.13.0",
   "repository": "git@github.com:TomStrepsil/web-toggle-point.git",
   "homepage": "https://tomstrepsil.github.io/web-toggle-point/",
   "license": "MIT",
@@ -14,10 +14,12 @@
     "danger:local": "danger local --base main",
     "danger:local:staged": "npm run danger:local --staged",
     "docs": "rimraf ./docs/html/* && jsdoc ./packages/*/src -c ./docs/jsdoc.conf.js",
-    "lint": "npm run lint --workspaces --if-present && npm run lint:docs && npm run lint:danger",
+    "lint": "npm run lint --workspaces --if-present && npm run lint:docs && npm run lint:danger && npm run lint:scripts",
     "lint:danger": "eslint danger",
     "lint:docs": "eslint docs",
-    "lint:fix": "npm run lint:fix --workspaces --if-present && npm run lint:docs -- --fix && npm run lint:danger -- --fix",
+    "lint:fix": "npm run lint:fix --workspaces --if-present && npm run lint:docs -- --fix && npm run lint:danger -- --fix && npm run lint:scripts -- --fix",
+    "lint:scripts": "eslint .github/scripts",
+    "release:plan": "node .github/scripts/version-packages.mjs",
     "test": "npm run test:unit && npm run test:automation",
     "test:unit": "npm test --workspace packages",
     "test:automation": "npm test --workspace test/automation"
@@ -54,7 +56,8 @@
     "prettier": "^3.4.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "rollup": "^3.29.2"
+    "rollup": "^3.29.2",
+    "semver": "^7.8.6"
   },
   "overrides": {
     "jest-environment-jsdom": {

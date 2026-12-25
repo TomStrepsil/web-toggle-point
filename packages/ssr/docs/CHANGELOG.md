@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.3.0] - 2026-12-23
+## [Unreleased] - minor
 
 ### Changed
 
@@ -13,8 +13,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - built with a version of [Babel](https://babeljs.io/) that works around a destructuring bug in Safari & iOS versions before 14.1 / 14.5, slightly increasing the size of the package
 - updated to v6 of [`html-react-parser`](https://github.com/remarkablemark/html-react-parser), to resolve vulnerabilities
   - N.B. some of its dependencies are only published as ES modules, so CommonJS consumers need a version of Node that supports [`require(esm)`](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require) (20.19+ or 22.12+), and [Jest](https://jestjs.io/) may need to transform them
-
-## [0.2.7] - 2025-11-14
 
 ### Fixed
 

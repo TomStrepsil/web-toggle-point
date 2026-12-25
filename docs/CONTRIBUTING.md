@@ -45,6 +45,25 @@ npm run danger:local
 >
 > If you'd like to check just staged commits, you can instead run `npm run danger:local:staged`
 
+### Changelogs
+
+The packages, examples, automation tests and the repo root each have a `docs/CHANGELOG.md`. Add an entry to the `[Unreleased]` section of each one that your change affects.
+
+The heading ends with how much the version should increase when next released: `major`, `minor` or `patch`. Set it if there are no other entries, or raise it if your change needs a bigger increase than the changes already there:
+
+```markdown
+## [Unreleased] - minor
+```
+
+> [!NOTE]
+> Don't update the `version` in any `package.json`. Versions and dates are set by [the release workflow](#releasing).
+
+If a new version of a package will be outside of the range that another package depends on, that package also needs an entry, since it must be released too. You can check for this, and see the versions that would be released, with:
+
+```console
+npm run release:plan
+```
+
 ## Opening a PR
 
 Once you're confident your branch is ready to review, open a PR against `main` on this repo.
@@ -54,3 +73,24 @@ Please use the PR template as a guide, but if your change doesn't quite fit it, 
 ## Merging and publishing
 
 When your feature branch / PR has been tested and has an approval, it is then ready to merge. Please contact the maintainer to action the merge.
+
+Merging doesn't publish anything. Changes collect in the `[Unreleased]` sections until the next release.
+
+### Releasing
+
+1. Run the [Release workflow](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/release.yaml) on `main`. This will:
+    - set the versions of everything with unreleased changes, and update the ranges of packages that depend on each other
+    - move the unreleased changes to a dated section of each changelog
+    - commit and tag the above, using the version of the repo root
+    - draft a GitHub release
+2. Review the [draft release](https://github.com/TomStrepsil/web-toggle-point/releases), and publish it. This runs the [Publish workflow](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/publish.yaml), which publishes any package with a version that isn't already on npm. It can be re-run if it fails part-way.
+
+The Release workflow has two options, which can both be used from any branch:
+
+- `dry_run` shows what would change in the job summary, without pushing or releasing
+- `prerelease` makes beta versions, published with the `pre-release` tag on npm. Only a git tag is pushed, so the changes remain unreleased on the branch
+
+#### Setup
+
+- `NODE_AUTH_TOKEN` secret: an npm token, needed to publish a package for the first time. After that, [trusted publishing](https://docs.npmjs.com/trusted-publishers) can be used instead, configured for the `publish.yaml` workflow
+- `APP_CLIENT_ID` variable and `APP_PRIVATE_KEY` secret: a GitHub App that can bypass the protection of `main`, to push the release commit. Not needed when `main` is not protected

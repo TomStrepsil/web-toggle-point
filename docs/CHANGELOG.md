@@ -14,10 +14,15 @@ N.B. See changelogs for individual packages, where most change will occur:
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
-## [0.14.0] - 2026-12-23
+## [Unreleased] - minor
 
 ### Changed
 
+- collect changes in an `[Unreleased]` section of each changelog, with versions and dates set when released, so that many pull requests can be merged before a release
+  - versions that were never published are combined into the `[Unreleased]` sections, and the versions of packages returned to those last published
+  - the release workflow commits and tags the new versions, and drafts a GitHub release. Publishing that release then publishes the packages
+  - `danger` checks for new `[Unreleased]` entries, and that packages can be released with those that depend on them. The previous check of dependent packages never found any
+- packages depend on each other using version ranges, rather than `file:` links that were replaced with exact versions by [`workspace-version`](https://github.com/Roaders/workspace-version) when publishing
 - continue independently of [the original repository](https://github.com/ASOS/web-toggle-point), with packages published under the `@web-toggle-point` scope, rather than `@asos`
 - repository, issue and documentation links, and code ownership, to point to [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
 - updated all GitHub actions to their latest major versions
@@ -26,17 +31,11 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 - updated dependencies with `npm audit fix --force`, to resolve all reported vulnerabilities
   - add platform-specific packages that were missing from the lockfile
   - override `parse5`, used by `jest-environment-jsdom`, with [a version that is not vulnerable](https://github.com/advisories/GHSA-wp8c-jm64-5g84)
+- updated `eslint` to 9.38.0
 
 ### Fixed
 
 - merging of automation test reports, which overwrote each other when downloaded in the pull request checks ([issue 15](https://github.com/TomStrepsil/web-toggle-point/issues/15))
-
-## [0.13.1] - 2025-11-14
-
-### Changed
-
-- Moved to v5 of [`upload-artifact`](https://github.com/actions/upload-artifact) and [`download-artifact`](https://github.com/actions/download-artifact) actions
-- updated `eslint` to 9.38.0
 
 ## [0.13.0] - 2025-10-21
 
