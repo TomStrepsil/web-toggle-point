@@ -1,10 +1,8 @@
-/**
- * @jest-environment node
- */
+// @vitest-environment node
 import serializationFactory from ".";
 
 describe("serializationFactory, when there is no document", () => {
-  const logWarning = jest.fn();
+  const logWarning = vi.fn();
   let result;
 
   beforeEach(() => {

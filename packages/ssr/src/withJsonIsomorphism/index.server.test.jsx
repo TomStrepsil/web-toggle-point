@@ -1,16 +1,16 @@
-/**
- * @jest-environment node
- */
+// @vitest-environment node
 import withJsonIsomorphism from ".";
 import serializationFactory from "../serializationFactory";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const mockJSONScript = "test-json-script";
 const mockSerialization = {
-  getScriptReactElement: jest.fn(() => <script id={mockJSONScript} />),
-  getJSONFromScript: jest.fn()
+  getScriptReactElement: vi.fn(() => <script id={mockJSONScript} />),
+  getJSONFromScript: vi.fn()
 };
-jest.mock("../serializationFactory", () => jest.fn(() => mockSerialization));
+vi.mock("../serializationFactory", () => ({
+  default: vi.fn(() => mockSerialization)
+}));
 
 describe("withJsonIsomorphism, when rendering on the server", () => {
   let Wrapped, Test, markup;
@@ -22,8 +22,8 @@ describe("withJsonIsomorphism, when rendering on the server", () => {
   const context = expect.anything();
 
   beforeEach(() => {
-    jest.clearAllMocks();
-    Wrapped = jest.fn(() => <div id={testDiv} />);
+    vi.clearAllMocks();
+    Wrapped = vi.fn(() => <div id={testDiv} />);
     Test = withJsonIsomorphism(Wrapped, logWarning, {
       scriptId,
       propName

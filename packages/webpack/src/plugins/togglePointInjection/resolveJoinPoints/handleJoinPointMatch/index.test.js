@@ -3,9 +3,9 @@ import { SCHEME, JOIN_POINTS } from "../../constants";
 import getIssuerModule from "./getIssuerModule";
 import resourceProxyExistsInRequestChain from "./resourceProxyExistsInRequestChain";
 
-jest.mock("./getIssuerModule", () => jest.fn());
-jest.mock("./resourceProxyExistsInRequestChain", () => jest.fn());
-jest.mock("../../constants", () => ({
+vi.mock("./getIssuerModule", () => ({ default: vi.fn() }));
+vi.mock("./resourceProxyExistsInRequestChain", () => ({ default: vi.fn() }));
+vi.mock("../../constants", () => ({
   SCHEME: "test-scheme",
   JOIN_POINTS: "test-join-points"
 }));
@@ -19,7 +19,7 @@ describe("handleJoinPointMatch", () => {
   let resolveData;
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     resolveData = {
       request: mockOriginalRequest
     };

@@ -34,16 +34,14 @@
     "@rollup/plugin-babel": "^6.0.2",
     "@rollup/plugin-commonjs": "^25.0.4",
     "@rollup/plugin-node-resolve": "^15.2.1",
-    "@types/jsesc": "^3.0.3",
     "@types/node": "^24.9.1",
     "@types/react": "^19.2.2",
-    "babel-jest": "^27.0.6",
+    "@vitest/eslint-plugin": "1.6.27",
     "danger": "^13.0.3",
     "eslint": "^9.38.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-import-resolver-typescript": "^3.10.1",
     "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jest": "^28.9.0",
     "eslint-plugin-jsdoc": "^50.5.0",
     "eslint-plugin-playwright": "^1.8.3",
     "eslint-plugin-prettier": "^5.2.1",
@@ -57,12 +55,8 @@
     "rollup": "^3.29.2",
     "semver": "^7.8.6",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.46.2"
-  },
-  "overrides": {
-    "jest-environment-jsdom": {
-      "parse5": "^8.1.1"
-    }
+    "typescript-eslint": "^8.46.2",
+    "vitest": "^5.1.2"
   },
   "workspaces": [
     "packages/features",

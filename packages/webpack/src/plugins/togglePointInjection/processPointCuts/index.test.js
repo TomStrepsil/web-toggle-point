@@ -2,10 +2,10 @@ import processVariantFiles from "./processVariantFiles/index.js";
 import getVariantPaths from "./getVariantPaths.js";
 import processPointCuts from "./index.js";
 
-jest.mock("./processVariantFiles/index", () => jest.fn());
-jest.mock("./getVariantPaths", () =>
-  jest.fn(() => Symbol("test-variant-files"))
-);
+vi.mock("./processVariantFiles/index", () => ({ default: vi.fn() }));
+vi.mock("./getVariantPaths", () => ({
+  default: vi.fn(() => Symbol("test-variant-files"))
+}));
 
 describe("processPointCuts", () => {
   const pointCuts = new Map([
@@ -19,7 +19,7 @@ describe("processPointCuts", () => {
   let warnings, joinPointFiles;
 
   beforeEach(async () => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     ({ warnings, joinPointFiles } = await processPointCuts({
       appRoot,
       fileSystem,

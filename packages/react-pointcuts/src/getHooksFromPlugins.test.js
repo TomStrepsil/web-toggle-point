@@ -6,8 +6,8 @@ describe("getHooksFromPlugins", () => {
   describe("when provided some plugins", () => {
     const plugins = [
       { onSomeOtherThing: () => {} },
-      { onSomeThing: jest.fn() },
-      { onSomeThing: jest.fn(), onSomeOtherThing: () => {} }
+      { onSomeThing: vi.fn() },
+      { onSomeThing: vi.fn(), onSomeOtherThing: () => {} }
     ];
 
     beforeEach(() => {

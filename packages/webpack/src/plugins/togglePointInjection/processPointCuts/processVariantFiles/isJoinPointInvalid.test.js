@@ -4,10 +4,10 @@ import { memfs } from "memfs";
 import validateConfigSchema from "./validateConfigSchema";
 import { join } from "path";
 
-jest.mock("../../constants", () => ({
+vi.mock("../../constants", () => ({
   TOGGLE_CONFIG: "test-toggle-config-filename"
 }));
-jest.mock("./validateConfigSchema", () => jest.fn());
+vi.mock("./validateConfigSchema", () => ({ default: vi.fn() }));
 
 const appRoot = "test-app-root";
 const directory = "test-join-directory";
@@ -23,8 +23,8 @@ describe("isJoinPointInvalid", () => {
     configFiles = new Map();
     ({ fs: fileSystem, vol } = memfs());
     vol.fromJSON({ [join(appRoot, directory)]: {} });
-    jest.spyOn(fileSystem, "stat");
-    jest.spyOn(fileSystem, "readFile");
+    vi.spyOn(fileSystem, "stat");
+    vi.spyOn(fileSystem, "readFile");
   });
 
   const act = () =>
@@ -48,7 +48,7 @@ describe("isJoinPointInvalid", () => {
           )
         ).toHaveLength(1);
         if (fileSystem.readFile.mock.calls.length) {
-          // eslint-disable-next-line jest/no-conditional-expect
+          // eslint-disable-next-line vitest/no-conditional-expect
           expect(
             fileSystem.readFile.mock.calls.filter(
               ([path]) => path === toggleConfigPath

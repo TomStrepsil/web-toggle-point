@@ -2,17 +2,17 @@ import withErrorBoundary from "./withErrorBoundary";
 import { render, screen } from "@testing-library/react";
 import { createRef, forwardRef } from "react";
 
-const mockOnVariantError = jest.fn();
+const mockOnVariantError = vi.fn();
 
 describe("withErrorBoundary", () => {
   const inboundProps = { "test-prop": Symbol("test-value") };
   const mockFallback = "test-mock-fallback";
   const MockFallback = forwardRef(
-    jest.fn((_, ref) => <div ref={ref} data-testid={mockFallback} />)
+    vi.fn((_, ref) => <div ref={ref} data-testid={mockFallback} />)
   );
   const mockVariant = "test-mock-variant";
   const MockVariant = forwardRef(
-    jest.fn((_, ref) => <div ref={ref} data-testid={mockVariant} />)
+    vi.fn((_, ref) => <div ref={ref} data-testid={mockVariant} />)
   );
   const mockErrorMessage = "test-error";
   const mockRef = createRef();
@@ -22,7 +22,7 @@ describe("withErrorBoundary", () => {
   };
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     mockError = new Error(mockErrorMessage);
   });
 
@@ -53,7 +53,7 @@ describe("withErrorBoundary", () => {
 
     describe("when rendering the variant and an error occurs", () => {
       beforeEach(() => {
-        jest.spyOn(console, "error").mockImplementation(() => {});
+        vi.spyOn(console, "error").mockImplementation(() => {});
         const Boundaried = withErrorBoundary({
           Variant: MockErrorVariant,
           fallback: MockFallback,

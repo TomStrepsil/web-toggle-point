@@ -19,7 +19,7 @@ export const createMockGraph = ({ depth, siblingsAtEachDepthCount }) => {
   const rootNode = createNode();
   createGraph(rootNode, depth, siblingsAtEachDepthCount);
 
-  const getIncomingConnections = jest.fn(function* (module) {
+  const getIncomingConnections = vi.fn(function* (module) {
     function* traverse(node) {
       if (node.resource === module.resource) {
         yield* issuersMap.get(node).map((node) => ({

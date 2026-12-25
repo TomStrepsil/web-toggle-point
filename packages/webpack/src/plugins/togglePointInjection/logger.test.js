@@ -1,14 +1,14 @@
 import Logger from "./logger";
 import { PLUGIN_NAME } from "./constants";
 
-jest.mock("./constants", () => ({
+vi.mock("./constants", () => ({
   PLUGIN_NAME: "test-plugin-name"
 }));
 
 describe("logger", () => {
   let logger;
-  const compilationLogger = { info: jest.fn(), warn: jest.fn() };
-  const compilation = { getLogger: jest.fn(() => compilationLogger) };
+  const compilationLogger = { info: vi.fn(), warn: vi.fn() };
+  const compilation = { getLogger: vi.fn(() => compilationLogger) };
 
   beforeEach(() => {
     logger = new Logger(compilation);

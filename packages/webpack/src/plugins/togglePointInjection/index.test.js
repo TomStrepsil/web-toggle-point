@@ -8,40 +8,40 @@ import fillDefaultOptionalValues from "./fillDefaultOptionalValues.js";
 import { validate } from "schema-utils";
 import schema from "./schema.json";
 
-jest.mock("./logger.js", () =>
-  jest.fn(function () {
-    this.logWarnings = jest.fn();
-    this.logJoinPoints = jest.fn();
+vi.mock("./logger.js", () => ({
+  default: vi.fn(function () {
+    this.logWarnings = vi.fn();
+    this.logJoinPoints = vi.fn();
   })
-);
-jest.mock("./constants", () => ({
+}));
+vi.mock("./constants", () => ({
   PLUGIN_NAME: "test-plugin-name"
 }));
-jest.mock("./processPointCuts/index.js", () => jest.fn());
-jest.mock("./resolveJoinPoints/index.js", () => jest.fn());
-jest.mock("./setupSchemeModules/index.js", () => jest.fn());
-jest.mock("schema-utils", () => ({ validate: jest.fn() }));
-jest.mock("./schema.json", () => Symbol("test-json"));
+vi.mock("./processPointCuts/index.js", () => ({ default: vi.fn() }));
+vi.mock("./resolveJoinPoints/index.js", () => ({ default: vi.fn() }));
+vi.mock("./setupSchemeModules/index.js", () => ({ default: vi.fn() }));
+vi.mock("schema-utils", () => ({ validate: vi.fn() }));
+vi.mock("./schema.json", () => ({ default: Symbol("test-json") }));
 const mockNormalModule = Symbol("test-normal-module");
-jest.mock("./fillDefaultOptionalValues.js", () =>
-  jest.fn((options) => ({
+vi.mock("./fillDefaultOptionalValues.js", () => ({
+  default: vi.fn((options) => ({
     ...options,
     webpackNormalModule: mockNormalModule
   }))
-);
+}));
 
 describe("togglePointInjection", () => {
   let togglePointInjection, compiler, options;
   const pointCuts = [{ name: "test-name", togglePointModule: "test-module" }];
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     compiler = {
       context: "test-context",
       inputFileSystem: Symbol("test-input-file-system"),
       hooks: {
-        beforeCompile: { tapPromise: jest.fn() },
-        compilation: { tap: jest.fn() }
+        beforeCompile: { tapPromise: vi.fn() },
+        compilation: { tap: vi.fn() }
       }
     };
   });

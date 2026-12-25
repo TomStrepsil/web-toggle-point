@@ -3,22 +3,22 @@ import { render, screen } from "@testing-library/react";
 import reactContextFeaturesStoreFactory from "./reactContextFeaturesStoreFactory";
 import ssrBackedReactContextFeaturesStoreFactory from "./ssrBackedReactContextFeaturesStoreFactory";
 
-const MockSSRBackedFeaturesProvider = jest.fn(({ children }) => (
+const MockSSRBackedFeaturesProvider = vi.fn(({ children }) => (
   <div data-testid="test-ssr-backed-features-provider">{children}</div>
 ));
-jest.mock("@web-toggle-point/ssr", () => ({
-  withJsonIsomorphism: jest.fn(() => MockSSRBackedFeaturesProvider)
+vi.mock("@web-toggle-point/ssr", () => ({
+  withJsonIsomorphism: vi.fn(() => MockSSRBackedFeaturesProvider)
 }));
 const mockOtherStuff = {
   [Symbol("rest")]: Symbol("rest")
 };
 const mockReactContextFeaturesStoreFactory = {
-  providerFactory: jest.fn(),
+  providerFactory: vi.fn(),
   ...mockOtherStuff
 };
-jest.mock("./reactContextFeaturesStoreFactory", () =>
-  jest.fn(() => mockReactContextFeaturesStoreFactory)
-);
+vi.mock("./reactContextFeaturesStoreFactory", () => ({
+  default: vi.fn(() => mockReactContextFeaturesStoreFactory)
+}));
 
 describe("ssrBackedReactContextFeaturesStoreFactory", () => {
   let props, result;
@@ -108,6 +108,8 @@ describe("ssrBackedReactContextFeaturesStoreFactory", () => {
     makeCommonAssertions();
 
     it("should create the ssr-backed component with a namespaced script id", () => {
+      result.providerFactory();
+
       expect(withJsonIsomorphism).toHaveBeenCalledWith(
         expect.anything(),
         expect.anything(),
@@ -126,6 +128,8 @@ describe("ssrBackedReactContextFeaturesStoreFactory", () => {
     makeCommonAssertions();
 
     it("should create the ssr-backed component with a default namespaced script id", () => {
+      result.providerFactory();
+
       expect(withJsonIsomorphism).toHaveBeenCalledWith(
         expect.anything(),
         expect.anything(),

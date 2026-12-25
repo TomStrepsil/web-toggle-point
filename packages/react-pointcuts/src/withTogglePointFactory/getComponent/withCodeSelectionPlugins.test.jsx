@@ -4,8 +4,8 @@ import { forwardRef } from "react";
 
 describe("withCodeSelectionPlugins", () => {
   const codeSelectionPlugins = [
-    { name: "Plugin1", onCodeSelected: jest.fn() },
-    { name: "Plugin2", onCodeSelected: jest.fn(), onSomeOtherThing: () => {} }
+    { name: "Plugin1", onCodeSelected: vi.fn() },
+    { name: "Plugin2", onCodeSelected: vi.fn(), onSomeOtherThing: () => {} }
   ];
   const rest = {
     testProp: Symbol("test-value"),
@@ -23,7 +23,7 @@ describe("withCodeSelectionPlugins", () => {
         expect(plugin.onCodeSelected).toHaveBeenCalledTimes(1);
         expect(plugin.onCodeSelected).toHaveBeenCalledWith(rest);
         if (lastPlugin) {
-          // eslint-disable-next-line jest/no-conditional-expect
+          // eslint-disable-next-line vitest/no-conditional-expect
           expect(plugin.onCodeSelected).toHaveBeenCalledBefore(
             lastPlugin.onCodeSelected
           );
@@ -44,7 +44,7 @@ describe("withCodeSelectionPlugins", () => {
       let Wrapped;
 
       beforeEach(() => {
-        jest.clearAllMocks();
+        vi.clearAllMocks();
         TestComponent.displayName = displayName;
         TestComponent.name = name;
 

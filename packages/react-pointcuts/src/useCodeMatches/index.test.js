@@ -4,9 +4,13 @@ import getMatchedVariant from "./getMatchedVariant";
 import getMatchedFeatures from "./getMatchedFeatures";
 
 const mockMatchedVariant = Symbol("test-matched-variant");
-jest.mock("./getMatchedVariant", () => jest.fn(() => mockMatchedVariant));
+vi.mock("./getMatchedVariant", () => ({
+  default: vi.fn(() => mockMatchedVariant)
+}));
 const mockMatchedFeatures = Symbol("test-matched-features");
-jest.mock("./getMatchedFeatures", () => jest.fn(() => mockMatchedFeatures));
+vi.mock("./getMatchedFeatures", () => ({
+  default: vi.fn(() => mockMatchedFeatures)
+}));
 
 describe("useCodeMatches", () => {
   let result, rerender;
@@ -53,7 +57,7 @@ describe("useCodeMatches", () => {
 
   describe("when the active features change", () => {
     beforeEach(() => {
-      jest.clearAllMocks();
+      vi.clearAllMocks();
       activeFeatures = { ["test-new-feature"]: "test-value" };
       rerender({ featuresMap, activeFeatures });
     });
@@ -64,7 +68,7 @@ describe("useCodeMatches", () => {
 
   describe("when re-rendering without an active features change", () => {
     beforeEach(() => {
-      jest.clearAllMocks();
+      vi.clearAllMocks();
       rerender({ featuresMap, activeFeatures });
     });
 

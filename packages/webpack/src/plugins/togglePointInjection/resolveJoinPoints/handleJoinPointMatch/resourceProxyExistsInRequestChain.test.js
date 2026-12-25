@@ -7,7 +7,7 @@ describe("resourceProxyExistsInRequestChain", () => {
   let result;
 
   describe("when the issuer module is the proxy resource", () => {
-    const moduleGraph = { getIncomingConnections: jest.fn() };
+    const moduleGraph = { getIncomingConnections: vi.fn() };
 
     beforeEach(() => {
       result = resourceProxyExistsInRequestChain({
@@ -124,7 +124,7 @@ describe("resourceProxyExistsInRequestChain", () => {
             let count = 0;
             const newModuleGraph = {
               ...moduleGraph,
-              getIncomingConnections: jest.fn().mockImplementation((module) => {
+              getIncomingConnections: vi.fn().mockImplementation((module) => {
                 if (count++ === 10) {
                   count = 0;
                   return moduleGraph.getIncomingConnections(issuerModule);

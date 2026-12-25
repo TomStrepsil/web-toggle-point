@@ -8,7 +8,7 @@ import packagesConfig from "./eslint.config.mjs";
 
 export default defineConfig([
   {
-    files: ["**/*.{js,ts,tsx}"],
+    files: ["**/*.{js,jsx,ts,tsx}"],
     ignores: ["**/docs/**"],
     extends: [
       react.configs.flat.recommended,

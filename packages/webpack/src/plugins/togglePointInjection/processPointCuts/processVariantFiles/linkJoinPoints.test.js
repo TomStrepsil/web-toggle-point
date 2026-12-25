@@ -1,7 +1,7 @@
 import linkJoinPoints from "./linkJoinPoints";
 import { JOIN_POINTS, SCHEME } from "../../constants.js";
 
-jest.mock("../../constants.js", () => ({
+vi.mock("../../constants.js", () => ({
   JOIN_POINTS: "mockedJoinPoints",
   SCHEME: "mockedScheme"
 }));

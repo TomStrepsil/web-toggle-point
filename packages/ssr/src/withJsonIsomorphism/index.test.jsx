@@ -3,10 +3,12 @@ import serializationFactory from "../serializationFactory";
 import { render } from "@testing-library/react";
 
 const mockSerialization = {
-  getScriptReactElement: jest.fn(() => <script />),
-  getJSONFromScript: jest.fn()
+  getScriptReactElement: vi.fn(() => <script />),
+  getJSONFromScript: vi.fn()
 };
-jest.mock("../serializationFactory", () => jest.fn(() => mockSerialization));
+vi.mock("../serializationFactory", () => ({
+  default: vi.fn(() => mockSerialization)
+}));
 
 describe("withJsonIsomorphism", () => {
   let Wrapped, Test, props;
@@ -16,11 +18,11 @@ describe("withJsonIsomorphism", () => {
   const context = expect.anything();
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     props = {
       ["test-key"]: Symbol("test-value")
     };
-    Wrapped = jest.fn(() => <div />);
+    Wrapped = vi.fn(() => <div />);
   });
 
   describe("when there is no script in the document", () => {
@@ -106,7 +108,7 @@ describe("withJsonIsomorphism", () => {
 
     describe("when new props are passed to the component", () => {
       beforeEach(() => {
-        jest.clearAllMocks();
+        vi.clearAllMocks();
       });
 
       const makeCommonAssertions = () => {

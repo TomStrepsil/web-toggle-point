@@ -25,9 +25,9 @@ describe("pluginsHookFactory", () => {
 
   describe("when the plugins hook factory is called with plugins", () => {
     const plugins = [
-      { onCodeSelected: jest.fn() },
-      { onCodeSelected: jest.fn() },
-      { onCodeSelected: jest.fn() }
+      { onCodeSelected: vi.fn() },
+      { onCodeSelected: vi.fn() },
+      { onCodeSelected: vi.fn() }
     ];
 
     beforeEach(() => {
@@ -50,7 +50,7 @@ describe("pluginsHookFactory", () => {
         plugins.forEach((plugin) => {
           expect(plugin.onCodeSelected).toHaveBeenCalledWith(...args);
           if (lastPlugin) {
-            // eslint-disable-next-line jest/no-conditional-expect
+            // eslint-disable-next-line vitest/no-conditional-expect
             expect(plugin.onCodeSelected).toHaveBeenCalledAfter(
               lastPlugin.onCodeSelected
             );

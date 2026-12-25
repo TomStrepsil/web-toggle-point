@@ -2,13 +2,15 @@ import { POINT_CUTS, SCHEME } from "../../constants.js";
 import generateJoinPoint from "./index.js";
 import importCodeGenerator from "./importCodeGenerator.js";
 
-jest.mock("../../constants", () => ({
+vi.mock("../../constants", () => ({
   SCHEME: "test-scheme",
   POINT_CUTS: "test-point-cuts"
 }));
 const mockImportCode =
   "const joinPoint = 'test-join-point'; const variantPathMap = 'test-variants';";
-jest.mock("./importCodeGenerator.js", () => jest.fn(() => mockImportCode));
+vi.mock("./importCodeGenerator.js", () => ({
+  default: vi.fn(() => mockImportCode)
+}));
 
 describe("generateJoinPoint", () => {
   const joinPointPath = "/test-path";

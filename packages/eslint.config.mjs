@@ -1,18 +1,25 @@
 import { defineConfig } from "eslint/config";
 import globals from "globals";
-import jest from "eslint-plugin-jest";
 import rootConfig from "../eslint.config.mjs";
 import tseslint from "typescript-eslint";
+import vitest from "@vitest/eslint-plugin";
 
 const typeScripts = ["src/**/*.{ts,tsx}"];
+const tests = ["**/*.test.{js,jsx}", "test/**/*.js", "vitest.setup.js"];
 const rootConfigWithTypeScript = rootConfig.map((config) =>
   config.files?.includes("**/*.{js,mjs}")
-    ? { ...config, files: [...config.files, ...typeScripts] }
+    ? { ...config, files: [...config.files, "**/*.jsx", ...typeScripts] }
     : config
 );
 
 export default defineConfig([
-  jest.configs["flat/recommended"],
+  {
+    files: tests,
+    ...vitest.configs.recommended,
+    languageOptions: {
+      globals: vitest.environments.env.globals
+    }
+  },
   rootConfigWithTypeScript,
   {
     settings: {
@@ -39,7 +46,7 @@ export default defineConfig([
     }
   },
   {
-    files: ["**/*.test.js", "prepare-publish.mjs"],
+    files: ["**/*.test.{js,jsx}", "prepare-publish.mjs"],
     languageOptions: {
       globals: globals.node
     }

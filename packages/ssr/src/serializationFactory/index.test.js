@@ -2,7 +2,7 @@ import serializationFactory from "./index";
 import { render } from "@testing-library/react";
 
 describe("serializationFactory", () => {
-  const logWarning = jest.fn();
+  const logWarning = vi.fn();
   const id = "test-id";
   const content = { test: "</script><!--<script>" };
   const escapedContent = String.raw`{"test":"\u003c/script>\u003c!--\u003cscript>"}`;

@@ -5,26 +5,25 @@ import { renderHook } from "@testing-library/react";
 import useCodeMatches from "../useCodeMatches";
 
 const mockMatches = { matchedFeatures: Symbol("test-matched-features") };
-jest.mock("../useCodeMatches", () => jest.fn(() => mockMatches));
+vi.mock("../useCodeMatches", () => ({ default: vi.fn(() => mockMatches) }));
 const mockCodeSelectionPlugins = Symbol("test-code-selection-plugins");
-jest.mock("../getHooksFromPlugins", () =>
-  jest.fn(() => mockCodeSelectionPlugins)
-);
-jest.mock("./pluginsHookFactory", () => jest.fn());
+vi.mock("../getHooksFromPlugins", () => ({
+  default: vi.fn(() => mockCodeSelectionPlugins)
+}));
+vi.mock("./pluginsHookFactory", () => ({ default: vi.fn() }));
 
 describe("withToggledHookFactory", () => {
   let result, toggledHook, variantKey, expectedVariantKey;
 
-  const mockControlHook = jest.fn();
+  const mockControlHook = vi.fn();
   const featuresMap = Symbol("test-features-map");
   const mockPlugins = [Symbol("test-plugin1"), Symbol("test-plugin2")];
   const initialProps = Symbol("test-arg");
   const mockActiveFeatures = Symbol("test-active-features");
-  const getActiveFeatures = jest.fn(() => mockActiveFeatures);
+  const getActiveFeatures = vi.fn(() => mockActiveFeatures);
 
   beforeEach(() => {
-    jest.clearAllMocks();
-    jest.mock("../useCodeMatches", () => jest.fn(() => mockMatches));
+    vi.clearAllMocks();
   });
 
   const makeCommonAssertions = () => {
@@ -58,7 +57,7 @@ describe("withToggledHookFactory", () => {
 
       describe("when a variant matches the active features", () => {
         const output = Symbol("test-hook-output");
-        const variant = jest.fn(() => output);
+        const variant = vi.fn(() => output);
 
         beforeEach(() => {
           mockMatches.matchedVariant = {
@@ -102,12 +101,12 @@ describe("withToggledHookFactory", () => {
     };
 
     describe("when there are some code selection plugins", () => {
-      const mockPluginsHook = jest.fn();
+      const mockPluginsHook = vi.fn();
 
       beforeEach(() => {
         mockMatches.matchedVariant = {
           codeRequest: {
-            default: jest.fn()
+            default: vi.fn()
           }
         };
         pluginsHookFactory.mockReturnValueOnce(mockPluginsHook);

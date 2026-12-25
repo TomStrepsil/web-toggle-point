@@ -5,12 +5,12 @@ import processVariantFiles from "./index.js";
 
 const { resolve, join, sep } = posix;
 
-jest.mock("./linkJoinPoints.js", () => jest.fn());
-jest.mock("./isJoinPointInvalid.js", () => jest.fn());
+vi.mock("./linkJoinPoints.js", () => ({ default: vi.fn() }));
+vi.mock("./isJoinPointInvalid.js", () => ({ default: vi.fn() }));
 
 describe("processVariantFiles", () => {
   let joinPointFiles;
-  const pointCut = { name: "test-point-cut", joinPointResolver: jest.fn() };
+  const pointCut = { name: "test-point-cut", joinPointResolver: vi.fn() };
   let warnings;
 
   const variantFileGlob = "test-variant-*.*";
@@ -20,7 +20,7 @@ describe("processVariantFiles", () => {
   const rest = { [Symbol("test-key")]: Symbol("test-value") };
 
   beforeEach(async () => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     warnings = [];
     joinPointFiles = new Map();
   });

@@ -4,12 +4,12 @@ import withCodeSelectionPlugins from "./withCodeSelectionPlugins";
 import { render, screen } from "@testing-library/react";
 import { createRef, forwardRef } from "react";
 
-jest.mock("./withErrorBoundary", () => jest.fn());
-jest.mock("./withCodeSelectionPlugins", () => jest.fn());
+vi.mock("./withErrorBoundary", () => ({ default: vi.fn() }));
+vi.mock("./withCodeSelectionPlugins", () => ({ default: vi.fn() }));
 
 const mockVariantComponent = "test-variant-component";
 const MockVariantComponent = forwardRef(
-  jest.fn((_, ref) => <div ref={ref} data-testid={mockVariantComponent} />)
+  vi.fn((_, ref) => <div ref={ref} data-testid={mockVariantComponent} />)
 );
 
 describe("getComponent", () => {
@@ -17,17 +17,17 @@ describe("getComponent", () => {
   const pluginMarker = Symbol("test-plugin-marker");
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     params = {
       control: () => Symbol("test-base-component"),
       codeSelectionPlugins: Symbol("test-code-selection-plugins"),
       variantErrorPlugins: [
         {
-          onVariantError: jest.fn(() => {
+          onVariantError: vi.fn(() => {
             throw "this errors";
           })
         },
-        { onVariantError: jest.fn() }
+        { onVariantError: vi.fn() }
       ]
     };
     withCodeSelectionPlugins.mockImplementation(({ Component }) => {
@@ -151,7 +151,7 @@ describe("getComponent", () => {
 
       describe("when the variant throws an error, thus the error boundary calls the passed onVariantError method", () => {
         const mockError = Symbol("test-error");
-        const syncMethod = jest.fn();
+        const syncMethod = vi.fn();
 
         beforeEach(() => {
           const [[{ onVariantError }]] = withErrorBoundary.mock.calls;

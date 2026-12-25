@@ -1,14 +1,14 @@
 import pathSegmentToggleHandler from "./pathSegmentToggleHandler.js";
 
 const toggleOutcome = Symbol("test-outcome");
-const togglePoint = jest.fn(() => toggleOutcome);
+const togglePoint = vi.fn(() => toggleOutcome);
 const joinPoint = Symbol("mock-join-point");
 
 describe("pathSegmentToggleHandler", () => {
   let result;
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   [1, 2, 3].forEach((segmentCount) => {

@@ -117,7 +117,7 @@ describe("togglePointInjection", () => {
           joinPointModule: {
             default: baseModuleOutput
           },
-          featuresMap: expect.anything() // jest doesn't have a built-in way to check if an object is a Map
+          featuresMap: expect.anything() // vitest doesn't have a built-in way to check if an object is a Map
         });
         const { featuresMap } = result;
         expect(featuresMap.has(testFeature)).toBe(true);

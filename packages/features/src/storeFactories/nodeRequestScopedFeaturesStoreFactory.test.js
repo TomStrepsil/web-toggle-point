@@ -1,11 +1,11 @@
 import nodeRequestScopedFeaturesStoreFactory from "./nodeRequestScopedFeaturesStoreFactory";
 import { AsyncLocalStorage } from "async_hooks";
 
-jest.mock("async_hooks", () => ({
-  AsyncLocalStorage: jest.fn(() => ({
-    run: jest.fn(),
-    getStore: jest.fn()
-  }))
+const mockStore = { run: vi.fn(), getStore: vi.fn() };
+vi.mock("async_hooks", () => ({
+  AsyncLocalStorage: vi.fn(function () {
+    return mockStore;
+  })
 }));
 
 describe("nodeRequestScopedFeaturesStoreFactory", () => {
@@ -31,23 +31,19 @@ describe("nodeRequestScopedFeaturesStoreFactory", () => {
   describe("when setting a value", () => {
     const value = Symbol("test-value");
     const scopeCallBack = Symbol("test-callback");
-    let storeMock;
 
     beforeEach(() => {
       requestScopedStore.setValue({ value, scopeCallBack });
-      storeMock = AsyncLocalStorage.mock.results[0].value;
     });
 
     it("should scope the value to the descendants of the callback, by running it in the local storage", () => {
-      expect(storeMock.run).toHaveBeenCalledWith(value, scopeCallBack);
+      expect(mockStore.run).toHaveBeenCalledWith(value, scopeCallBack);
     });
 
     describe("when getting the features", () => {
       const returnedValue = Symbol("test-value");
       beforeEach(() => {
-        AsyncLocalStorage.mock.results[0].value.getStore.mockReturnValue(
-          returnedValue
-        );
+        mockStore.getStore.mockReturnValue(returnedValue);
       });
 
       it("should return the value scoped to the current request", () => {

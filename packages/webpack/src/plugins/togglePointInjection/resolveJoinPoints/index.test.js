@@ -3,20 +3,20 @@ import handleJoinPointMatch from "./handleJoinPointMatch";
 import { sep, join } from "path";
 import resolveJoinPoints from ".";
 
-jest.mock("../constants", () => ({
+vi.mock("../constants", () => ({
   PLUGIN_NAME: "test-plugin-name"
 }));
-jest.mock("./handleJoinPointMatch", () => jest.fn());
+vi.mock("./handleJoinPointMatch", () => ({ default: vi.fn() }));
 
 describe("resolveJoinPoints", () => {
   let mockResolvedResource;
-  const mockResolve = jest.fn(
+  const mockResolve = vi.fn(
     (context, lookupStartPath, request, resolveContext, callback) =>
       callback(null, mockResolvedResource)
   );
   const compilation = {
     resolverFactory: {
-      get: jest.fn(() => ({
+      get: vi.fn(() => ({
         resolve: mockResolve
       }))
     }
@@ -24,7 +24,7 @@ describe("resolveJoinPoints", () => {
   const normalModuleFactory = {
     hooks: {
       beforeResolve: {
-        tapPromise: jest.fn()
+        tapPromise: vi.fn()
       }
     }
   };
@@ -64,7 +64,7 @@ describe("resolveJoinPoints", () => {
       beforeEach(() => {
         [, beforeResolveCallback] =
           normalModuleFactory.hooks.beforeResolve.tapPromise.mock.lastCall;
-        jest.clearAllMocks();
+        vi.clearAllMocks();
         beforeResolveCallback();
       });
 

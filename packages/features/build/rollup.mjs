@@ -8,7 +8,7 @@ import { readdir } from "node:fs/promises";
 const extensions = [".mjs", ".js", ".ts", ".tsx"];
 
 const input = (await readdir("./src/storeFactories"))
-  .filter((file) => !file.endsWith(".test.js"))
+  .filter((file) => !file.includes(".test."))
   .map((factory) => `./src/storeFactories/${factory}`);
 
 export default {

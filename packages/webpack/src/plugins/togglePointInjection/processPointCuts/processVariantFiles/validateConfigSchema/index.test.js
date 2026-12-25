@@ -2,11 +2,11 @@ import validateConfigSchema from "./index";
 import { PLUGIN_NAME } from "../../../constants";
 import { validate } from "schema-utils";
 
-jest.mock("schema-utils", () => ({
-  validate: jest.fn()
+vi.mock("schema-utils", () => ({
+  validate: vi.fn()
 }));
-jest.mock("./configSchema.json", () => ({}));
-jest.mock("../../../constants", () => ({
+vi.mock("./configSchema.json", () => ({ default: {} }));
+vi.mock("../../../constants", () => ({
   PLUGIN_NAME: "test-plugin-name"
 }));
 

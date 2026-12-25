@@ -1,7 +1,9 @@
 import webpack from "webpack";
 import fillDefaultOptionalValues from "./fillDefaultOptionalValues.js";
 
-jest.mock("webpack", () => ({ NormalModule: Symbol("test-normal-module") }));
+vi.mock("webpack", () => ({
+  default: { NormalModule: Symbol("test-normal-module") }
+}));
 
 describe("fillDefaultOptionalValues", () => {
   let result;

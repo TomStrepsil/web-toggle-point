@@ -6,24 +6,26 @@ import getHooksFromPlugins from "../getHooksFromPlugins";
 import { createRef, forwardRef } from "react";
 
 const mockMatches = {};
-jest.mock("../useCodeMatches", () => jest.fn(() => mockMatches));
+vi.mock("../useCodeMatches", () => ({ default: vi.fn(() => mockMatches) }));
 const mockCodeSelectionPlugins = Symbol("test-plugins");
 const mockVariantErrorPlugins = Symbol("test-plugins");
-jest.mock("../getHooksFromPlugins", () =>
-  jest.fn(
+vi.mock("../getHooksFromPlugins", () => ({
+  default: vi.fn(
     (_, type) =>
       ({
         onCodeSelected: mockCodeSelectionPlugins,
         onVariantError: mockVariantErrorPlugins
       })[type]
   )
-);
+}));
 const mockVariedComponent = "test-component";
 const MockVariedComponent = forwardRef(
-  jest.fn((_, ref) => <div ref={ref} data-testid={mockVariedComponent} />)
+  vi.fn((_, ref) => <div ref={ref} data-testid={mockVariedComponent} />)
 );
 
-jest.mock("./getComponent", () => jest.fn(() => MockVariedComponent));
+vi.mock("./getComponent", () => ({
+  default: vi.fn(() => MockVariedComponent)
+}));
 
 describe("withTogglePointFactory", () => {
   let rerender;
@@ -31,7 +33,7 @@ describe("withTogglePointFactory", () => {
   const inboundProps = { "test-prop": Symbol("test-value") };
   const mockPlugins = [Symbol("test-plugin1"), Symbol("test-plugin2")];
   const mockActiveFeatures = Symbol("test-active-features");
-  const getActiveFeatures = jest.fn(() => mockActiveFeatures);
+  const getActiveFeatures = vi.fn(() => mockActiveFeatures);
 
   let Toggled, variantKey;
 
@@ -46,7 +48,7 @@ describe("withTogglePointFactory", () => {
         beforeEach(() => {
           mockMatches.matchedFeatures = Symbol("test-features");
           mockMatches.matchedVariant = Symbol("test-variant");
-          jest.clearAllMocks();
+          vi.clearAllMocks();
           const withTogglePoint = withTogglePointFactory({
             getActiveFeatures,
             variantKey: inputVariantKey,
