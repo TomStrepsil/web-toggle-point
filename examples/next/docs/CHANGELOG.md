@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - problems found by the above, including re-attaching key listeners on every render in the "toggled twice" experiment
 - removed an unsupported `logError` option from the "content management" example
+- show the complete `experiments` header value in the documentation of each experiment, including the `decisions` wrapper
 
 ## [0.4.2] - 2026-12-23
 
