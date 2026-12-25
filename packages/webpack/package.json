@@ -7,11 +7,14 @@
   "main": "./lib/main.cjs",
   "exports": {
     "./plugins": {
-      "types": {
-        "import": "./lib/main.d.ts"
+      "import": {
+        "types": "./lib/main.d.ts",
+        "default": "./lib/main.js"
       },
-      "import": "./lib/main.js",
-      "require": "./lib/main.cjs"
+      "require": {
+        "types": "./lib/main.d.cts",
+        "default": "./lib/main.cjs"
+      }
     },
     "./pathSegmentToggleHandler": {
       "types": "./lib/pathSegmentToggleHandler.d.ts",
@@ -38,12 +41,11 @@
     "doc": "docs"
   },
   "scripts": {
-    "build": "npm run clean && rollup -c build/rollup.mjs",
+    "build": "tsdown",
     "prepublishOnly": "node ../prepare-publish.mjs && npm run build",
     "postpublish": "shx rm ./README.md LICENSE",
-    "clean": "rimraf ./lib",
     "docs": "rimraf ./docs/**/*.html && jsdoc -c ../jsdoc.conf.js",
-    "lint": "tsc && eslint build src docs --flag v10_config_lookup_from_file",
+    "lint": "tsc && eslint src docs --flag v10_config_lookup_from_file",
     "lint:fix": "npm run lint -- --fix",
     "test": "vitest run"
   },
@@ -53,21 +55,16 @@
   "devDependencies": {
     "@babel/core": "^7.23.2",
     "@babel/preset-typescript": "^7.27.1",
-    "@rollup/plugin-babel": "^6.0.2",
-    "@rollup/plugin-commonjs": "^25.0.4",
-    "@rollup/plugin-json": "^6.1.0",
-    "@rollup/plugin-node-resolve": "^15.2.1",
     "@types/webpack-env": "^1.18.0",
     "eslint-plugin-jsdoc": "^50.5.0",
     "jsdoc": "^4.0.2",
     "jsdoc-tsimport-plugin": "^1.0.5",
     "memfs": "^4.15.0",
     "rimraf": "^6.0.1",
-    "rollup-plugin-auto-external": "^2.0.0",
-    "rollup-plugin-dts": "^6.5.1",
     "schema-utils": "^4.2.0",
     "shx": "^0.4.0",
     "transform-markdown-links": "^2.1.0",
+    "tsdown": "^0.23.12",
     "vitest": "^5.1.2",
     "webpack": "^5.88.2",
     "webpack-cli": "^4.10.0",

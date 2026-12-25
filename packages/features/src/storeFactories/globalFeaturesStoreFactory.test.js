@@ -53,7 +53,7 @@ describe("globalFeaturesStoreFactory", () => {
 
     beforeEach(() => {
       const { set } = WeakMap.prototype;
-      jest.spyOn(WeakMap.prototype, "set").mockImplementation(function (
+      vi.spyOn(WeakMap.prototype, "set").mockImplementation(function (
         key,
         ...rest
       ) {
@@ -66,7 +66,7 @@ describe("globalFeaturesStoreFactory", () => {
     });
 
     afterEach(() => {
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it("should store the value for later retrieval", () => {
