@@ -90,7 +90,26 @@ The Release workflow has two options, which can both be used from any branch:
 - `dry_run` shows what would change in the job summary, without pushing or releasing
 - `prerelease` makes beta versions, published with the `pre-release` tag on npm. Only a git tag is pushed, so the changes remain unreleased on the branch
 
-#### Setup
+#### Publishing a new package
 
-- `NODE_AUTH_TOKEN` secret: an npm token, needed to publish a package for the first time. After that, [trusted publishing](https://docs.npmjs.com/trusted-publishers) can be used instead, configured for the `publish.yaml` workflow
-- `APP_CLIENT_ID` variable and `APP_PRIVATE_KEY` secret: a GitHub App that can bypass the protection of `main`, to push the release commit. Not needed when `main` is not protected
+Packages are published using [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there are no npm tokens to maintain. This can only be set up for a package that already exists on npm, so the first version must be published by hand:
+
+1. Run the Release workflow with the `prerelease` option, to tag a beta version
+2. Check out the tag, and publish the package from it:
+
+    ```console
+    npm ci
+    npm publish --workspace packages/features --access public --tag pre-release
+    ```
+
+3. Allow the Publish workflow to publish the package:
+
+    ```console
+    npm trust github @web-toggle-point/features --repo TomStrepsil/web-toggle-point --file publish.yaml --allow-publish
+    ```
+
+4. Release within 2 days, since npm expires a trusted publisher that hasn't been used by then
+
+#### Protecting `main`
+
+If `main` is protected, the Release workflow needs a GitHub App that can bypass this to push the release commit, with its details in an `APP_CLIENT_ID` variable and `APP_PRIVATE_KEY` secret.

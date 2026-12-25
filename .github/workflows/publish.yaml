@@ -21,14 +21,8 @@ jobs:
 
       - name: Setup Node
         uses: ./.github/actions/setup-node
-        with:
-          registry-url: https://registry.npmjs.org/
-
-      - name: Update npm to a version supporting trusted publishing
-        run: npm install --global npm@^11.5.1
 
       - name: Publish packages
         run: .github/scripts/publish-packages.sh
         env:
           IS_PRE_RELEASE: ${{ github.event.release.prerelease }}
-          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
