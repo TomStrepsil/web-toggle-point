@@ -3,9 +3,6 @@ import { useState, useEffect } from "react";
 import type { ComponentType } from "react";
 import type { JsonIsomorphismOptions, LogWarning } from "../types";
 
-// eslint-disable-next-line no-empty -- https://github.com/babel/babel/issues/15156
-{
-}
 /**
  * A React Higher-Order-Component that allows serializing data during server-side rendering, via a preceding "application/json" script,
  * which are then realised into a prop when first hydrating on the client. It will be reactive to subsequent non-`undefined` prop values,

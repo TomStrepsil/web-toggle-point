@@ -1,6 +1,7 @@
 import { build } from "webpack-test-utils";
-import { transformFileAsync } from "@babel/core";
+import { readFile } from "node:fs/promises";
 import { posix } from "path";
+import { ModuleKind, ScriptTarget, transpileModule } from "typescript";
 import TogglePointInjection from "./index.js";
 import { PLUGIN_NAME } from "./constants.js";
 
@@ -32,22 +33,25 @@ describe("togglePointInjection", () => {
 
   beforeEach(async () => {
     fileSystem = {
-      "node_modules/@web-toggle-point/webpack/pathSegmentToggleHandler": (
-        await transformFileAsync(
-          posix.resolve(
-            __dirname,
-            "..",
-            "..",
-            "toggleHandlers",
-            "pathSegmentToggleHandler.ts"
+      "node_modules/@web-toggle-point/webpack/pathSegmentToggleHandler":
+        transpileModule(
+          await readFile(
+            posix.resolve(
+              __dirname,
+              "..",
+              "..",
+              "toggleHandlers",
+              "pathSegmentToggleHandler.ts"
+            ),
+            "utf8"
           ),
           {
-            babelrc: false,
-            configFile: false,
-            presets: ["@babel/preset-typescript"]
+            compilerOptions: {
+              module: ModuleKind.ESNext,
+              target: ScriptTarget.ES2022
+            }
           }
-        )
-      ).code
+        ).outputText
     };
   });
 

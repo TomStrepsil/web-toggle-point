@@ -22,7 +22,7 @@ const common = {
         test: /\.jsx?$/,
         exclude: /node_modules/,
         use: {
-          loader: "babel-loader"
+          loader: "swc-loader"
         }
       },
       {

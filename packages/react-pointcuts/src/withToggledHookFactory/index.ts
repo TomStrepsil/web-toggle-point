@@ -8,9 +8,6 @@ import type {
   PointCutFactoryOptions
 } from "../types";
 
-// eslint-disable-next-line no-empty -- https://github.com/babel/babel/issues/15156
-{
-}
 /**
  * A factory function used to create a withToggledHook React hook, wrapping an existing hook/function.
  * @memberof module:web-toggle-point-react-pointcuts

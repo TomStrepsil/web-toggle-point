@@ -1,15 +1,22 @@
-const { transformSync } = require("@babel/core");
+const {
+  JsxEmit,
+  ModuleKind,
+  ScriptTarget,
+  transpileModule
+} = require("typescript");
 
 exports.handlers = {
   beforeParse: (event) => {
     if (/\.tsx?$/.test(event.filename)) {
-      event.source = transformSync(event.source, {
-        filename: event.filename,
-        babelrc: false,
-        configFile: false,
-        retainLines: true,
-        presets: [["@babel/preset-typescript", { onlyRemoveTypeImports: true }]]
-      }).code;
+      event.source = transpileModule(event.source, {
+        fileName: event.filename,
+        compilerOptions: {
+          jsx: JsxEmit.Preserve,
+          module: ModuleKind.ESNext,
+          target: ScriptTarget.ESNext,
+          verbatimModuleSyntax: true
+        }
+      }).outputText;
     }
   }
 };

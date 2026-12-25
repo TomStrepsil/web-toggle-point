@@ -20,4 +20,4 @@ const getPackages = () =>
     });
   });
 
-module.exports = getPackages;
+export default getPackages;

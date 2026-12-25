@@ -1,6 +1,6 @@
 import { execFileSync } from "child_process";
 import { satisfies } from "semver";
-import getPackages from "./get_packages.js";
+import getPackages from "./get_packages";
 
 const getNextVersion = (location) => {
   try {

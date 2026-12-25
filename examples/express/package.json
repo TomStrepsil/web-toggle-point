@@ -34,10 +34,7 @@
     "valtio": "^2.1.5"
   },
   "devDependencies": {
-    "@babel/core": "^7.23.2",
-    "@babel/preset-env": "^7.28.3",
-    "@babel/preset-react": "^7.27.1",
-    "babel-loader": "^9.2.1",
+    "@swc/core": "^1.16.32",
     "css-loader": "^7.1.2",
     "enhanced-tsconfig-paths-webpack-plugin": "^0.2.3",
     "eslint-import-resolver-typescript": "^3.10.1",
@@ -49,6 +46,7 @@
     "prop-types": "^15.7.2",
     "source-map-loader": "^5.0.0",
     "style-loader": "^4.0.0",
+    "swc-loader": "^0.2.7",
     "ts-loader": "^9.5.2",
     "webpack": "^5.38.1",
     "webpack-cli": "^4.7.2",

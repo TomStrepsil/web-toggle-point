@@ -6,9 +6,6 @@ const serialize = (content: unknown) =>
     (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`
   );
 
-// eslint-disable-next-line no-empty -- https://github.com/babel/babel/issues/15156
-{
-}
 /**
  * A factory for creating a serialization object that has methods for serializing and deserializing JSON data in server-rendered web applications.
  * @memberof module:web-toggle-point-ssr
