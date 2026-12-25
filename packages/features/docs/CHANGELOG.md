@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `@babel/runtime` dependency
 - `prop-types` optional peer dependency, along with prop types that were already stripped from the published package
 
+### Fixed
+
+- support versions of Firefox before 146, by not using a `Symbol` as a `WeakMap` key in the `globalFeaturesStoreFactory`
+  - originally fixed in [version 0.4.0](#040---2025-07-15), but re-introduced in [version 0.5.0](#050---2025-10-20)
+
 ## [0.6.0] - 2026-12-23
 
 ### Changed
