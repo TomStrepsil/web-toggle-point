@@ -54,15 +54,5 @@ export default [
       sourceType: "script",
       globals: globals.node
     }
-  },
-  {
-    files: [".github/scripts/*.mjs"],
-    rules: {
-      "import/no-extraneous-dependencies": ["error", { devDependencies: true }],
-      "no-console": "off"
-    },
-    languageOptions: {
-      globals: globals.node
-    }
   }
 ];

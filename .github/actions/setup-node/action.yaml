@@ -10,7 +10,6 @@ runs:
       with:
         node-version-file: .nvmrc
         cache: npm
-        registry-url: https://registry.npmjs.org
 
     - name: Corepack
       run: |

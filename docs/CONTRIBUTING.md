@@ -58,11 +58,7 @@ The heading ends with how much the version should increase when next released: `
 > [!NOTE]
 > Don't update the `version` in any `package.json`. Versions and dates are set by [the release workflow](#releasing).
 
-If a new version of a package will be outside of the range that another package depends on, that package also needs an entry, since it must be released too. You can check for this, and see the versions that would be released, with:
-
-```console
-npm run release:plan
-```
+If a new version of a package will be outside of the range that another package depends on, that package also needs an entry, since it must be released too. The `danger:local` script checks for this.
 
 ## Opening a PR
 
@@ -78,34 +74,38 @@ Merging doesn't publish anything. Changes collect in the `[Unreleased]` sections
 
 ### Releasing
 
-1. Run the [Release workflow](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/release.yaml) on `main`. This will:
-    - set the versions of everything with unreleased changes, and update the ranges of packages that depend on each other
+Run the [Release workflow](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/release.yaml):
+
+- on `main`, to release everything with unreleased changes. This will:
+    - set new versions, and update the ranges with which packages depend on each other
     - move the unreleased changes to a dated section of each changelog
     - commit and tag the above, using the version of the repo root
-    - draft a GitHub release
-2. Review the [draft release](https://github.com/TomStrepsil/web-toggle-point/releases), and publish it. This runs the [Publish workflow](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/publish.yaml), which publishes any package with a version that isn't already on npm. It can be re-run if it fails part-way.
+    - draft a [GitHub release](https://github.com/TomStrepsil/web-toggle-point/releases), to edit and publish when ready
+    - publish the packages to npm
+- on any other branch, to publish beta versions with the `pre-release` tag on npm. The branch isn't changed
 
-The Release workflow has two options, which can both be used from any branch:
+The `dry_run` option shows what would be released in the job summary, without pushing or publishing.
 
-- `dry_run` shows what would change in the job summary, without pushing or releasing
-- `prerelease` makes beta versions, published with the `pre-release` tag on npm. Only a git tag is pushed, so the changes remain unreleased on the branch
+If publishing a package fails, re-run the failed jobs.
 
 #### Publishing a new package
 
 Packages are published using [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there are no npm tokens to maintain. This can only be set up for a package that already exists on npm, so the first version must be published by hand:
 
-1. Run the Release workflow with the `prerelease` option, to tag a beta version
-2. Check out the tag, and publish the package from it:
+1. Run the Release workflow on a branch with the `dry_run` option, to prepare beta versions
+2. Check out that branch, then download the prepared versions from [the workflow run](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/release.yaml) and publish the package:
 
     ```console
+    gh run download <run id> --name packages
     npm ci
     npm publish --workspace packages/features --access public --tag pre-release
+    git restore .
     ```
 
-3. Allow the Publish workflow to publish the package:
+3. Allow the Release workflow to publish the package:
 
     ```console
-    npm trust github @web-toggle-point/features --repo TomStrepsil/web-toggle-point --file publish.yaml --allow-publish
+    npm trust github @web-toggle-point/features --repo TomStrepsil/web-toggle-point --file release.yaml --allow-publish
     ```
 
 4. Release within 2 days, since npm expires a trusted publisher that hasn't been used by then
