@@ -40,7 +40,6 @@
     "test": "jest"
   },
   "dependencies": {
-    "html-react-parser": "^6.1.13",
     "jsesc": "^3.0.2"
   },
   "devDependencies": {

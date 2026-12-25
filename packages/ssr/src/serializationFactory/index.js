@@ -1,15 +1,14 @@
 import jsesc from "jsesc";
-import parse from "html-react-parser";
 
-const getScriptMarkup = (id, { content }) => {
-  return `<script id="${id}" type="application/json">${jsesc(content, {
+const serialize = (content) =>
+  jsesc(content, {
     isScriptContext: true,
     json: true
-  })}</script>`;
-};
+  });
 
 // eslint-disable-next-line prettier/prettier, no-empty -- https://github.com/babel/babel/issues/15156
-{}
+{
+}
 /**
  * A factory for creating a serialization object that has methods for serializing and deserializing JSON data in server-rendered web applications.
  * @memberof module:web-toggle-point-ssr
@@ -60,14 +59,22 @@ const serializationFactory = ({ id, logWarning }) =>
      * @param {object} content The JSON content to be serialized.
      * @returns {string} A string containing markup for a type="application/json" script element with the specified content.
      */
-    getScriptMarkup: getScriptMarkup.bind(null, id),
+    getScriptMarkup({ content }) {
+      return `<script id="${id}" type="application/json">${serialize(content)}</script>`;
+    },
     /**
      * @memberof module:web-toggle-point-ssr.serialization
      * @param {object} content The JSON content to be serialized.
      * @returns {external:React.Component} A react component for rendering a type="application/json" script element with the specified content.
      */
-    getScriptReactElement(...args) {
-      return parse(getScriptMarkup.apply(null, [id, ...args]));
+    getScriptReactElement({ content }) {
+      return (
+        <script
+          id={id}
+          type="application/json"
+          dangerouslySetInnerHTML={{ __html: serialize(content) }}
+        />
+      );
     },
     getJSONFromScript() {
       const input = document.querySelector(`#${id}`)?.textContent;

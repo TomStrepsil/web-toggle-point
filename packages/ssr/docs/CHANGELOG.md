@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - `@babel/runtime` dependency
+- [`html-react-parser`](https://github.com/remarkablemark/html-react-parser) dependency, since the script element can be created by React directly
+  - reduces what is bundled for browsers by about 10 kB, when minified and compressed
+  - CommonJS consumers no longer need a version of Node that supports [`require(esm)`](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require)
 
 ## [0.3.0] - 2026-12-23
 

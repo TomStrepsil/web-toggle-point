@@ -22,7 +22,7 @@ For the server:
   - `getScriptMarkup`
     - returns a `<script type="application/json">` tag, as a string, for direct inclusion in the DOM.  Uses [`jsesc`](https://github.com/mathiasbynens/jsesc/tree/main) to ensure appropriate escaping for JSON.
   - `getScriptReactElement`
-    - returns a react element, wrapping the `getScriptMarkup`
+    - returns a react element, equivalent to the `getScriptMarkup`
     
 For the browser:
   - `getJSONFromScript`
