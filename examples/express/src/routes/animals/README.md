@@ -8,7 +8,7 @@ It also demonstrates the addition of a toggle-specific side-effect, resulting in
 
 ## Setup
 
-1. install [mod header](https://modheader.com/), or some other tool for modifying request headers sent in a browser
+1. install [Requestly](https://requestly.com/products/http-interceptor/modify-http-headers/), or some other tool for modifying request headers sent in a browser
 2. `npm install`
 3. `npm run start`
 4. open `localhost:3002` in a browser, you should receive a `400 version header is required` response

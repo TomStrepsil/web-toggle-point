@@ -6,7 +6,7 @@ sent back to the client, based on decisions held within.
 
 To interact with these experiments, a facsimile / test double fake for the edgeworker is required.
 
-[mod header](https://modheader.com/), or some other tool for modifying request headers should
+[Requestly](https://requestly.com/products/http-interceptor/modify-http-headers/), or some other tool for modifying request headers should
 be used, setting a header called `experiments` with a value of the following type:
 
 ```typescript
@@ -43,13 +43,13 @@ used to drive the toggling.
 
 (from the `examples/next` folder of the monorepo)
 
-1. install [mod header](https://modheader.com/), or some other tool for modifying request headers sent in a browser
+1. install [Requestly](https://requestly.com/products/http-interceptor/modify-http-headers/), or some other tool for modifying request headers sent in a browser
 2. `npm install`
 3. `npm run build`
 4. `npm run start`
 5. open `localhost:3000/fixtures/experiments` in a browser
 
-N.B. To confirm the `experiments` header you've set with `mod header`, you can add `?showExperiments=true` 
+N.B. To confirm the `experiments` header you've set with Requestly, you can add `?showExperiments=true` 
 to the URL to render the value to the top of the page.
 If you're not seeing the experiments header show up, try refreshing the page.  NextJs is perhaps pre-caching 
 the pages.

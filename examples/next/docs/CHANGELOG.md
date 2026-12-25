@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - lint with the recommended rules of each [ESLint](https://eslint.org/) plugin
   - resolve imports using `tsconfig.json`
+- recommend [Requestly](https://requestly.com/products/http-interceptor/modify-http-headers/) for modifying request headers, rather than ModHeader, which was [removed from the Chrome and Edge stores](https://thehackernews.com/2026/07/google-and-microsoft-pull-modheader.html)
 
 ### Fixed
 
