@@ -9,24 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **BREAKING**: renamed package from `@asos/web-toggle-point-features` to `@web-toggle-point/features`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
-- **BREAKING**: published as ES2022, and no longer transpiled or minified for browsers. Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
-  - previously built for Safari & iOS 13+, and the latest versions of other browsers
-- a single build for all environments, rather than separate builds for browsers and servers
-  - `nodeRequestScopedFeaturesStoreFactory` remains unavailable to browser builds
+- **BREAKING**: renamed package from `@asos/web-toggle-point-features` to `@web-toggle-point/features`
+- **BREAKING**: published as ES2022, and no longer minified or transpiled for browsers (previously Safari & iOS 13+). Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
+- a single build, rather than separate ones for browsers and servers
 
 ### Removed
 
 - `@babel/runtime` dependency
-- `prop-types` optional peer dependency, along with prop types that were already stripped from the published package
+- `prop-types` optional peer dependency
 
 ### Fixed
 
 - support a range of `@web-toggle-point/ssr` versions, rather than an exact one
 - include the store factories in the npm package, missing since [version 0.4.0](#040---2025-07-15)
-- support versions of Firefox before 146, by not using a `Symbol` as a `WeakMap` key in the `globalFeaturesStoreFactory`
-  - originally fixed in [version 0.4.0](#040---2025-07-15), but re-introduced in [version 0.5.0](#050---2025-10-20)
-- convert deprecated `unstable_config_lookup_from_file` eslint flag to `v10_config_lookup_from_file` now that [its stable](https://eslint.org/docs/latest/flags/#active-flags) awaiting next major version
+- support versions of Firefox before 146 in `globalFeaturesStoreFactory`, broken in [version 0.5.0](#050---2025-10-20)
+- replaced deprecated `unstable_config_lookup_from_file` eslint flag with `v10_config_lookup_from_file`
 
 ## [0.5.0] - 2025-10-20
 
