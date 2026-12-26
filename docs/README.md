@@ -91,7 +91,7 @@ That process may need telling to include these packages, along with any of their
 - with [`babel-loader`](https://webpack.js.org/loaders/babel-loader/), don't exclude them:
   ```js
   {
-    test: /\.js$/,
+    test: /\.c?js$/,
     exclude: /node_modules[\\/](?!@web-toggle-point[\\/])/,
     loader: "babel-loader"
   }
