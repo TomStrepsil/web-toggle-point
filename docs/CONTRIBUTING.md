@@ -45,6 +45,12 @@ npm run danger:local
 >
 > If you'd like to check just staged commits, you can instead run `npm run danger:local:staged`
 
+If you change anything under `.github/`, also run [jactionlint](https://jactionlint.jdx.dev), which checks the workflows and actions for mistakes and security problems. Install the version in [`.tool-versions`](../.tool-versions) with mise (`mise install`), pipx or the other [installation methods](https://jactionlint.jdx.dev/install). The configuration is in `.github/jactionlint.yaml`:
+
+```console
+jactionlint --online
+```
+
 ### Changelogs
 
 The packages, examples, automation tests and the repo root each have a `docs/CHANGELOG.md`. Add an entry to the `[Unreleased]` section of each one that your change affects.

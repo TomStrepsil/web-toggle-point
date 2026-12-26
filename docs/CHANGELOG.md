@@ -24,6 +24,10 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
   - `danger` checks for new `[Unreleased]` entries, and that the size of the increase isn't lowered while they remain
 - publish using [trusted publishing](https://docs.npmjs.com/trusted-publishers), rather than an npm token
 - pin the version of npm used by GitHub actions, using [Corepack](https://github.com/nodejs/corepack)
+- lint GitHub workflows and actions with [jactionlint](https://jactionlint.jdx.dev), and fix the problems it found
+  - only grant permissions to the jobs that need them
+  - set a timeout for each job
+  - pass inputs to scripts as environment variables
 - packages depend on each other using version ranges, rather than `file:` links that were replaced with exact versions by [`workspace-version`](https://github.com/Roaders/workspace-version) when publishing
 - continue independently of [the original repository](https://github.com/ASOS/web-toggle-point), with packages published under the `@web-toggle-point` scope, rather than `@asos`
 - repository, issue and documentation links, and code ownership, to point to [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
