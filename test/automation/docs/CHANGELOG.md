@@ -5,16 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] - patch
+## [0.1.6] - 2026-12-26
+
+### Changed
+
+- updated [Playwright](https://playwright.dev/) to 1.66
 
 ### Added
 
 - a config for merging reports recorded on different operating systems
 - tag tests with the `CI_ENVIRONMENT_NAME` environment variable, when set, to identify the example and operating system of each test in the merged report
 
+## [0.1.5] - 2025-11-14
+
 ### Changed
 
-- updated [Playwright](https://playwright.dev/) to 1.66
+- update [`@playwright/test`](https://github.com/microsoft/playwright/tree/main/packages/playwright-test) to 1.56.0
 
 ## [0.1.4] - 2025-09-29
 

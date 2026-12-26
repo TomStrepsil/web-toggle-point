@@ -2,6 +2,7 @@ import getPackages from "./get_packages";
 
 const changeLogLocation = "docs/CHANGELOG.md";
 const levels = ["patch", "minor", "major"];
+const latestVersion = /^## \[(\d+\.\d+\.\d+)\]/m;
 const topSection = /^## (.*)\n([\s\S]*?)(?=^## \[|(?![\s\S]))/m;
 
 const getUnreleased = (changeLog = "") => {
@@ -14,7 +15,30 @@ const getUnreleased = (changeLog = "") => {
   };
 };
 
-const checkChangelog = async ({
+const getLatestVersion = (changeLog = "") =>
+  changeLog.match(latestVersion)?.[1];
+
+const checkForNewVersion = async ({
+  fileMatches,
+  expectedChangeLogLocation,
+  locationDescription
+}) => {
+  const { edited } = danger.git.fileMatch(
+    ...fileMatches,
+    `!${expectedChangeLogLocation}`
+  );
+  const diff = await danger.git.diffForFile(expectedChangeLogLocation);
+  if (
+    edited &&
+    getLatestVersion(diff?.before) === getLatestVersion(diff?.after)
+  ) {
+    fail(
+      `Please add a new version to ${expectedChangeLogLocation} for changes to ${locationDescription}`
+    );
+  }
+};
+
+const checkUnreleased = async ({
   fileMatches,
   expectedChangeLogLocation,
   locationDescription
@@ -56,12 +80,17 @@ const checkChangelog = async ({
 schedule(async (resolve) => {
   const packages = await getPackages();
   const packageLocations = packages.map(({ location }) => location);
-  await checkChangelog({
-    fileMatches: ["**/*", `!{${packageLocations.join(",")}}/**/*` , "!package-lock.json"],
+  await checkForNewVersion({
+    fileMatches: [
+      "**/*",
+      `!{${packageLocations.join(",")}}/**/*`,
+      "!package-lock.json"
+    ],
     expectedChangeLogLocation: changeLogLocation,
     locationDescription: "the repo root"
   });
-  for (const { location, name } of packages) {
+  for (const { location, name, private: isPrivate } of packages) {
+    const checkChangelog = isPrivate ? checkForNewVersion : checkUnreleased;
     await checkChangelog({
       fileMatches: [`${location}/**/*`],
       expectedChangeLogLocation: `${location}/${changeLogLocation}`,

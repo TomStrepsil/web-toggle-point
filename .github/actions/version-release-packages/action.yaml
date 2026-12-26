@@ -1,14 +1,10 @@
 name: Version Release
 
-description: Version everything with unreleased changes, dating them in each changelog
+description: Version packages with unreleased changes, dating them in each changelog
 
-inputs:
-  packages:
-    description: Packages to be published, as output by get-public-packages
-    required: true
 outputs:
   version:
-    description: New version of the repo root
+    description: Version of the repo root
     value: ${{ steps.version.outputs.version }}
 runs:
   using: composite
@@ -16,12 +12,6 @@ runs:
     - run: |
         echo ${{ github.action_path }} >> "$GITHUB_PATH"
         echo ${{ github.action_path }}/../get-public-packages >> "$GITHUB_PATH"
-      shell: bash
-
-    - name: Add released packages to the changelog of the repo root
-      run: add-released-packages.sh
-      env:
-        PACKAGES: ${{ inputs.packages }}
       shell: bash
 
     - name: Set versions

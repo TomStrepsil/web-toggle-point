@@ -1,4 +1,4 @@
-for CHANGELOG in $(git ls-files '*docs/CHANGELOG.md'); do
+for CHANGELOG in $(git ls-files 'packages/*/docs/CHANGELOG.md'); do
   LOCATION=${CHANGELOG%docs/CHANGELOG.md}package.json
   NEXT_VERSION=$(get-next-version.sh "$LOCATION") || exit 1
   if [ "$NEXT_VERSION" == "$(jq --raw-output '.version' "$LOCATION")" ]; then

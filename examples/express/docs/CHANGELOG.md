@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] - minor
+## [0.4.1] - 2026-12-26
 
 ### Changed
 
@@ -14,11 +14,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - use its own [Babel](https://babeljs.io/) and [Browserslist](https://browsersl.ist/) configuration
 - lint with the recommended rules of each [ESLint](https://eslint.org/) plugin
 - recommend [Requestly](https://requestly.com/products/http-interceptor/modify-http-headers/) for modifying request headers, rather than ModHeader, which was [removed from the Chrome and Edge stores](https://thehackernews.com/2026/07/google-and-microsoft-pull-modheader.html)
-- added "parallel folder convention" example
 
 ### Fixed
 
 - links to the features package documentation
+
+## [0.4.0] - 2025-10-21
+
+### Changed
+
+- added "parallel folder convention" example
+
+### Fixed
+
 - went ltd cmdr data on the contraction "I'm", converting to "I am" since the "large" example inexplicably no longer text-matched (space before apostrophe)
 
 ## [0.3.1] - 2025-10-21

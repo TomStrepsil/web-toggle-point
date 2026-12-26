@@ -14,14 +14,15 @@ N.B. See changelogs for individual packages, where most change will occur:
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
-## [Unreleased] - minor
+## [0.15.0] - 2026-12-26
 
 ### Changed
 
-- collect changes in an `[Unreleased]` section of each changelog, with versions and dates set when released, so that many pull requests can be merged before a release
+- collect changes to packages in an `[Unreleased]` section of their changelogs, with versions and dates set when released, so that many pull requests can be merged before a release
   - versions that were never published are combined into the `[Unreleased]` sections, and the versions of packages returned to those last published
   - the release workflow commits and tags the new versions, and drafts a GitHub release. It also has a `dry_run` option
   - `danger` checks for new `[Unreleased]` entries, and that the size of the increase isn't lowered while they remain
+  - the repo root, examples and automation tests aren't released, so still have a new version for each change, which `danger` now checks for
 - publish using [trusted publishing](https://docs.npmjs.com/trusted-publishers), rather than an npm token
 - pin the version of npm used by GitHub actions, using [Corepack](https://github.com/nodejs/corepack)
 - lint GitHub workflows and actions with [jactionlint](https://jactionlint.jdx.dev), and fix the problems it found
@@ -29,6 +30,16 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
   - set a timeout for each job
   - pass inputs to scripts as environment variables
 - packages depend on each other using version ranges, rather than `file:` links that were replaced with exact versions by [`workspace-version`](https://github.com/Roaders/workspace-version) when publishing
+- replaced the pull request checks badge in the main `README.md` with npm version badges for each package
+
+### Fixed
+
+- `danger` check that packages are updated along with those they depend on, which never found any
+
+## [0.14.0] - 2026-12-26
+
+### Changed
+
 - continue independently of [the original repository](https://github.com/ASOS/web-toggle-point), with packages published under the `@web-toggle-point` scope, rather than `@asos`
 - repository, issue and documentation links, and code ownership, to point to [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
 - updated all GitHub actions to their latest major versions
@@ -43,8 +54,6 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 - use standard configuration for ESLint
   - lint with the recommended rules of each plugin, also now applied to the Next example and the automation tests
   - move [Prettier](https://prettier.io/) options to `.prettierrc.json`
-- updated `eslint` to 9.38.0
-- replaced the pull request checks badge in the main `README.md` with npm version badges for each package
 
 ### Removed
 
@@ -52,8 +61,14 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
 ### Fixed
 
-- `danger` check that packages are updated along with those they depend on, which never found any
 - merging of automation test reports, which overwrote each other when downloaded in the pull request checks ([issue 15](https://github.com/TomStrepsil/web-toggle-point/issues/15))
+
+## [0.13.1] - 2025-11-14
+
+### Changed
+
+- Moved to v5 of [`upload-artifact`](https://github.com/actions/upload-artifact) and [`download-artifact`](https://github.com/actions/download-artifact) actions
+- updated `eslint` to 9.38.0
 
 ## [0.13.0] - 2025-10-21
 

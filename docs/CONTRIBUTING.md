@@ -53,7 +53,11 @@ jactionlint --online
 
 ### Changelogs
 
-The packages, examples, automation tests and the repo root each have a `docs/CHANGELOG.md`. Add an entry to the `[Unreleased]` section of each one that your change affects.
+The packages, examples, automation tests and the repo root each have a `docs/CHANGELOG.md`. Update each one that your change affects.
+
+#### Packages
+
+Add an entry to the `[Unreleased]` section.
 
 The heading ends with how much the version should increase when next released: `major`, `minor` or `patch`. Set it if there are no other entries, or raise it if your change needs a bigger increase than the changes already there. It can only be lowered when removing an entry:
 
@@ -62,9 +66,21 @@ The heading ends with how much the version should increase when next released: `
 ```
 
 > [!NOTE]
-> Don't update the `version` in any `package.json`. Versions and dates are set by [the release workflow](#releasing).
+> Don't update the `version` in the `package.json` of a package. Versions and dates are set by [the release workflow](#releasing).
 
 If a new version of a package will be outside of the range that another package depends on, that package also needs an entry, since it must be released too. The `danger:local` script checks for this.
+
+#### Repo root, examples and automation tests
+
+These are never released, so don't have an `[Unreleased]` section. Add a new version with today's date:
+
+```markdown
+## [0.15.0] - 2026-12-26
+```
+
+Set the same `version` in the `package.json`, then run `npm install` to update `package-lock.json`.
+
+A breaking change is one that needs people working in this repo to do something differently, such as using a new version of Node or a renamed script. While the version is below `1.0.0`, increase the minor version for these.
 
 ## Opening a PR
 
@@ -76,15 +92,15 @@ Please use the PR template as a guide, but if your change doesn't quite fit it, 
 
 When your feature branch / PR has been tested and has an approval, it is then ready to merge. Please contact the maintainer to action the merge.
 
-Merging doesn't publish anything. Changes collect in the `[Unreleased]` sections until the next release.
+Merging doesn't publish anything. Changes to packages collect in their `[Unreleased]` sections until the next release.
 
 ### Releasing
 
 Run the [Release workflow](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/release.yaml):
 
-- on `main`, to release everything with unreleased changes, so long as they include a package. Changes to only the repo root, examples or automation tests wait for the next release of a package. This will:
+- on `main`, to release every package with unreleased changes. This will:
     - set new versions, and update the ranges with which packages depend on each other
-    - move the unreleased changes to a dated section of each changelog
+    - move their unreleased changes to a dated section of each changelog
     - commit and tag the above, using the version of the repo root
     - draft a [GitHub release](https://github.com/TomStrepsil/web-toggle-point/releases), to edit and publish when ready
     - publish the packages to npm

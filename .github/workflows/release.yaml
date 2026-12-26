@@ -186,8 +186,6 @@ jobs:
         name: Version release packages
         if: ${{ !fromJSON(env.IS_PRE_RELEASE) }}
         uses: ./.github/actions/version-release-packages
-        with:
-          packages: ${{ needs.prepare-publish.outputs.matrix }}
 
       - id: reify
         name: Reify package.json files

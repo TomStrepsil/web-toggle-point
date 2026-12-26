@@ -27,14 +27,12 @@ const checkForUpdates = ({ dependent, range, name, hasVersionUpdate }) => {
 };
 
 schedule(async (resolve) => {
-  getNextVersion(".");
-  const packages = (await getPackages()).map((details) => ({
-    ...details,
-    nextVersion: getNextVersion(details.location)
-  }));
-  const publishedPackages = packages.filter(
-    ({ private: isPrivate }) => !isPrivate
-  );
+  const publishedPackages = (await getPackages())
+    .filter(({ private: isPrivate }) => !isPrivate)
+    .map((details) => ({
+      ...details,
+      nextVersion: getNextVersion(details.location)
+    }));
   for (const {
     name,
     version,
