@@ -76,7 +76,7 @@ Merging doesn't publish anything. Changes collect in the `[Unreleased]` sections
 
 Run the [Release workflow](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/release.yaml):
 
-- on `main`, to release everything with unreleased changes. This will:
+- on `main`, to release everything with unreleased changes, so long as they include a package. Changes to only the repo root, examples or automation tests wait for the next release of a package. This will:
     - set new versions, and update the ranges with which packages depend on each other
     - move the unreleased changes to a dated section of each changelog
     - commit and tag the above, using the version of the repo root
