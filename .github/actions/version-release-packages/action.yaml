@@ -14,8 +14,8 @@ runs:
   using: composite
   steps:
     - run: |
-        echo ${{ github.action_path }} >> $GITHUB_PATH
-        echo ${{ github.action_path }}/../get-public-packages >> $GITHUB_PATH
+        echo ${{ github.action_path }} >> "$GITHUB_PATH"
+        echo ${{ github.action_path }}/../get-public-packages >> "$GITHUB_PATH"
       shell: bash
 
     - name: Add released packages to the changelog of the repo root
@@ -29,5 +29,5 @@ runs:
       shell: bash
 
     - id: version
-      run: echo version=$(jq --raw-output '.version' package.json) >> $GITHUB_OUTPUT
+      run: echo "version=$(jq --raw-output '.version' package.json)" >> "$GITHUB_OUTPUT"
       shell: bash

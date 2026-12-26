@@ -2,12 +2,7 @@ name: Pull Request Checks
 
 on: pull_request
 
-permissions:
-  id-token: write
-  contents: read
-  pull-requests: write
-  statuses: write
-  issues: write
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref }}
@@ -16,6 +11,12 @@ concurrency:
 jobs:
   danger-lint-unit:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+      issues: write
     strategy:
       fail-fast: false
       matrix:
@@ -54,6 +55,9 @@ jobs:
   automation-test:
     name: Automation Tests
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -105,6 +109,9 @@ jobs:
     needs: [automation-test]
 
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
         with:

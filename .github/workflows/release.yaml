@@ -8,9 +8,7 @@ on:
         type: boolean
         default: false
 
-permissions:
-  id-token: write
-  contents: read
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}
@@ -24,9 +22,12 @@ env:
 jobs:
   identify-packages:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       matrix: ${{ steps.details.outputs.details }}
     name: 🗂️ Identify Publishable Packages
+    permissions:
+      contents: read
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -44,11 +45,14 @@ jobs:
   version:
     needs: identify-packages
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
         package: ${{ fromJson(needs.identify-packages.outputs.matrix) }}
     name: ${{ format('🏷️ Version "{0}" Package', matrix.package.shortName) }}
+    permissions:
+      contents: read
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -95,7 +99,7 @@ jobs:
         run: |
           mkdir -p ${{ env.UPDATED_MATRIX_JSON_FOLDER }}
           filePath="${{ env.UPDATED_MATRIX_JSON_FOLDER }}/${{ matrix.package.shortName }}.json"
-          echo filePath="$filePath" >> $GITHUB_OUTPUT
+          echo filePath="$filePath" >> "$GITHUB_OUTPUT"
           echo '${{ toJson(matrix.package) }}' > "$filePath"
         shell: bash
 
@@ -111,6 +115,7 @@ jobs:
 
   prepare-publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: version
     outputs:
       matrix: ${{ steps.updatedPackages.outputs.packageArray }}
@@ -138,11 +143,12 @@ jobs:
 
       - id: updatedPackages
         name: Prepare array of packages to publish to drive matrix
-        run: echo packageArray=$(jq --slurp '.' ${{ env.UPDATED_MATRIX_JSON_FOLDER }}/*) >> $GITHUB_OUTPUT
+        run: echo "packageArray=$(jq --slurp --compact-output '.' ${{ env.UPDATED_MATRIX_JSON_FOLDER }}/*)" >> "$GITHUB_OUTPUT"
         shell: bash
 
   reify-workspace:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: prepare-publish
     outputs:
       version: ${{ steps.push.outputs.version }}
@@ -193,7 +199,7 @@ jobs:
             echo '````diff'
             git diff -- . ':!package-lock.json'
             echo '````'
-          } >> $GITHUB_STEP_SUMMARY
+          } >> "$GITHUB_STEP_SUMMARY"
         shell: bash
 
       - name: Workaround actions/upload-artifact#176
@@ -208,7 +214,7 @@ jobs:
             echo package-lock.json
             echo './packages/*/package.json'
             echo EOF
-          } >> $GITHUB_OUTPUT
+          } >> "$GITHUB_OUTPUT"
         shell: bash
 
       - name: Upload (potentially reified) package.jsons to artifact
@@ -228,13 +234,14 @@ jobs:
           git commit --all --message "Release version $VERSION"
           git tag --annotate "v$VERSION" --message "Release version $VERSION"
           git push --atomic origin "HEAD:$GITHUB_REF" "v$VERSION"
-          echo version=$VERSION >> $GITHUB_OUTPUT
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
         env:
           VERSION: ${{ steps.release-version.outputs.version }}
         shell: bash
 
   draft-release:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: reify-workspace
     if: needs.reify-workspace.outputs.version != ''
     name: 📝 Draft GitHub Release
@@ -253,12 +260,16 @@ jobs:
 
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: [reify-workspace, prepare-publish]
     strategy:
       fail-fast: false
       matrix:
         package: ${{ fromJson(needs.prepare-publish.outputs.matrix) }}
     name: ${{ format('📤 Publish "{0}" Package', matrix.package.shortName) }}
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout git folder
         uses: actions/checkout@v7
@@ -280,7 +291,7 @@ jobs:
 
       - id: newVersion
         name: Get new version from package.json
-        run: echo version=$(jq --raw-output '.version' ${{ matrix.package.location }}) >> $GITHUB_OUTPUT
+        run: echo "version=$(jq --raw-output '.version' ${{ matrix.package.location }})" >> "$GITHUB_OUTPUT"
         shell: bash
 
       - name: Publish package

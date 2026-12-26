@@ -16,11 +16,11 @@ outputs:
 runs:
   using: composite
   steps:
-    - run: echo ${{ github.action_path }} >> $GITHUB_PATH
+    - run: echo ${{ github.action_path }} >> "$GITHUB_PATH"
       shell: bash
 
     - id: latest_published
-      run: echo version=$(get-latest-published-release-version.sh) >> $GITHUB_OUTPUT
+      run: echo "version=$(get-latest-published-release-version.sh)" >> "$GITHUB_OUTPUT"
       env:
         NAME: ${{ inputs.name }}
       shell: bash
@@ -29,7 +29,9 @@ runs:
       if: ${{ steps.latest_published.outputs.version == inputs.version }}
       run: |
         echo "## 👥 Found unchanged version:
-        ${{ inputs.version }}" >> $GITHUB_STEP_SUMMARY
+        $VERSION" >> "$GITHUB_STEP_SUMMARY"
+      env:
+        VERSION: ${{ inputs.version }}
       shell: bash
 
     - if: steps.unchanged.outcome == 'skipped'
@@ -43,11 +45,16 @@ runs:
     - if: ${{ failure() && steps.isNewer.outcome == 'failure' }}
       run: |
         echo "## ⚠️ Found regression:
-        branch version (${{ inputs.version }}) is less than published version (${{ steps.latest_published.outputs.version }})" >> $GITHUB_STEP_SUMMARY
+        branch version ($VERSION) is less than published version ($LATEST_PUBLISHED_VERSION)" >> "$GITHUB_STEP_SUMMARY"
+      env:
+        VERSION: ${{ inputs.version }}
+        LATEST_PUBLISHED_VERSION: ${{ steps.latest_published.outputs.version }}
       shell: bash
 
     - if: steps.unchanged.outcome == 'skipped'
       run: |
         echo "## 🆕 Identified new version:
-        ${{ inputs.version }}" >> $GITHUB_STEP_SUMMARY
+        $VERSION" >> "$GITHUB_STEP_SUMMARY"
+      env:
+        VERSION: ${{ inputs.version }}
       shell: bash
