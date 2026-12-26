@@ -1,3 +1,4 @@
+import { gt } from "semver";
 import getPackages from "./get_packages";
 
 const changeLogLocation = "docs/CHANGELOG.md";
@@ -28,10 +29,10 @@ const checkForNewVersion = async ({
     `!${expectedChangeLogLocation}`
   );
   const diff = await danger.git.diffForFile(expectedChangeLogLocation);
-  if (
-    edited &&
-    getLatestVersion(diff?.before) === getLatestVersion(diff?.after)
-  ) {
+  const before = getLatestVersion(diff?.before);
+  const after = getLatestVersion(diff?.after);
+  const hasNewVersion = after && (!before || gt(after, before));
+  if (edited && !hasNewVersion) {
     fail(
       `Please add a new version to ${expectedChangeLogLocation} for changes to ${locationDescription}`
     );
