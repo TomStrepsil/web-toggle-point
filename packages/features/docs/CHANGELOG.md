@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- support a range of versions of `@web-toggle-point/ssr`, rather than one exact version
+- support a range of `@web-toggle-point/ssr` versions, rather than an exact one
 - include the store factories in the npm package, missing since [version 0.4.0](#040---2025-07-15)
 - support versions of Firefox before 146, by not using a `Symbol` as a `WeakMap` key in the `globalFeaturesStoreFactory`
   - originally fixed in [version 0.4.0](#040---2025-07-15), but re-introduced in [version 0.5.0](#050---2025-10-20)

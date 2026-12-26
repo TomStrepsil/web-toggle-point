@@ -16,25 +16,24 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
 ## [0.15.0] - 2026-12-26
 
+### Added
+
+- a tag and draft GitHub release for each package published
+- `dry_run` option for the release workflow
+- linting of GitHub workflows and actions, using [jactionlint](https://jactionlint.jdx.dev)
+
 ### Changed
 
-- collect changes to packages in an `[Unreleased]` section of their changelogs, with versions and dates set when released, so that many pull requests can be merged before a release
-  - versions that were never published are combined into the `[Unreleased]` sections, and the versions of packages returned to those last published
-  - the release workflow commits the new versions, tags each package and, once they're published to npm, drafts a GitHub release for each, with links to the package and its changelog. It also has a `dry_run` option
-  - `danger` checks for new `[Unreleased]` entries, and that the size of the increase isn't lowered while they remain
-  - the repo root, examples and automation tests aren't released, so still have a new version for each change, which `danger` now checks for
+- collect changes to packages in an `[Unreleased]` section of their changelogs, checked by `danger`, to be versioned and dated when released
 - publish using [trusted publishing](https://docs.npmjs.com/trusted-publishers), rather than an npm token
 - pin the version of npm used by GitHub actions, using [Corepack](https://github.com/nodejs/corepack)
-- lint GitHub workflows and actions with [jactionlint](https://jactionlint.jdx.dev), and fix the problems it found
-  - only grant permissions to the jobs that need them
-  - set a timeout for each job
-  - pass inputs to scripts as environment variables
-- packages depend on each other using version ranges, rather than `file:` links that were replaced with exact versions by [`workspace-version`](https://github.com/Roaders/workspace-version) when publishing
-- replaced the pull request checks badge in the main `README.md` with npm version badges for each package
+- packages depend on each other using version ranges, replacing `file:` links and [`workspace-version`](https://github.com/Roaders/workspace-version)
+- npm version badges in the main `README.md`, replacing the pull request checks badge
 
 ### Fixed
 
-- `danger` check that packages are updated along with those they depend on, which never found any
+- `danger` check for dependent packages that also need updating
+- problems found by jactionlint in the GitHub workflows and actions
 
 ## [0.14.0] - 2026-12-26
 

@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- support a range of versions of `@web-toggle-point/features` and `@web-toggle-point/webpack`, rather than one exact version of each, which prevented [version 0.5.0](#050---2025-09-30) from being installed with the latest versions of either
+- support a range of `@web-toggle-point/features` and `@web-toggle-point/webpack` versions, rather than exact ones
 - corrected the import path of the webpack plugin in the documentation
 - convert deprecated `unstable_config_lookup_from_file` eslint flag to `v10_config_lookup_from_file` now that [its stable](https://eslint.org/docs/latest/flags/#active-flags) awaiting next major version
 - reverted errant linebreak
