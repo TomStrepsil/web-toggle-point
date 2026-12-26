@@ -10,7 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **BREAKING**: renamed package from `@asos/web-toggle-point-react-pointcuts` to `@web-toggle-point/react-pointcuts`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
-- built with a version of [Babel](https://babeljs.io/) that works around a destructuring bug in Safari & iOS versions before 14.1 / 14.5, slightly increasing the size of the package
+- **BREAKING**: published as ES2022, and no longer transpiled or minified for browsers. Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
+  - previously built for Safari & iOS 13+, and the latest versions of other browsers
+- a single build for all environments, rather than separate builds for browsers and servers
+- JSDoc types that TypeScript could not parse, so that all options are recognized when inferring types from the package
+
+### Removed
+
+- `@babel/runtime` dependency
 
 ### Fixed
 

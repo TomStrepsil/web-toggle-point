@@ -1,38 +1,22 @@
-import asosConfigJest from "../peripheral/eslint-config-asosconfig/jest.js";
-import rootConfig from "../eslint.config.mjs";
+import { defineConfig } from "eslint/config";
 import globals from "globals";
+import jest from "eslint-plugin-jest";
+import rootConfig from "../eslint.config.mjs";
 
-export default [
-  ...asosConfigJest,
-  ...rootConfig,
+export default defineConfig([
+  jest.configs["flat/recommended"],
+  rootConfig,
   {
-    files: ["docs/**/*.js"],
-    rules: {
-      "prettier/prettier": "off"
+    files: ["src/**/*.js"],
+    ignores: ["**/*.test.js"],
+    languageOptions: {
+      ecmaVersion: 2022
     }
   },
   {
-    files: ["**/*.test.js"],
+    files: ["**/*.test.js", "prepare-publish.mjs"],
     languageOptions: {
       globals: globals.node
-    }
-  },
-  {
-    files: ["prepare-publish.mjs"],
-    languageOptions: {
-      globals: globals.node
-    }
-  },
-  {
-    files: ["src/**/*.test.*", "build/**/*.js", "**/rollup.mjs"],
-    ignores: ["**/*.snap"],
-    rules: {
-      "import/no-extraneous-dependencies": [
-        "error",
-        {
-          devDependencies: true
-        }
-      ]
     }
   }
-];
+]);

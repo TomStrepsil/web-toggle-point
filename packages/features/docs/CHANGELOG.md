@@ -10,12 +10,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **BREAKING**: renamed package from `@asos/web-toggle-point-features` to `@web-toggle-point/features`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
-- built with a version of [Babel](https://babeljs.io/) that works around a destructuring bug in Safari & iOS versions before 14.1 / 14.5, slightly increasing the size of the package
+- **BREAKING**: published as ES2022, and no longer transpiled or minified for browsers. Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
+  - previously built for Safari & iOS 13+, and the latest versions of other browsers
+- a single build for all environments, rather than separate builds for browsers and servers
+  - `nodeRequestScopedFeaturesStoreFactory` remains unavailable to browser builds
+
+### Removed
+
+- `@babel/runtime` dependency
+- `prop-types` optional peer dependency, along with prop types that were already stripped from the published package
 
 ### Fixed
 
 - support a range of versions of `@web-toggle-point/ssr`, rather than one exact version
 - include the store factories in the npm package, missing since [version 0.4.0](#040---2025-07-15)
+- support versions of Firefox before 146, by not using a `Symbol` as a `WeakMap` key in the `globalFeaturesStoreFactory`
+  - originally fixed in [version 0.4.0](#040---2025-07-15), but re-introduced in [version 0.5.0](#050---2025-10-20)
 - convert deprecated `unstable_config_lookup_from_file` eslint flag to `v10_config_lookup_from_file` now that [its stable](https://eslint.org/docs/latest/flags/#active-flags) awaiting next major version
 
 ## [0.5.0] - 2025-10-20

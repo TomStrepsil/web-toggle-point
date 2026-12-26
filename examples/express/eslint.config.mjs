@@ -1,13 +1,26 @@
-import examplesConfig from "../eslint.config.mjs";
-import asosConfigReact from "../../peripheral/eslint-config-asosconfig/react.js";
-import asosConfigServer from "../../peripheral/eslint-config-asosconfig/server.js";
-import parser from "@typescript-eslint/parser";
+import { defineConfig } from "eslint/config";
 import globals from "globals";
+import importPlugin from "eslint-plugin-import";
+import js from "@eslint/js";
+import jsxA11y from "eslint-plugin-jsx-a11y";
+import parser from "@typescript-eslint/parser";
+import prettier from "eslint-plugin-prettier/recommended";
+import react from "eslint-plugin-react";
+import reactHooks from "eslint-plugin-react-hooks";
+import examplesConfig from "../eslint.config.mjs";
 
-export default [
-  ...[...asosConfigReact, ...asosConfigServer].map((config) => ({
-    files: ["**/*.js", "**/*.jsx", "**/*.ts", "**/*.tsx"],
-    ...config,
+export default defineConfig([
+  {
+    files: ["**/*.{js,jsx,ts,tsx}"],
+    extends: [
+      js.configs.recommended,
+      importPlugin.flatConfigs.recommended,
+      react.configs.flat.recommended,
+      react.configs.flat["jsx-runtime"],
+      reactHooks.configs["recommended-latest"],
+      jsxA11y.flatConfigs.recommended,
+      prettier
+    ],
     settings: {
       "import/resolver": {
         typescript: {
@@ -20,18 +33,9 @@ export default [
       }
     },
     rules: {
-      ...config.rules,
-      "react/prop-types": "off",
-      "prettier/prettier": [
-        "error",
-        {
-          trailingComma: "none",
-          endOfLine: "auto"
-        }
-      ]
+      "react/prop-types": "off"
     },
     languageOptions: {
-      ...config.languageOptions,
       parser,
       globals: {
         CLIENT: "readonly",
@@ -39,13 +43,6 @@ export default [
         ...globals.node
       }
     }
-  })),
-  ...examplesConfig,
-  {
-    rules: {
-      "react/react-in-jsx-scope": "off",
-      "testing-library/no-render-in-lifecycle": "off",
-      "no-console": "off"
-    }
-  }
-];
+  },
+  examplesConfig
+]);

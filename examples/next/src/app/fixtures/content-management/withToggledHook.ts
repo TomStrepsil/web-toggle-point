@@ -7,7 +7,6 @@ const { getFeatures } = featuresStore;
 
 const withTogglePoint = withToggledHookFactory({
   getActiveFeatures: getFeatures,
-  logError: console.log,
   variantKey: "status"
 });
 

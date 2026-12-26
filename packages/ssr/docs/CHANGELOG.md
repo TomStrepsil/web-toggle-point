@@ -10,9 +10,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **BREAKING**: renamed package from `@asos/web-toggle-point-ssr` to `@web-toggle-point/ssr`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
-- built with a version of [Babel](https://babeljs.io/) that works around a destructuring bug in Safari & iOS versions before 14.1 / 14.5, slightly increasing the size of the package
-- updated to v6 of [`html-react-parser`](https://github.com/remarkablemark/html-react-parser), to resolve vulnerabilities
-  - N.B. some of its dependencies are only published as ES modules, so CommonJS consumers need a version of Node that supports [`require(esm)`](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require) (20.19+ or 22.12+), and [Jest](https://jestjs.io/) may need to transform them
+- **BREAKING**: published as ES2022, and no longer transpiled or minified for browsers. Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
+  - previously built for Safari & iOS 13+, and the latest versions of other browsers
+- a single build for all environments, rather than separate builds for browsers and servers
+  - `withJsonIsomorphism` takes its initial value from the script, if there is one in the document, otherwise from the prop
+- `getJSONFromScript` returns `undefined`, without logging a warning, when there is no matching script (or no `document`). Previously returned `null`, with a misleading warning about invalid JSON
+- content is serialized with `JSON.stringify`, escaping any `<` and non-ASCII characters, rather than with [`jsesc`](https://github.com/mathiasbynens/jsesc)
+  - properties that are `undefined`, or functions, are omitted rather than converted to `null`
+  - a `BigInt` now throws an error, rather than being converted to a number
+- JSDoc types that TypeScript could not parse, so that all options are recognized when inferring types from the package
+
+### Removed
+
+- `@babel/runtime` dependency
+- `jsesc` dependency
+  - reduces what is bundled for browsers by about 1.5 kB, when minified and compressed
+- [`html-react-parser`](https://github.com/remarkablemark/html-react-parser) dependency, since the script element can be created by React directly
+  - reduces what is bundled for browsers by about 10 kB, when minified and compressed
 
 ### Fixed
 

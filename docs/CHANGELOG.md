@@ -33,7 +33,17 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 - updated dependencies with `npm audit fix --force`, to resolve all reported vulnerabilities
   - add platform-specific packages that were missing from the lockfile
   - override `parse5`, used by `jest-environment-jsdom`, with [a version that is not vulnerable](https://github.com/advisories/GHSA-wp8c-jm64-5g84)
+- publish packages as ES2022, without transpiling for browsers
+  - [Babel](https://babeljs.io/) is only used to compile [JSX](https://react.dev/learn/writing-markup-with-jsx), and to run unit tests
+  - syntax newer than ES2022 is prevented by [ESLint](https://eslint.org/)
+- use standard configuration for ESLint
+  - lint with the recommended rules of each plugin, also now applied to the Next example and the automation tests
+  - move [Prettier](https://prettier.io/) options to `.prettierrc.json`
 - updated `eslint` to 9.38.0
+
+### Removed
+
+- `peripheral` folder, containing `babel-preset-asos`, `browserslist-config-asos` and `eslint-config-asosconfig`
 
 ### Fixed
 

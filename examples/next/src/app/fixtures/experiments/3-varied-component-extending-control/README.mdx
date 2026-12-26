@@ -9,6 +9,11 @@ The webpack plugin ensures that circular references are avoided.
 
 ## Activation
 
-If an `experiments` header is set, with a `"test-feature": { "bucket": "test-variant" }`
-decision, the "Control 1" component is composed into a "Variant 1", augmenting
+If an `"experiments"` header is set to:
+
+```text
+{"decisions":{"test-feature":{"bucket":"test-variant"}},"audience":"test-audience"}
+```
+
+...the "Control 1" component is composed into a "Variant 1", augmenting
 the control.

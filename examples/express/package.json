@@ -34,9 +34,16 @@
     "valtio": "^2.1.5"
   },
   "devDependencies": {
+    "@babel/core": "^7.23.2",
+    "@babel/preset-env": "^7.28.3",
+    "@babel/preset-react": "^7.27.1",
     "babel-loader": "^9.2.1",
     "css-loader": "^7.1.2",
     "enhanced-tsconfig-paths-webpack-plugin": "^0.2.3",
+    "eslint-import-resolver-typescript": "^3.10.1",
+    "eslint-plugin-jsx-a11y": "^6.7.1",
+    "eslint-plugin-react": "^7.31.10",
+    "eslint-plugin-react-hooks": "^5.0.0",
     "mini-css-extract-plugin": "^2.9.2",
     "path-exists-cli": "^2.0.0",
     "prop-types": "^15.7.2",
@@ -49,5 +56,6 @@
   },
   "peerDependencies": {
     "@playwright/test": "^1.66.1"
-  }
+  },
+  "browserslist": "baseline widely available"
 }

@@ -55,7 +55,6 @@ jobs:
         with:
           sparse-checkout: |
             ${{ matrix.package.location }}
-            peripheral/**
             package.json
             package-lock.json
             .nvmrc

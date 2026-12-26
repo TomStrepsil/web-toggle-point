@@ -9,7 +9,10 @@ interface FeaturesProviderProps {
   isContentEditor: boolean;
 }
 
-export default ({ children, isContentEditor }: FeaturesProviderProps) => {
+const ContentEditorContext = ({
+  children,
+  isContentEditor
+}: FeaturesProviderProps) => {
   return (
     <FeaturesProvider
       value={{ devMode: { status: isContentEditor ? "active" : "inactive" } }}
@@ -18,3 +21,5 @@ export default ({ children, isContentEditor }: FeaturesProviderProps) => {
     </FeaturesProvider>
   );
 };
+
+export default ContentEditorContext;

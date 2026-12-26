@@ -6,8 +6,10 @@ type ReactComponentModuleType = {
 };
 interface ToggleHandler {
   togglePoint: (
+    /* eslint-disable no-unused-vars -- parameter names of a type */
     joinPoint: ReactComponentModuleType,
     featuresMap: Map<string, Map<string, ReactComponentModuleType>>
+    /* eslint-enable no-unused-vars */
   ) => React.Component;
   joinPoint: ReactComponentModuleType;
   variantPathMap: Map<string, ReactComponentModuleType>;

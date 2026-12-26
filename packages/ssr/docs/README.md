@@ -20,17 +20,20 @@ It creates an object with these methods:
 
 For the server:
   - `getScriptMarkup`
-    - returns a `<script type="application/json">` tag, as a string, for direct inclusion in the DOM.  Uses [`jsesc`](https://github.com/mathiasbynens/jsesc/tree/main) to ensure appropriate escaping for JSON.
+    - returns a `<script type="application/json">` tag, as a string, for direct inclusion in the DOM.  Escapes any `<` in the JSON, so that the content cannot close the script, and any non-ASCII characters, so that it does not depend on the encoding of the page.
   - `getScriptReactElement`
-    - returns a react element, wrapping the `getScriptMarkup`
+    - returns a react element, equivalent to the `getScriptMarkup`
     
 For the browser:
   - `getJSONFromScript`
-    - de-serializes the value, returning an object
+    - de-serializes the value, returning an object, or `undefined` if there is no such script
 
 ## Usage
 
 See: [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-toggle-point-ssr.html)
+
+> [!NOTE]
+> This package is published as ES2022, and is not transpiled for browsers. To support older browsers, see [browser support](../../../docs/README.md#-browser-support).
 
 > [!WARNING]
 > ### Use with React 17

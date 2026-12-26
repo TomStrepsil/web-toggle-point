@@ -7,5 +7,10 @@ restricting all potential join points to the contents of its `joinPoints` array.
 
 ## Activation
 
-If an `experiments` header is set, with a `"test-feature": { "bucket": "test-variant" }` decision,
-the control component will still show, since the `__toggleConfig.json` has an empty `joinPoints` array.
+If an `"experiments"` header is set to:
+
+```text
+{"decisions":{"test-feature":{"bucket":"test-variant"}},"audience":"test-audience"}
+```
+
+...the control component will still show, since the `__toggleConfig.json` has an empty `joinPoints` array.

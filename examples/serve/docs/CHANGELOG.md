@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - use the renamed `@web-toggle-point/*` packages
 - updated [Playwright](https://playwright.dev/) to 1.66
+- lint with the recommended rules of each [ESLint](https://eslint.org/) plugin
+
+### Fixed
+
+- automation test for the "config" fixture that had an assertion which was never called
 
 ## [0.4.0] - 2025-10-21
 

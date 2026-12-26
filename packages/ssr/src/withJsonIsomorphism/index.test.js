@@ -1,17 +1,15 @@
 import withJsonIsomorphism from ".";
 import serializationFactory from "../serializationFactory";
-import { render, screen } from "@testing-library/react";
+import { render } from "@testing-library/react";
 
-const mockJSONScript = "test-json-script";
 const mockSerialization = {
-  getScriptReactElement: jest.fn(() => <script data-testid={mockJSONScript} />),
+  getScriptReactElement: jest.fn(() => <script />),
   getJSONFromScript: jest.fn()
 };
 jest.mock("../serializationFactory", () => jest.fn(() => mockSerialization));
 
 describe("withJsonIsomorphism", () => {
   let Wrapped, Test, props;
-  const testDiv = "test-wrapped-div";
   const scriptId = "test-script-id";
   const propName = "test-prop-name";
   const logWarning = Symbol("test-log-warning");
@@ -22,73 +20,44 @@ describe("withJsonIsomorphism", () => {
     props = {
       ["test-key"]: Symbol("test-value")
     };
-    Wrapped = jest.fn(() => <div data-testid={testDiv} />);
+    Wrapped = jest.fn(() => <div />);
   });
 
-  describe("when rendering on the server", () => {
+  describe("when there is no script in the document", () => {
+    const value = Symbol("test-prop-value");
+
     beforeEach(() => {
-      CLIENT = false;
+      mockSerialization.getJSONFromScript.mockReturnValue(undefined);
       Test = withJsonIsomorphism(Wrapped, logWarning, {
         scriptId,
         propName
       });
+      render(<Test {...{ ...props, [propName]: value }} />);
     });
 
-    const makeCommonAssertions = () => {
-      it("should add the child component", () => {
-        expect(screen.getByTestId(testDiv)).toBeInTheDocument();
-      });
-
-      it("should have created the serialization factory, passing the appropriate script id", () => {
-        expect(serializationFactory).toHaveBeenCalledWith(
-          expect.objectContaining({
-            id: scriptId
-          })
-        );
-      });
-
-      it("should pass the other props to the child component", () => {
-        expect(Wrapped).toHaveBeenCalledWith(
-          expect.objectContaining(props),
-          context
-        );
-      });
-
-      it("should have not tried to retrieve the script tag", () => {
-        expect(mockSerialization.getJSONFromScript).not.toHaveBeenCalled();
-      });
-    };
-
-    describe("and there is some content provided", () => {
-      const content = "test-content";
-
-      beforeEach(() => {
-        render(<Test {...{ ...props, [propName]: content }} />);
-      });
-
-      makeCommonAssertions();
-
-      it("should add a script containing the extracted json", () => {
-        expect(mockSerialization.getScriptReactElement).toHaveBeenCalledWith({
-          content
-        });
-        expect(screen.getByTestId(mockJSONScript)).toBeInTheDocument();
-      });
+    it("should pass the value from the prop to the component, from the first render", () => {
+      expect(Wrapped.mock.calls[0][0]).toEqual({ ...props, [propName]: value });
     });
 
-    describe("and no content is provided", () => {
-      beforeEach(() => {
-        render(<Test {...props} />);
+    it("should create the script from the value", () => {
+      expect(mockSerialization.getScriptReactElement).toHaveBeenCalledWith({
+        content: value
       });
+    });
+  });
 
-      makeCommonAssertions();
-
-      it("should add an empty script containing the extracted json", () => {
-        expect(mockSerialization.getScriptReactElement).toHaveBeenCalledWith({
-          content: null
-        });
-        expect(screen.getByTestId(mockJSONScript)).toBeInTheDocument();
+  describe("when the script contains null, but a value is passed as a prop", () => {
+    beforeEach(() => {
+      mockSerialization.getJSONFromScript.mockReturnValue(null);
+      Test = withJsonIsomorphism(Wrapped, logWarning, {
+        scriptId,
+        propName
       });
+      render(<Test {...{ ...props, [propName]: Symbol("test-value") }} />);
+    });
+
+    it("should pass null to the component on first render, to match the server-rendered markup", () => {
+      expect(Wrapped.mock.calls[0][0]).toEqual({ ...props, [propName]: null });
     });
   });
 
@@ -98,7 +67,6 @@ describe("withJsonIsomorphism", () => {
     const extractedContent = Symbol("test-extracted-content");
 
     beforeEach(() => {
-      CLIENT = true;
       Test = withJsonIsomorphism(Wrapped, logWarning, {
         scriptId,
         propName
