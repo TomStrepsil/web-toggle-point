@@ -44,6 +44,7 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
   - lint with the recommended rules of each plugin, also now applied to the Next example and the automation tests
   - move [Prettier](https://prettier.io/) options to `.prettierrc.json`
 - updated `eslint` to 9.38.0
+- replaced the pull request checks badge in the main `README.md` with npm version badges for each package
 
 ### Removed
 

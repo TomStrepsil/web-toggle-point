@@ -5,7 +5,10 @@
 A library providing a means to toggle or branch web application code.
 </p>
 <p align="center">
-   <img src="https://github.com/TomStrepsil/web-toggle-point/workflows/Pull Request Checks/badge.svg" alt="Current test status" />
+   <a href="https://www.npmjs.com/package/@web-toggle-point/features"><img src="https://img.shields.io/npm/v/%40web-toggle-point%2Ffeatures?label=features" alt="features package version" /></a>
+   <a href="https://www.npmjs.com/package/@web-toggle-point/react-pointcuts"><img src="https://img.shields.io/npm/v/%40web-toggle-point%2Freact-pointcuts?label=react-pointcuts" alt="react-pointcuts package version" /></a>
+   <a href="https://www.npmjs.com/package/@web-toggle-point/ssr"><img src="https://img.shields.io/npm/v/%40web-toggle-point%2Fssr?label=ssr" alt="ssr package version" /></a>
+   <a href="https://www.npmjs.com/package/@web-toggle-point/webpack"><img src="https://img.shields.io/npm/v/%40web-toggle-point%2Fwebpack?label=webpack" alt="webpack package version" /></a>
    <a href="http://makeapullrequest.com"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs are welcome" /></a>
    <a href="https://github.com/TomStrepsil/web-toggle-point/issues/"><img src="https://img.shields.io/github/issues/TomStrepsil/web-toggle-point" alt="toggle point issues" /></a>
    <a href="https://github.com/TomStrepsil/web-toggle-point/discussions/"><img src="https://img.shields.io/github/discussions/TomStrepsil/web-toggle-point" alt="toggle point discussions" /></a>
