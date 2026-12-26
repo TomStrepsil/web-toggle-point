@@ -1,6 +1,6 @@
 {
   "name": "web-toggle-point-serve-example",
-  "version": "0.4.2",
+  "version": "0.4.1",
   "type": "module",
   "private": true,
   "scripts": {

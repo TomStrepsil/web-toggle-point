@@ -5,10 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.4.0] - 2026-12-23
+## [0.3.0] - 2026-12-26
 
 ### Changed
 
+- **BREAKING**: renamed package from `@asos/web-toggle-point-ssr` to `@web-toggle-point/ssr`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
 - **BREAKING**: published as ES2022, and no longer transpiled or minified for browsers. Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
   - previously built for Safari & iOS 13+, and the latest versions of other browsers
 - a single build for all environments, rather than separate builds for browsers and servers
@@ -20,16 +21,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `@babel/runtime` dependency
 - [`html-react-parser`](https://github.com/remarkablemark/html-react-parser) dependency, since the script element can be created by React directly
   - reduces what is bundled for browsers by about 10 kB, when minified and compressed
-  - CommonJS consumers no longer need a version of Node that supports [`require(esm)`](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require)
-
-## [0.3.0] - 2026-12-23
-
-### Changed
-
-- **BREAKING**: renamed package from `@asos/web-toggle-point-ssr` to `@web-toggle-point/ssr`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
-- built with a version of [Babel](https://babeljs.io/) that works around a destructuring bug in Safari & iOS versions before 14.1 / 14.5, slightly increasing the size of the package
-- updated to v6 of [`html-react-parser`](https://github.com/remarkablemark/html-react-parser), to resolve vulnerabilities
-  - N.B. some of its dependencies are only published as ES modules, so CommonJS consumers need a version of Node that supports [`require(esm)`](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require) (20.19+ or 22.12+), and [Jest](https://jestjs.io/) may need to transform them
 
 ## [0.2.7] - 2025-11-14
 

@@ -1,7 +1,7 @@
 {
   "name": "@web-toggle-point/react-pointcuts",
   "description": "react pointcut code",
-  "version": "0.7.0",
+  "version": "0.6.0",
   "license": "MIT",
   "type": "module",
   "main": "./lib/main.cjs",

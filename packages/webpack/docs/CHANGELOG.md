@@ -5,23 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.10.1] - 2026-12-23
-
-### Changed
-
-- published as ES2022, rather than transpiled with [`@babel/preset-env`](https://babeljs.io/docs/babel-preset-env), slightly reducing the size of the package
-
-### Removed
-
-- `@babel/runtime` dependency
-
-## [0.10.0] - 2026-12-23
+## [0.10.0] - 2026-12-26
 
 ### Changed
 
 - **BREAKING**: renamed package from `@asos/web-toggle-point-webpack` to `@web-toggle-point/webpack`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
 - the default `toggleHandler` is now resolved from `@web-toggle-point/webpack/pathSegmentToggleHandler`
 - bundled dependencies, including [`schema-utils`](https://github.com/webpack/schema-utils) and [`fast-uri`](https://github.com/fastify/fast-uri), updated to resolve vulnerabilities
+- published as ES2022, rather than transpiled with [`@babel/preset-env`](https://babeljs.io/docs/babel-preset-env), slightly reducing the size of the package
+
+### Removed
+
+- `@babel/runtime` dependency
 
 ## [0.9.2] - 2025-11-14
 

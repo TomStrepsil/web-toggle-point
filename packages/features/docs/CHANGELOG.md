@@ -5,10 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.7.0] - 2026-12-23
+## [0.6.0] - 2026-12-26
 
 ### Changed
 
+- **BREAKING**: renamed package from `@asos/web-toggle-point-features` to `@web-toggle-point/features`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
 - **BREAKING**: published as ES2022, and no longer transpiled or minified for browsers. Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
   - previously built for Safari & iOS 13+, and the latest versions of other browsers
 - a single build for all environments, rather than separate builds for browsers and servers
@@ -21,19 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- include the store factories in the npm package, missing since [version 0.4.0](#040---2025-07-15)
 - support versions of Firefox before 146, by not using a `Symbol` as a `WeakMap` key in the `globalFeaturesStoreFactory`
   - originally fixed in [version 0.4.0](#040---2025-07-15), but re-introduced in [version 0.5.0](#050---2025-10-20)
-
-## [0.6.0] - 2026-12-23
-
-### Changed
-
-- **BREAKING**: renamed package from `@asos/web-toggle-point-features` to `@web-toggle-point/features`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
-- built with a version of [Babel](https://babeljs.io/) that works around a destructuring bug in Safari & iOS versions before 14.1 / 14.5, slightly increasing the size of the package
-
-### Fixed
-
-- include the store factories in the npm package, missing since [version 0.4.0](#040---2025-07-15)
 
 ## [0.5.1] - 2025-11-14
 
