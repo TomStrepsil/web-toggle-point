@@ -1,24 +1,22 @@
 name: Reify the workspace
 
-description: Use "workspace-version" to find all the file:../ package references and update to reified versions
+description: Update the ranges with which packages depend on each other, and the lockfile, to reified versions
 
 runs:
   using: composite
   steps:
+    - run: echo ${{ github.action_path }} >> "$GITHUB_PATH"
+      shell: bash
+
     - uses: actions/setup-node@v7
       with:
         node-version-file: .nvmrc
         cache: npm
 
-    - name: Install
-      run: npm ci
-      shell: bash
-
-      # https://github.com/Roaders/workspace-version/issues/3
-    - name: Clear non-package workspace-version
-      run: jq '.workspaces |= map(select(startswith("packages/")))' package.json > package.json.tmp && mv package.json.tmp package.json
-      shell: bash
-
     - name: Reify workspace
-      run: npx workspace-version --independent --jsonIndent 2
+      run: reify-ranges.sh
+      shell: bash
+
+    - name: Reify lockfile
+      run: npm install --package-lock-only
       shell: bash

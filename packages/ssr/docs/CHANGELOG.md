@@ -5,34 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.3.0] - 2026-12-26
+## [Unreleased] - minor
 
 ### Changed
 
-- **BREAKING**: renamed package from `@asos/web-toggle-point-ssr` to `@web-toggle-point/ssr`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
-- **BREAKING**: published as ES2022, and no longer transpiled or minified for browsers. Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
-  - previously built for Safari & iOS 13+, and the latest versions of other browsers
-- a single build for all environments, rather than separate builds for browsers and servers
-  - `withJsonIsomorphism` takes its initial value from the script, if there is one in the document, otherwise from the prop
-- `getJSONFromScript` returns `undefined`, without logging a warning, when there is no matching script (or no `document`). Previously returned `null`, with a misleading warning about invalid JSON
-- content is serialized with `JSON.stringify`, escaping any `<` and non-ASCII characters, rather than with [`jsesc`](https://github.com/mathiasbynens/jsesc)
-  - properties that are `undefined`, or functions, are omitted rather than converted to `null`
-  - a `BigInt` now throws an error, rather than being converted to a number
-- JSDoc types that TypeScript could not parse, so that all options are recognized when inferring types from the package
+- **BREAKING**: renamed package from `@asos/web-toggle-point-ssr` to `@web-toggle-point/ssr`
+- **BREAKING**: published as ES2022, and no longer minified or transpiled for browsers (previously Safari & iOS 13+). Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
+- a single build, rather than separate ones for browsers and servers
+- `withJsonIsomorphism` starts with the value of its prop when there is no matching script
+- **BREAKING**: `getJSONFromScript` returns `undefined` when there is no matching script, rather than `null` with a misleading warning
+- content is serialized with `JSON.stringify`, rather than `jsesc`
+  - **BREAKING**: properties that are `undefined`, or functions, are omitted, rather than `null`
+  - **BREAKING**: a `BigInt` throws an error, rather than becoming a number
+- corrected JSDoc types that TypeScript could not parse
 
 ### Removed
 
 - `@babel/runtime` dependency
-- `jsesc` dependency
-  - reduces what is bundled for browsers by about 1.5 kB, when minified and compressed
-- [`html-react-parser`](https://github.com/remarkablemark/html-react-parser) dependency, since the script element can be created by React directly
-  - reduces what is bundled for browsers by about 10 kB, when minified and compressed
-
-## [0.2.7] - 2025-11-14
+- [`jsesc`](https://github.com/mathiasbynens/jsesc) and [`html-react-parser`](https://github.com/remarkablemark/html-react-parser) dependencies, reducing browser bundles by about 11.5 kB, when minified and compressed
 
 ### Fixed
 
-- convert deprecated `unstable_config_lookup_from_file` eslint flag to `v10_config_lookup_from_file` now that [its stable](https://eslint.org/docs/latest/flags/#active-flags) awaiting next major version
+- replaced deprecated `unstable_config_lookup_from_file` eslint flag with `v10_config_lookup_from_file`
 
 ## [0.2.6] - 2025-09-30
 

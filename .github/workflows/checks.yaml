@@ -2,12 +2,7 @@ name: Pull Request Checks
 
 on: pull_request
 
-permissions:
-  id-token: write
-  contents: read
-  pull-requests: write
-  statuses: write
-  issues: write
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref }}
@@ -16,6 +11,12 @@ concurrency:
 jobs:
   danger-lint-unit:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+      issues: write
     strategy:
       fail-fast: false
       matrix:
@@ -51,9 +52,36 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  lint-workflows:
+    name: Lint Workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Read the jactionlint version
+        id: version
+        run: echo "jactionlint=$(awk '$1 == "jactionlint" { print $2 }' .tool-versions)" >> "$GITHUB_OUTPUT"
+        shell: bash
+
+      - name: Run jactionlint
+        uses: jdx/jactionlint@v2.7.0
+        with:
+          version: ${{ steps.version.outputs.jactionlint }}
+          online: true
+
   automation-test:
     name: Automation Tests
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -105,6 +133,9 @@ jobs:
     needs: [automation-test]
 
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
         with:

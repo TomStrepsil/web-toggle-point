@@ -4,7 +4,7 @@ const getPackages = () =>
   new Promise((resolve) => {
     const query = spawn("npm", ["query", ".workspace"]);
     const transform = spawn("jq", [
-      "map({ name, location, dependencies, private })"
+      "map({ name, location, version, private, workspaceDependencies: (.dependencies + .peerDependencies) })"
     ]);
     query.stdout.pipe(transform.stdin);
     let output = new Uint8Array(0);

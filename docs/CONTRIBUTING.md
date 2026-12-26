@@ -45,6 +45,43 @@ npm run danger:local
 >
 > If you'd like to check just staged commits, you can instead run `npm run danger:local:staged`
 
+If you change anything under `.github/`, also run [jactionlint](https://jactionlint.jdx.dev), which checks the workflows and actions for mistakes and security problems. Install the version in [`.tool-versions`](../.tool-versions) with mise (`mise install`), pipx or the other [installation methods](https://jactionlint.jdx.dev/install). The configuration is in `.github/jactionlint.yaml`:
+
+```console
+jactionlint --online
+```
+
+### Changelogs
+
+The packages, examples, automation tests and the repo root each have a `docs/CHANGELOG.md`. Update each one that your change affects.
+
+#### Packages
+
+Add an entry to the `[Unreleased]` section.
+
+The heading ends with how much the version should increase when next released: `major`, `minor` or `patch`. Set it if there are no other entries, or raise it if your change needs a bigger increase than the changes already there. It can only be lowered when removing an entry:
+
+```markdown
+## [Unreleased] - minor
+```
+
+> [!NOTE]
+> Don't update the `version` in the `package.json` of a package. Versions and dates are set by [the release workflow](#releasing).
+
+If a new version of a package will be outside of the range that another package depends on, that package also needs an entry, since it must be released too. The `danger:local` script checks for this.
+
+#### Repo root, examples and automation tests
+
+These are never released, so don't have an `[Unreleased]` section. Add a new version with today's date:
+
+```markdown
+## [0.15.0] - 2026-12-26
+```
+
+Set the same `version` in the `package.json`, then run `npm install` to update `package-lock.json`.
+
+A breaking change is one that needs people working in this repo to do something differently, such as using a new version of Node or a renamed script. While the version is below `1.0.0`, increase the minor version for these.
+
 ## Opening a PR
 
 Once you're confident your branch is ready to review, open a PR against `main` on this repo.
@@ -54,3 +91,47 @@ Please use the PR template as a guide, but if your change doesn't quite fit it, 
 ## Merging and publishing
 
 When your feature branch / PR has been tested and has an approval, it is then ready to merge. Please contact the maintainer to action the merge.
+
+Merging doesn't publish anything. Changes to packages collect in their `[Unreleased]` sections until the next release.
+
+### Releasing
+
+Run the [Release workflow](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/release.yaml):
+
+- on `main`, to release every package with unreleased changes. This will:
+    - set new versions, and update the ranges with which packages depend on each other
+    - move their unreleased changes to a dated section of each changelog
+    - commit the above, with a tag for each package, such as `@web-toggle-point/webpack@0.10.0`
+    - publish the packages to npm
+    - draft a [GitHub release](https://github.com/TomStrepsil/web-toggle-point/releases) for each package, to edit and publish when ready. The notes are its changes, with links to the version on npm and in the changelog
+- on any other branch, to publish beta versions with the `pre-release` tag on npm. The branch isn't changed
+
+The `dry_run` option shows what would be released in the job summary, without pushing or publishing.
+
+If publishing a package or drafting its GitHub release fails, re-run the failed jobs. Releases are only drafted once every package is published.
+
+#### Publishing a new package
+
+Packages are published using [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there are no npm tokens to maintain. This can only be set up for a package that already exists on npm, so the first version must be published by hand:
+
+1. Run the Release workflow on a branch with the `dry_run` option, to prepare beta versions
+2. Check out that branch, then download the prepared versions from [the workflow run](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/release.yaml) and publish the package:
+
+    ```console
+    gh run download <run id> --name packages
+    npm ci
+    npm publish --workspace packages/features --access public --tag pre-release
+    git restore .
+    ```
+
+3. Allow the Release workflow to publish the package:
+
+    ```console
+    npm trust github @web-toggle-point/features --repo TomStrepsil/web-toggle-point --file release.yaml --allow-publish
+    ```
+
+4. Release within 2 days, since npm expires a trusted publisher that hasn't been used by then
+
+#### Protecting `main`
+
+If `main` is protected, the Release workflow needs a GitHub App that can bypass this to push the release commit, with its details in an `APP_CLIENT_ID` variable and `APP_PRIVATE_KEY` secret.

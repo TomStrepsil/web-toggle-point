@@ -2,10 +2,13 @@ name: 🚀 Release
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Show what would be released, without pushing or publishing
+        type: boolean
+        default: false
 
-permissions:
-  id-token: write
-  contents: read
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}
@@ -19,15 +22,19 @@ env:
 jobs:
   identify-packages:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       matrix: ${{ steps.details.outputs.details }}
     name: 🗂️ Identify Publishable Packages
+    permissions:
+      contents: read
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
           sparse-checkout: |
             **/package.json
+            **/CHANGELOG.md
             .github/**
           sparse-checkout-cone-mode: false
 
@@ -38,11 +45,14 @@ jobs:
   version:
     needs: identify-packages
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
         package: ${{ fromJson(needs.identify-packages.outputs.matrix) }}
     name: ${{ format('🏷️ Version "{0}" Package', matrix.package.shortName) }}
+    permissions:
+      contents: read
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -89,7 +99,7 @@ jobs:
         run: |
           mkdir -p ${{ env.UPDATED_MATRIX_JSON_FOLDER }}
           filePath="${{ env.UPDATED_MATRIX_JSON_FOLDER }}/${{ matrix.package.shortName }}.json"
-          echo filePath="$filePath" >> $GITHUB_OUTPUT
+          echo filePath="$filePath" >> "$GITHUB_OUTPUT"
           echo '${{ toJson(matrix.package) }}' > "$filePath"
         shell: bash
 
@@ -105,6 +115,7 @@ jobs:
 
   prepare-publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: version
     outputs:
       matrix: ${{ steps.updatedPackages.outputs.packageArray }}
@@ -132,19 +143,35 @@ jobs:
 
       - id: updatedPackages
         name: Prepare array of packages to publish to drive matrix
-        run: echo packageArray=$(jq --slurp '.' ${{ env.UPDATED_MATRIX_JSON_FOLDER }}/*) >> $GITHUB_OUTPUT
+        run: echo "packageArray=$(jq --slurp --compact-output '.' ${{ env.UPDATED_MATRIX_JSON_FOLDER }}/*)" >> "$GITHUB_OUTPUT"
         shell: bash
 
   reify-workspace:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: prepare-publish
+    outputs:
+      released: ${{ steps.push.outcome == 'success' }}
     name: 🏗️ Reify Package Versions
+    permissions:
+      contents: write
     steps:
+      - name: Generate GitHub App token
+        id: app-token
+        if: vars.APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+
       - name: Checkout code
         uses: actions/checkout@v7
         with:
+          token: ${{ steps.app-token.outputs.token || github.token }}
           sparse-checkout: |
             **/package.json
+            **/CHANGELOG.md
             package-lock.json
             .nvmrc
             .github/**
@@ -155,9 +182,22 @@ jobs:
           pattern: ${{ env.PACKAGE_ARTIFACT }}-*
           merge-multiple: true
 
+      - name: Version release packages
+        if: ${{ !fromJSON(env.IS_PRE_RELEASE) }}
+        uses: ./.github/actions/version-release-packages
+
       - id: reify
         name: Reify package.json files
         uses: ./.github/actions/reify-workspace
+
+      - name: Show changes
+        run: |
+          {
+            echo '````diff'
+            git diff -- . ':!package-lock.json'
+            echo '````'
+          } >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
 
       - name: Workaround actions/upload-artifact#176
         run: mktemp ./tmp.XXXXXXXX
@@ -168,9 +208,10 @@ jobs:
           {
             echo 'pathArray<<EOF'
             echo ./tmp.*
-            jq --raw-output '.[] | .location' <<< '${{ needs.prepare-publish.outputs.matrix }}'
+            echo package-lock.json
+            echo './packages/*/package.json'
             echo EOF
-          } >> $GITHUB_OUTPUT
+          } >> "$GITHUB_OUTPUT"
         shell: bash
 
       - name: Upload (potentially reified) package.jsons to artifact
@@ -179,15 +220,36 @@ jobs:
           name: ${{ env.PACKAGE_ARTIFACT }}
           path: ${{ steps.createPathArray.outputs.pathArray }}
           retention-days: 1
+          overwrite: true
+
+      - id: push
+        name: Commit, tag and push
+        if: ${{ !fromJSON(env.IS_PRE_RELEASE) && !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mapfile -t TAGS < <(jq --raw-output '.[] | "\(.name)@\(.version)"' <<< "$PACKAGES")
+          git commit --all --message "Release packages" --message "$(printf -- '- %s\n' "${TAGS[@]}")"
+          for TAG in "${TAGS[@]}"; do
+            git tag --annotate "$TAG" --message "Release $TAG"
+          done
+          git push --atomic origin "HEAD:$GITHUB_REF" "${TAGS[@]}"
+        env:
+          PACKAGES: ${{ needs.prepare-publish.outputs.matrix }}
+        shell: bash
 
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: [reify-workspace, prepare-publish]
     strategy:
       fail-fast: false
       matrix:
         package: ${{ fromJson(needs.prepare-publish.outputs.matrix) }}
     name: ${{ format('📤 Publish "{0}" Package', matrix.package.shortName) }}
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout git folder
         uses: actions/checkout@v7
@@ -209,7 +271,7 @@ jobs:
 
       - id: newVersion
         name: Get new version from package.json
-        run: echo version=$(jq --raw-output '.version' ${{ matrix.package.location }}) >> $GITHUB_OUTPUT
+        run: echo "version=$(jq --raw-output '.version' ${{ matrix.package.location }})" >> "$GITHUB_OUTPUT"
         shell: bash
 
       - name: Publish package
@@ -218,5 +280,34 @@ jobs:
           name: ${{ matrix.package.name }}
           version: ${{ steps.newVersion.outputs.version }}
           is-pre-release: ${{ env.IS_PRE_RELEASE }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
+          dry-run: ${{ inputs.dry_run }}
+
+  draft-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [reify-workspace, prepare-publish, publish]
+    if: needs.reify-workspace.outputs.released == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJson(needs.prepare-publish.outputs.matrix) }}
+    name: ${{ format('📝 Draft "{0}" Release', matrix.package.shortName) }}
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout released code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ format('refs/tags/{0}@{1}', matrix.package.name, matrix.package.version) }}
+          persist-credentials: false
+          sparse-checkout: |
+            **/CHANGELOG.md
+            .github/**
+          sparse-checkout-cone-mode: false
+
+      - name: Draft GitHub release
+        uses: ./.github/actions/draft-release
+        with:
+          name: ${{ matrix.package.name }}
+          version: ${{ matrix.package.version }}
+          location: ${{ matrix.package.location }}

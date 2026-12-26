@@ -14,6 +14,27 @@ N.B. See changelogs for individual packages, where most change will occur:
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
+## [0.15.0] - 2026-12-26
+
+### Added
+
+- a tag and draft GitHub release for each package published
+- `dry_run` option for the release workflow
+- linting of GitHub workflows and actions, using [jactionlint](https://jactionlint.jdx.dev)
+
+### Changed
+
+- collect changes to packages in an `[Unreleased]` section of their changelogs, checked by `danger`, to be versioned and dated when released
+- publish using [trusted publishing](https://docs.npmjs.com/trusted-publishers), rather than an npm token
+- updated Node from version 22 to 26, the current [LTS release](https://nodejs.org/en/about/previous-releases)
+- packages depend on each other using version ranges, replacing `file:` links and [`workspace-version`](https://github.com/Roaders/workspace-version)
+- npm version badges in the main `README.md`, replacing the pull request checks badge
+
+### Fixed
+
+- `danger` check for dependent packages that also need updating
+- problems found by jactionlint in the GitHub workflows and actions
+
 ## [0.14.0] - 2026-12-26
 
 ### Changed

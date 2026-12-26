@@ -5,15 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.6.0] - 2026-12-26
+## [Unreleased] - minor
 
 ### Changed
 
-- **BREAKING**: renamed package from `@asos/web-toggle-point-react-pointcuts` to `@web-toggle-point/react-pointcuts`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
-- **BREAKING**: published as ES2022, and no longer transpiled or minified for browsers. Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
-  - previously built for Safari & iOS 13+, and the latest versions of other browsers
-- a single build for all environments, rather than separate builds for browsers and servers
-- JSDoc types that TypeScript could not parse, so that all options are recognized when inferring types from the package
+- **BREAKING**: renamed package from `@asos/web-toggle-point-react-pointcuts` to `@web-toggle-point/react-pointcuts`
+- **BREAKING**: published as ES2022, and no longer minified or transpiled for browsers (previously Safari & iOS 13+). Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
+- a single build, rather than separate ones for browsers and servers
+- corrected JSDoc types that TypeScript could not parse
 
 ### Removed
 
@@ -21,13 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- support a range of `@web-toggle-point/features` and `@web-toggle-point/webpack` versions, rather than exact ones
 - corrected the import path of the webpack plugin in the documentation
-
-## [0.5.1] - 2025-11-14
-
-### Fixed
-
-- convert deprecated `unstable_config_lookup_from_file` eslint flag to `v10_config_lookup_from_file` now that [its stable](https://eslint.org/docs/latest/flags/#active-flags) awaiting next major version
+- replaced deprecated `unstable_config_lookup_from_file` eslint flag with `v10_config_lookup_from_file`
 - reverted errant linebreak
 
 ## [0.5.0] - 2025-09-30

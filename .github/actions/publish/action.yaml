@@ -12,10 +12,13 @@ inputs:
   is-pre-release:
     description: Publish as pre-release?
     required: true
+  dry-run:
+    description: Only show what would be published?
+    required: true
 runs:
   using: composite
   steps:
-    - run: echo ${{ github.action_path }} >> $GITHUB_PATH
+    - run: echo ${{ github.action_path }} >> "$GITHUB_PATH"
       shell: bash
 
     - uses: actions/setup-node@v7
@@ -32,28 +35,42 @@ runs:
       env:
         WORKSPACE: ${{ inputs.name }}
         PRE_RELEASE: ${{ inputs.is-pre-release }}
+        DRY_RUN: ${{ inputs.dry-run }}
       shell: bash
 
     - if: failure()
       run: |
-        echo "### 😞 publish failed:" >> $GITHUB_STEP_SUMMARY
-        echo '```' >> $GITHUB_STEP_SUMMARY
-        echo "$(cat publish_stderr_digest.log)" >> $GITHUB_STEP_SUMMARY
-        echo '```' >> $GITHUB_STEP_SUMMARY
+        {
+          echo "### 😞 publish failed:"
+          echo '```'
+          cat publish_stderr_digest.log
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+      shell: bash
+
+    - if: ${{ fromJSON(inputs.dry-run) }}
+      run: |
+        echo "### 🌵 dry run, so not actually published" >> "$GITHUB_STEP_SUMMARY"
       shell: bash
 
     - if: ${{ fromJSON(inputs.is-pre-release) }}
       run: |
-        echo "### 🧪 published pre-release version (${{ inputs.version }}):" >> $GITHUB_STEP_SUMMARY
+        echo "### 🧪 published pre-release version ($VERSION):" >> "$GITHUB_STEP_SUMMARY"
+      env:
+        VERSION: ${{ inputs.version }}
       shell: bash
 
     - if: ${{ !fromJSON(inputs.is-pre-release) }}
       run: |
-        echo "### 📦 published version (${{ inputs.version }}):" >> $GITHUB_STEP_SUMMARY
+        echo "### 📦 published version ($VERSION):" >> "$GITHUB_STEP_SUMMARY"
+      env:
+        VERSION: ${{ inputs.version }}
       shell: bash
 
     - run: |
-        echo '```' >> $GITHUB_STEP_SUMMARY
-        echo "$(get-output-summary.sh)" >> $GITHUB_STEP_SUMMARY
-        echo '```' >> $GITHUB_STEP_SUMMARY
+        {
+          echo '```'
+          get-output-summary.sh
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
       shell: bash

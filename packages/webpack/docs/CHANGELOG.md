@@ -5,30 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.10.0] - 2026-12-26
+## [Unreleased] - minor
 
 ### Changed
 
-- **BREAKING**: renamed package from `@asos/web-toggle-point-webpack` to `@web-toggle-point/webpack`, now published from [TomStrepsil/web-toggle-point](https://github.com/TomStrepsil/web-toggle-point)
+- **BREAKING**: renamed package from `@asos/web-toggle-point-webpack` to `@web-toggle-point/webpack`
 - the default `toggleHandler` is now resolved from `@web-toggle-point/webpack/pathSegmentToggleHandler`
-- bundled dependencies, including [`schema-utils`](https://github.com/webpack/schema-utils) and [`fast-uri`](https://github.com/fastify/fast-uri), updated to resolve vulnerabilities
-- published as ES2022, rather than transpiled with [`@babel/preset-env`](https://babeljs.io/docs/babel-preset-env), slightly reducing the size of the package
+- updated bundled dependencies, to resolve vulnerabilities
+- published as ES2022
 
 ### Removed
 
 - `@babel/runtime` dependency
 
-## [0.9.2] - 2025-11-14
-
 ### Fixed
 
-- updated the documentation to align with move to `variantPathMap`, missed in [version 0.9.0](#090---2025-10-21)
-
-## [0.9.1] - 2025-10-21
-
-### Fixed
-
-- convert deprecated `unstable_config_lookup_from_file` eslint flag to `v10_config_lookup_from_file` now that [its stable](https://eslint.org/docs/latest/flags/#active-flags) awaiting next major version
+- documentation of `variantPathMap`, missed in [version 0.9.0](#090---2025-10-21)
+- replaced deprecated `unstable_config_lookup_from_file` eslint flag with `v10_config_lookup_from_file`
 
 ## [0.9.0] - 2025-10-21
 

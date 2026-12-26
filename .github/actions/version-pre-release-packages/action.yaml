@@ -12,11 +12,11 @@ inputs:
 runs:
   using: composite
   steps:
-    - run: echo ${{ github.action_path }} >> $GITHUB_PATH
+    - run: echo ${{ github.action_path }} >> "$GITHUB_PATH"
       shell: bash
 
     - id: pre-release
-      run: echo version="${{ inputs.version }}-beta.$(get-pre-release.sh)" >> $GITHUB_OUTPUT
+      run: echo "version=$VERSION-beta.$(get-pre-release.sh)" >> "$GITHUB_OUTPUT"
       env:
         NAME: ${{ inputs.name }}
         VERSION: ${{ inputs.version }}
@@ -28,9 +28,14 @@ runs:
         cache: npm
 
     - name: Install
-      run: npm ci --workspace=${{ inputs.name }}
+      run: npm ci --workspace="$NAME"
+      env:
+        NAME: ${{ inputs.name }}
       shell: bash
 
     - name: Set Version
-      run: npm version "${{ steps.pre-release.outputs.version }}" --workspace=${{ inputs.name }} --git-tag-version=false
+      run: npm version "$VERSION" --workspace="$NAME" --git-tag-version=false --workspaces-update=false
+      env:
+        NAME: ${{ inputs.name }}
+        VERSION: ${{ steps.pre-release.outputs.version }}
       shell: bash
