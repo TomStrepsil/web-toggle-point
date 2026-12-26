@@ -11,7 +11,7 @@ const getUnreleased = (changeLog = "") => {
   const isPresent = heading.startsWith("[Unreleased]");
   return {
     isPresent,
-    level: levels.indexOf(heading.replace("[Unreleased] - ", "")),
+    level: levels.findIndex((level) => heading === `[Unreleased] - ${level}`),
     entries: (isPresent && content.match(/^ *- .+$/gm)) || []
   };
 };
