@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import withErrorBoundary from "./withErrorBoundary";
 import { render, screen } from "@testing-library/react";
 import { createRef, forwardRef } from "react";

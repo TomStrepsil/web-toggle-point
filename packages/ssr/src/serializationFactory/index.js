@@ -1,15 +1,12 @@
-import jsesc from "jsesc";
-import parse from "html-react-parser";
-
-const getScriptMarkup = (id, { content }) => {
-  return `<script id="${id}" type="application/json">${jsesc(content, {
-    isScriptContext: true,
-    json: true
-  })}</script>`;
-};
+const serialize = (content) =>
+  JSON.stringify(content ?? null).replace(
+    /[<\u0080-\uffff]/g,
+    (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`
+  );
 
 // eslint-disable-next-line prettier/prettier, no-empty -- https://github.com/babel/babel/issues/15156
-{}
+{
+}
 /**
  * A factory for creating a serialization object that has methods for serializing and deserializing JSON data in server-rendered web applications.
  * @memberof module:web-toggle-point-ssr
@@ -20,7 +17,7 @@ const getScriptMarkup = (id, { content }) => {
  * @function
  * @param {object} params parameters
  * @param {string} params.id The id attribute of the backing application/json script.
- * @param {external:HostApplication.logWarning} params.logWarning A method that logs warnings; will be used when malformed JSON is found in the backing store when deserialize on the client, which should only be possible if processed in a system downstream from the origin.
+ * @param {function} params.logWarning A {@link external:HostApplication.logWarning|method that logs warnings}; will be used when malformed JSON is found in the backing store when deserialize on the client, which should only be possible if processed in a system downstream from the origin.
  * @returns {module:web-toggle-point-ssr.serialization} Some serialization / deserialization methods
  * @example
  * const logWarning = (warning) => console.log(warning);
@@ -43,7 +40,7 @@ const serializationFactory = ({ id, logWarning }) =>
   /**
    * @typedef {function} getJSONFromScript
    * @memberof module:web-toggle-point-ssr
-   * @returns {object} The JSON content of the script element.
+   * @returns {(object|null|undefined)} The JSON content of the script element; `null` if malformed, or `undefined` if there is no such element.
    */
 
   /**
@@ -60,17 +57,30 @@ const serializationFactory = ({ id, logWarning }) =>
      * @param {object} content The JSON content to be serialized.
      * @returns {string} A string containing markup for a type="application/json" script element with the specified content.
      */
-    getScriptMarkup: getScriptMarkup.bind(null, id),
+    getScriptMarkup({ content }) {
+      return `<script id="${id}" type="application/json">${serialize(content)}</script>`;
+    },
     /**
      * @memberof module:web-toggle-point-ssr.serialization
      * @param {object} content The JSON content to be serialized.
      * @returns {external:React.Component} A react component for rendering a type="application/json" script element with the specified content.
      */
-    getScriptReactElement(...args) {
-      return parse(getScriptMarkup.apply(null, [id, ...args]));
+    getScriptReactElement({ content }) {
+      return (
+        <script
+          id={id}
+          type="application/json"
+          dangerouslySetInnerHTML={{ __html: serialize(content) }}
+        />
+      );
     },
     getJSONFromScript() {
-      const input = document.querySelector(`#${id}`)?.textContent;
+      const script = globalThis.document?.querySelector(`#${id}`);
+      if (!script) {
+        return undefined;
+      }
+
+      const input = script.textContent;
       let output = null;
       try {
         output = JSON.parse(input);

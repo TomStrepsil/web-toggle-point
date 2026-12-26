@@ -15,14 +15,13 @@ const errorIfNoChangelog = ({
 
 schedule(async (resolve) => {
   const packages = await getPackages();
-  const togglePackages = packages.filter(({ location }) => !location.includes("peripheral"));
-  const packageLocations = togglePackages.map(({ location }) => location);
+  const packageLocations = packages.map(({ location }) => location);
   errorIfNoChangelog({
     fileMatches: ["**/*", `!{${packageLocations.join(",")}}/**/*` , "!package-lock.json"],
     expectedChangeLogLocation: changeLogLocation,
     locationDescription: "the repo root"
   });
-  for (const { location, name } of togglePackages) {
+  for (const { location, name } of packages) {
     errorIfNoChangelog({
       fileMatches: [`${location}/**/*`],
       expectedChangeLogLocation: `${location}/${changeLogLocation}`,

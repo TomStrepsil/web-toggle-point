@@ -9,13 +9,13 @@ with a recursive [`globstar`](https://www.gnu.org/software/bash/manual/html_node
 
 ## Activation
 
-If an `experiments` header is set, with a `"test-feature": { "bucket": "test-variant" }`
-decision, the "Control 1" component is replaced by a "Variant 1" component.
+Set an `"experiments"` header to one of the following:
 
-If an `experiments` header is set, with a `"test-feature": { "bucket": "test-variant" }, "test-feature-2": { "bucket": "test-variant-2" }`
-decision, the "Control 1" component is replaced by a "Variant 1" component, which
-itself is replaced by a "Variant 2" component.
-
-If an `experiments` header is set, with a `"test-feature-2": { "bucket": "test-variant-2" }`
-decision, the "Control 1" is unaffected, since the variation in the filesystem
-is only targeting a join point within the "feature 1" variation.
+- `{"decisions":{"test-feature":{"bucket":"test-variant"}},"audience":"test-audience"}`\
+  The "Control 1" component is replaced by a "Variant 1" component.
+- `{"decisions":{"test-feature":{"bucket":"test-variant"},"test-feature-2":{"bucket":"test-variant-2"}},"audience":"test-audience"}`\
+  The "Control 1" component is replaced by a "Variant 1" component, which itself
+  is replaced by a "Variant 2" component.
+- `{"decisions":{"test-feature-2":{"bucket":"test-variant-2"}},"audience":"test-audience"}`\
+  The "Control 1" is unaffected, since the variation in the filesystem is only
+  targeting a join point within the "feature 1" variation.

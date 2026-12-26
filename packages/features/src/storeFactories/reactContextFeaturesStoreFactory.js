@@ -1,5 +1,4 @@
 import { useContext, createContext } from "react";
-import PropTypes from "prop-types";
 
 /**
  * A factory function used to create a store for features, held in a {@link https://reactjs.org/docs/context.html|React context}.
@@ -24,10 +23,6 @@ const reactContextFeaturesStoreFactory = ({ toggleType }) => {
       const Provider = ({ children, value }) => (
         <context.Provider value={value}>{children}</context.Provider>
       );
-      Provider.propTypes = {
-        children: PropTypes.node.isRequired,
-        value: PropTypes.object.isRequired
-      };
       Provider.displayName = `${toggleType[0].toUpperCase() + toggleType.slice(1)}ToggleProvider`;
       return Provider;
     },

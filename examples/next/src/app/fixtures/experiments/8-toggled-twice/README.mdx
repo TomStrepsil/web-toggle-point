@@ -26,7 +26,12 @@ render prop to the varied component that outputs the key pressed.
 
 ## Activation
 
-If an `experiments` header is set, with a `"test-feature": { "bucket": "test-variant" }`
-decision, the experimentally varied component will show.  If a key press of an alphabetic 
+If an `"experiments"` header is set to:
+
+```text
+{"decisions":{"test-feature":{"bucket":"test-variant"}},"audience":"test-audience"}
+```
+
+...the experimentally varied component will show.  If a key press of an alphabetic 
 character is held, then this is itself varied, either a "variant 1" or "variant 2" (dependent
 on character range), with the key pressed passed as a string child to the component.

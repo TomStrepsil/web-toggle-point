@@ -12,7 +12,7 @@ import getHooksFromPlugins from "../getHooksFromPlugins";
  * @param {object} params parameters
  * @param {function} params.getActiveFeatures a method to get active features, which is called honouring the rules of hooks.
  * @param {string} [params.variantKey='bucket'] A key use to identify a variant from the features data structure. Remaining members of the feature will be passed to the variant as props.
- * @param {Array<module:web-toggle-point-react-pointcuts~plugin>} [params.plugins] plugins to be used when toggling
+ * @param {module:web-toggle-point-react-pointcuts~plugin[]} [params.plugins] plugins to be used when toggling
  * @returns {module:web-toggle-point-react-pointcuts.withToggledHook} withToggledHook hook function, use to wrap a function (either a hook itself, or a function that must be called wherever a hook can...).
  * @example
  * const getActiveFeatures = () => useContext(myContext);

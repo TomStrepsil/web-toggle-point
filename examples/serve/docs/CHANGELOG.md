@@ -5,12 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.4.1] - 2026-12-23
+## [0.4.1] - 2026-12-26
 
 ### Changed
 
 - use the renamed `@web-toggle-point/*` packages
 - updated [Playwright](https://playwright.dev/) to 1.66
+- lint with the recommended rules of each [ESLint](https://eslint.org/) plugin
+
+### Fixed
+
+- automation test for the "config" fixture that had an assertion which was never called
 
 ## [0.4.0] - 2025-10-21
 

@@ -42,7 +42,6 @@
     "test": "jest"
   },
   "dependencies": {
-    "@babel/runtime": "^7.26.0",
     "fast-glob": "^3.2.12"
   },
   "devDependencies": {

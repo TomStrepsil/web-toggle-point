@@ -11,7 +11,7 @@ test.describe("site-specific content", () => {
         page.getByText(
           "Some more site-specific content: this is a default value from subpath"
         )
-      ).toBeVisible;
+      ).toBeVisible();
     });
   });
 

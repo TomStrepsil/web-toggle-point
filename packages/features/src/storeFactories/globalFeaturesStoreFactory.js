@@ -15,7 +15,7 @@ const storeMap = new WeakMap();
  * @returns {module:web-toggle-point-features.globalFeaturesStore} A store for features, held globally in the application.
  */
 const globalFeaturesStoreFactory = ({ toggleType }) => {
-  const identifier = Symbol(toggleType);
+  const identifier = { toggleType };
   /**
    * @name globalFeaturesStore
    * @memberof module:web-toggle-point-features

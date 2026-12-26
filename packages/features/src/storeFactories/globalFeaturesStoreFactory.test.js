@@ -47,4 +47,30 @@ describe("globalFeaturesStoreFactory", () => {
       });
     });
   });
+
+  describe("when symbols are not supported as WeakMap keys", () => {
+    const value = Symbol("test-value");
+
+    beforeEach(() => {
+      const { set } = WeakMap.prototype;
+      jest.spyOn(WeakMap.prototype, "set").mockImplementation(function (
+        key,
+        ...rest
+      ) {
+        if (typeof key === "symbol") {
+          throw new TypeError("Invalid value used as weak map key");
+        }
+        return set.call(this, key, ...rest);
+      });
+      featuresStoreFactory.setValue({ value });
+    });
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    it("should store the value for later retrieval", () => {
+      expect(featuresStoreFactory.getFeatures()).toBe(value);
+    });
+  });
 });

@@ -7,8 +7,13 @@ filtering the join points to a proscribed list.
 
 ## Activation
 
-If an `experiments` header is set, with a `"test-feature": { "bucket": "test-variant" }`
-decision, the "Control 1" (`component.tsx`) component is replaced by a "Variant 1".
+If an `"experiments"` header is set to:
+
+```text
+{"decisions":{"test-feature":{"bucket":"test-variant"}},"audience":"test-audience"}
+```
+
+...the "Control 1" (`component.tsx`) component is replaced by a "Variant 1".
 The "Control 2" (`component2.tsx`) component is left unvaried, because a
 `__toggleConfig.json` within the folder has a `joinPoints` array containing
 only `"component.tsx"`.

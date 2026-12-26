@@ -23,6 +23,7 @@ A library providing a means to toggle or branch web application code.
   - [🐬 Purpose](#-purpose)
   - [🎬 Getting Started](#-getting-started)
 - [📦 Packages](#-packages)
+  - [🌐 Browser Support](#-browser-support)
 - [🎁 Examples](#-examples)
 - [🔜 Future Plans](#-future-plans)
 - [🔗 Links](#-links)
@@ -80,6 +81,22 @@ This repository is made up of four packages:
 
 > [!NOTE]
 > These were previously published as `@asos/web-toggle-point-*`, from [the original repository](https://github.com/ASOS/web-toggle-point). To move over, swap the dependencies and update any imports (or configuration) that mention the old names.
+
+### 🌐 Browser Support
+
+The packages are published as [ES2022](https://262.ecma-international.org/13.0/), and are not transpiled, polyfilled or minified for any particular browser. Supporting older browsers is left to the build process of the consuming application, using its own [Browserslist](https://browsersl.ist/) (or equivalent) configuration.
+
+That process may need telling to include these packages, along with any of their dependencies that need it, since tools commonly skip `node_modules`. For example:
+
+- with [`babel-loader`](https://webpack.js.org/loaders/babel-loader/), don't exclude them:
+  ```js
+  {
+    test: /\.c?js$/,
+    exclude: /node_modules[\\/](?!@web-toggle-point[\\/])/,
+    loader: "babel-loader"
+  }
+  ```
+- with [Next.js](https://nextjs.org/), list them in [`transpilePackages`](https://nextjs.org/docs/app/api-reference/config/next-config-js/transpilePackages)
 
 ### 🎁 Examples
 

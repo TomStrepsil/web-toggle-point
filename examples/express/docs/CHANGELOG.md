@@ -5,12 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.4.1] - 2026-12-23
+## [0.4.1] - 2026-12-26
 
 ### Changed
 
 - use the renamed `@web-toggle-point/*` packages
 - updated [Playwright](https://playwright.dev/) to 1.66
+- use its own [Babel](https://babeljs.io/) and [Browserslist](https://browsersl.ist/) configuration
+- lint with the recommended rules of each [ESLint](https://eslint.org/) plugin
+- recommend [Requestly](https://requestly.com/products/http-interceptor/modify-http-headers/) for modifying request headers, rather than ModHeader, which was [removed from the Chrome and Edge stores](https://thehackernews.com/2026/07/google-and-microsoft-pull-modheader.html)
 
 ### Fixed
 
