@@ -6,7 +6,7 @@
 /**
  * Feature toggle state, keyed by feature. Used unless a store factory is given a more specific type argument.
  */
-/* eslint-disable-next-line @typescript-eslint/no-explicit-any -- features are application-defined, so are untyped unless a store is given a type argument */
+/* oxlint-disable-next-line typescript/no-explicit-any -- features are application-defined, so are untyped unless a store is given a type argument */
 export type DefaultFeatures = Record<string, any>;
 
 /**

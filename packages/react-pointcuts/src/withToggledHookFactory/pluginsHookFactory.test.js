@@ -50,7 +50,7 @@ describe("pluginsHookFactory", () => {
         plugins.forEach((plugin) => {
           expect(plugin.onCodeSelected).toHaveBeenCalledWith(...args);
           if (lastPlugin) {
-            // eslint-disable-next-line vitest/no-conditional-expect
+            // oxlint-disable-next-line vitest/no-conditional-expect
             expect(plugin.onCodeSelected).toHaveBeenCalledAfter(
               lastPlugin.onCodeSelected
             );

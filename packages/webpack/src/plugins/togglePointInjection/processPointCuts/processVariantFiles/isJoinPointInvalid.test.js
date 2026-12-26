@@ -48,7 +48,7 @@ describe("isJoinPointInvalid", () => {
           )
         ).toHaveLength(1);
         if (fileSystem.readFile.mock.calls.length) {
-          // eslint-disable-next-line vitest/no-conditional-expect
+          // oxlint-disable-next-line vitest/no-conditional-expect
           expect(
             fileSystem.readFile.mock.calls.filter(
               ([path]) => path === toggleConfigPath

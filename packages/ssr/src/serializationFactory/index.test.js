@@ -79,7 +79,7 @@ describe("serializationFactory", () => {
     });
 
     it("should return a react element containing a JSON script tag, with content that cannot close the script", () => {
-      // eslint-disable-next-line testing-library/no-node-access -- script elements have no role to query by
+      // oxlint-disable-next-line testing-library/no-node-access -- script elements have no role to query by
       expect(result.firstChild).toMatchSnapshot();
     });
   });
