@@ -144,6 +144,8 @@ jobs:
   reify-workspace:
     runs-on: ubuntu-latest
     needs: prepare-publish
+    outputs:
+      version: ${{ steps.push.outputs.version }}
     name: 🏗️ Reify Package Versions
     permissions:
       contents: write
@@ -194,28 +196,6 @@ jobs:
           } >> $GITHUB_STEP_SUMMARY
         shell: bash
 
-      - name: Commit, tag and push
-        if: ${{ !fromJSON(env.IS_PRE_RELEASE) && !inputs.dry_run }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit --all --message "Release version $VERSION"
-          git tag --annotate "v$VERSION" --message "Release version $VERSION"
-          git push --atomic origin "HEAD:$GITHUB_REF" "v$VERSION"
-        env:
-          VERSION: ${{ steps.release-version.outputs.version }}
-        shell: bash
-
-      - name: Draft GitHub release
-        if: ${{ !fromJSON(env.IS_PRE_RELEASE) && !inputs.dry_run }}
-        run: |
-          gh release create "v$VERSION" --draft --verify-tag --generate-notes --title "v$VERSION" \
-            --notes "See the [changelog](https://github.com/$GITHUB_REPOSITORY/blob/v$VERSION/docs/CHANGELOG.md) for details."
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
-          VERSION: ${{ steps.release-version.outputs.version }}
-        shell: bash
-
       - name: Workaround actions/upload-artifact#176
         run: mktemp ./tmp.XXXXXXXX
 
@@ -237,6 +217,39 @@ jobs:
           name: ${{ env.PACKAGE_ARTIFACT }}
           path: ${{ steps.createPathArray.outputs.pathArray }}
           retention-days: 1
+          overwrite: true
+
+      - id: push
+        name: Commit, tag and push
+        if: ${{ !fromJSON(env.IS_PRE_RELEASE) && !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit --all --message "Release version $VERSION"
+          git tag --annotate "v$VERSION" --message "Release version $VERSION"
+          git push --atomic origin "HEAD:$GITHUB_REF" "v$VERSION"
+          echo version=$VERSION >> $GITHUB_OUTPUT
+        env:
+          VERSION: ${{ steps.release-version.outputs.version }}
+        shell: bash
+
+  draft-release:
+    runs-on: ubuntu-latest
+    needs: reify-workspace
+    if: needs.reify-workspace.outputs.version != ''
+    name: 📝 Draft GitHub Release
+    permissions:
+      contents: write
+    steps:
+      - name: Draft GitHub release
+        run: |
+          gh release create "v$VERSION" --draft --verify-tag --generate-notes --title "v$VERSION" \
+            --notes "See the [changelog](https://github.com/$GITHUB_REPOSITORY/blob/v$VERSION/docs/CHANGELOG.md) for details."
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.reify-workspace.outputs.version }}
+        shell: bash
 
   publish:
     runs-on: ubuntu-latest

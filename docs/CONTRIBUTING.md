@@ -86,7 +86,7 @@ Run the [Release workflow](https://github.com/TomStrepsil/web-toggle-point/actio
 
 The `dry_run` option shows what would be released in the job summary, without pushing or publishing.
 
-If publishing a package fails, re-run the failed jobs.
+If drafting the GitHub release or publishing a package fails, re-run the failed jobs.
 
 #### Publishing a new package
 
