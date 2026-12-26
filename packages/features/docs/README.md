@@ -10,7 +10,7 @@ A store should be chosen based on the requirement for global or partitioned stat
 
 ## Usage
 
-See: [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-toggle-point-features.html)
+See the API reference of each export below, along with the [types](https://tomstrepsil.github.io/web-toggle-point/api/features/types) they share.
 
 > [!NOTE]
 > This package is published as ES2022, and is not transpiled for browsers. To support older browsers, see [browser support](../../../docs/README.md#-browser-support).
@@ -26,6 +26,8 @@ See: [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-to
 The package contains the following exports:
 
 ### `storeFactories/globalFeaturesStoreFactory`
+
+[API reference](https://tomstrepsil.github.io/web-toggle-point/api/features/storeFactories/globalFeaturesStoreFactory)
 
 A "global" features store factory: a thin wrapper around a singleton, this is an extension point for future plugins etc.  Each invocation will create a new store, even with a `toggleType` matching a prior invocation.
 
@@ -71,6 +73,8 @@ export const getActiveFeatures = () => useSnapshot(featuresStore.getFeatures());
 
 ### `storeFactories/nodeRequestScopedFeaturesStoreFactory`
 
+[API reference](https://tomstrepsil.github.io/web-toggle-point/api/features/storeFactories/nodeRequestScopedFeaturesStoreFactory)
+
 A "request scoped" features store factory, for use in [Node](https://nodejs.org/).
 
 It accepts the following parameters:
@@ -101,6 +105,8 @@ It exports a store with:
 
 ### `storeFactories/reactContextFeaturesStoreFactory`
 
+[API reference](https://tomstrepsil.github.io/web-toggle-point/api/features/storeFactories/reactContextFeaturesStoreFactory)
+
 It accepts the following parameters:
 - `toggleType`
   - the type of the toggle, forming the displayName of the react context provider
@@ -113,6 +119,8 @@ It exports a store with:
   - can be passed to `getActiveFeatures` of `withTogglePointFactory` / `withToggledHookFactory` from the [`react-pointcuts` package](../../react-pointcuts/docs/README.md).
 
 ### `storeFactories/ssrBackedReactContextFeaturesStoreFactory`
+
+[API reference](https://tomstrepsil.github.io/web-toggle-point/api/features/storeFactories/ssrBackedReactContextFeaturesStoreFactory)
 
 It exports a store with the same signature as that exported by `reactContextFeaturesStoreFactory`.  It utilises `withJsonIsomorphism` from the [`ssr` package](../../ssr/docs/README.md) internally, to create ["isomorphic" or "universal"](https://en.wikipedia.org/wiki/Isomorphic_JavaScript) contexts, for use in framework-less React applications.  The value set on the server will be realised as the initial value within the browser.
 

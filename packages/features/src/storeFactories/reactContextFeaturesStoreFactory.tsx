@@ -1,33 +1,43 @@
+/**
+ * A store for features, held in a React context.
+ * @module @web-toggle-point/features/storeFactories/reactContextFeaturesStoreFactory
+ */
 import { useContext, createContext } from "react";
 import type {
   ContextFeaturesStore,
   DefaultFeatures,
   FeaturesProviderProps,
-  FeaturesStore,
   FeaturesStoreFactoryOptions
 } from "../types";
 
 /**
- * A factory function used to create a store for features, held in a {@link https://reactjs.org/docs/context.html|React context}.
- * A thin wrapper around a context, used as an extension point for future plugins.
- * @memberof module:web-toggle-point-features
- * @implements module:web-toggle-point-features.FeaturesStoreFactory
- * @param {object} params parameters.
- * @param {string} params.name The name of type of toggle in the store, used for debugging and the display name of the react context provider.
- * @returns {module:web-toggle-point-features.reactContextFeaturesStore} A store for features, held within a {@link https://reactjs.org/docs/context.html|React context}.
+ * Create a store for features, held in a [React context](https://react.dev/learn/passing-data-deeply-with-context).
+ *
+ * The `toggleType` forms the display name of the context provider.
+ * @typeParam TFeatures - The type of the feature toggle state.
+ * @param options - The type of toggle to store.
+ * @returns A store for features, held in a React context.
+ * @example
+ * ```tsx
+ * import reactContextFeaturesStoreFactory from "@web-toggle-point/features/storeFactories/reactContextFeaturesStoreFactory";
+ *
+ * export const { getFeatures, providerFactory } = reactContextFeaturesStoreFactory({
+ *   toggleType: "experiments"
+ * });
+ * const ExperimentsProvider = providerFactory();
+ *
+ * export const App = ({ experiments }) => (
+ *   <ExperimentsProvider value={experiments}>
+ *     <Page />
+ *   </ExperimentsProvider>
+ * );
+ * ```
  */
 const reactContextFeaturesStoreFactory = <TFeatures = DefaultFeatures,>({
   toggleType
-}: FeaturesStoreFactoryOptions): FeaturesStore<TFeatures> &
-  ContextFeaturesStore<TFeatures> => {
+}: FeaturesStoreFactoryOptions): ContextFeaturesStore<TFeatures> => {
   const context = createContext<TFeatures>(undefined as TFeatures);
 
-  /**
-   * @name reactContextFeaturesStore
-   * @memberof module:web-toggle-point-features
-   * @implements module:web-toggle-point-features.FeaturesStore
-   * @implements module:web-toggle-point-features.ContextFeaturesStore
-   */
   return {
     providerFactory: () => {
       const Provider = ({

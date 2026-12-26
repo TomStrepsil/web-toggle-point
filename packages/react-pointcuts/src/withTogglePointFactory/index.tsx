@@ -11,31 +11,29 @@ import type {
 } from "../types";
 
 /**
- * A factory function used to create a withTogglePoint React Higher-Order-Component.
- * @memberof module:web-toggle-point-react-pointcuts
- * @inner
- * @function
- * @param {object} params parameters
- * @param {function} params.getActiveFeatures a method to get active features. Called honouring the rules of hooks.
- * @param {string} [params.variantKey='bucket'] A key use to identify a variant from the features data structure. Remaining members of the feature will be passed to the variant as props.
- * @param {module:web-toggle-point-react-pointcuts~plugin[]} [params.plugins] plugins to be used when toggling.
- * Any plugins that include a 'onVariantError' hook will be called when a toggled component throws an error that can be caught by an {@link https://reactjs.org/docs/error-boundaries.html|ErrorBoundary}.
- * When errors are caught, the control/base code will be used as the fallback component.
- * @returns {module:web-toggle-point-react-pointcuts.withTogglePoint} withTogglePoint React Higher-Order-Component.
+ * Create a toggle point for React components.
+ *
+ * The result is a [higher-order component](https://legacy.reactjs.org/docs/higher-order-components.html) that swaps a base component for one of its variants, based on the active features. If a variant throws an error when rendering, the base component is rendered instead.
+ * @param options - How to get the active features, and any plugins.
+ * @returns A toggle point, to export from the `togglePointModule` of a point cut.
  * @example
- * const withTogglePoint = withTogglePointFactory({
- *   getActiveFeatures,
+ * ```ts
+ * import { withTogglePointFactory } from "@web-toggle-point/react-pointcuts";
+ * import { getFeatures } from "./featuresStore";
+ *
+ * export default withTogglePointFactory({
+ *   getActiveFeatures: getFeatures,
  *   plugins: [
- *     somePlugin,
  *     {
- *       onCodeSelected: ({ matchedFeatures }) => { console.log("matched: " + JSON.stringify(matchedFeatures)) }); },
+ *       name: "activation",
+ *       onCodeSelected: ({ matchedFeatures }) => {
+ *         console.log("matched", matchedFeatures);
+ *       }
  *     },
- *     {
- *       onVariantError: console.error
- *     }
+ *     { onVariantError: console.error }
  *   ]
  * });
- * export default withTogglePoint(MyReactComponent);
+ * ```
  */
 const withTogglePointFactory = ({
   getActiveFeatures,
@@ -45,15 +43,6 @@ const withTogglePointFactory = ({
   const codeSelectionPlugins = getHooksFromPlugins(plugins, "onCodeSelected");
   const variantErrorPlugins = getHooksFromPlugins(plugins, "onVariantError");
 
-  /**
-   * A React Higher-Order-Component that wraps a base / control component and swaps in a variant when deemed appropriate by a context
-   * @function withTogglePoint
-   * @memberof module:web-toggle-point-react-pointcuts
-   * @param {ReactComponentModuleNamespaceObject} controlModule The control / base module
-   * @param {external:React.Component} controlModule.default The control react component
-   * @param {Map} featuresMap A map of features and their variants, with features as top-level keys and variants as nested keys with modules as the values.
-   * @returns {external:React.Component} Wrapped react component
-   */
   const withTogglePoint = <TComponent extends AnyComponent>(
     controlModule: ModuleNamespace<TComponent>,
     featuresMap: FeaturesMap<AnyComponent>

@@ -1,7 +1,7 @@
 import { defineConfig } from "tsdown";
 
 export default defineConfig({
-  entry: ["src/global.ts", "src/storeFactories/*.{ts,tsx}"],
+  entry: ["src/types.ts", "src/storeFactories/*.{ts,tsx}"],
   outDir: "lib",
   format: ["esm", "cjs"],
   platform: "node",

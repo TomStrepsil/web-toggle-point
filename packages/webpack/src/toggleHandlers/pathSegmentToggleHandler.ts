@@ -1,3 +1,12 @@
+/**
+ * The default toggle handler, for variants stored in folders named by feature, then by variant.
+ * @module @web-toggle-point/webpack/pathSegmentToggleHandler
+ */
+
+/**
+ * Variant modules, held in a tree keyed by each segment of their path.
+ * @typeParam TModule - The type of the variant modules.
+ */
 export type FeaturesTree<TModule> = Map<
   string,
   TModule | FeaturesTree<TModule>
@@ -21,27 +30,42 @@ const buildTree = <TModule>(
 };
 
 /**
- * Path Segment Toggle Handler
- * @memberof module:web-toggle-point-webpack
- * @inner
- * @param {object} options plugin options
- * @param {function} options.togglePoint a method that chooses the appropriate module at runtime
- * @param {module} options.joinPoint the join point module
- * @param {Map} params.variantPathMap a Map of posix file paths, relative to the join point module, to variant modules
- * @returns {function} A handler of join points injected by the plugin
+ * Options passed to a toggle handler by the webpack plugin.
+ * @typeParam TModule - The type of the join point and variant modules.
+ * @typeParam TToggled - The type of the toggled code.
+ */
+export interface ToggleHandlerOptions<TModule, TToggled> {
+  /**
+   * Chooses between the join point and its variants, at runtime.
+   */
+  togglePoint: (
+    joinPoint: TModule,
+    featuresMap: FeaturesTree<TModule>
+  ) => TToggled;
+  /**
+   * The join point (base) module.
+   */
+  joinPoint: TModule;
+  /**
+   * The variant modules, keyed by their path relative to the join point.
+   */
+  variantPathMap: Map<string, TModule>;
+}
+
+/**
+ * Convert variants into a tree of maps, then pass them to a toggle point.
+ *
+ * The first folder of the path of each variant is ignored, along with its filename. For example, `./__variants__/feature-1/variant-1/module.js` is held as `variant-1`, within a map held as `feature-1`.
+ * @typeParam TModule - The type of the join point and variant modules.
+ * @typeParam TToggled - The type of the toggled code.
+ * @param options - The toggle point, and the modules to choose between.
+ * @returns The outcome of the toggle point.
  */
 const pathSegmentToggleHandler = <TModule, TToggled>({
   togglePoint,
   joinPoint,
   variantPathMap
-}: {
-  togglePoint: (
-    joinPoint: TModule,
-    featuresMap: FeaturesTree<TModule>
-  ) => TToggled;
-  joinPoint: TModule;
-  variantPathMap: Map<string, TModule>;
-}): TToggled => {
+}: ToggleHandlerOptions<TModule, TToggled>): TToggled => {
   let featuresMap: FeaturesTree<TModule> | undefined;
   for (const [key, value] of variantPathMap) {
     const parts = key.split("/").slice(0, -1).slice(2);

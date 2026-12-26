@@ -1,0 +1,22 @@
+:root {
+  --vp-c-brand-1: #0b7a5f;
+  --vp-c-brand-2: #0a8f6e;
+  --vp-c-brand-3: #0b7a5f;
+  --vp-c-brand-soft: rgb(16 163 127 / 14%);
+  --vp-home-hero-name-color: var(--vp-c-brand-1);
+}
+
+.dark {
+  --vp-c-brand-1: #4fd1ae;
+  --vp-c-brand-2: #2fb893;
+  --vp-c-brand-3: #0b7a5f;
+  --vp-c-brand-soft: rgb(79 209 174 / 16%);
+}
+
+.vp-doc :is(h5, h6) {
+  margin-top: 24px;
+}
+
+.vp-doc [align="center"] img {
+  display: inline-block;
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "API reference",
+  "tsconfig": "./tsconfig.json",
+  "entryPoints": [
+    "../packages/features/src/storeFactories/*FeaturesStoreFactory.{ts,tsx}",
+    "../packages/features/src/types.ts",
+    "../packages/react-pointcuts/src/index.ts",
+    "../packages/ssr/src/index.ts",
+    "../packages/webpack/src/index.ts",
+    "../packages/webpack/src/toggleHandlers/pathSegmentToggleHandler.ts"
+  ],
+  "plugin": [
+    "typedoc-plugin-markdown",
+    "typedoc-vitepress-theme",
+    "typedoc-plugin-rename-defaults"
+  ],
+  "out": "./api",
+  "docsRoot": "..",
+  "readme": "none",
+  "excludeInternal": true,
+  "excludePrivate": true,
+  "excludeExternals": true,
+  "outputFileStrategy": "modules",
+  "hideBreadcrumbs": true,
+  "hidePageHeader": true,
+  "parametersFormat": "table",
+  "interfacePropertiesFormat": "list",
+  "treatWarningsAsErrors": true,
+  "treatValidationWarningsAsErrors": true,
+  "sort": ["source-order"],
+  "sortEntryPoints": false,
+  "gitRevision": "main",
+  "sourceLinkTemplate": "https://github.com/TomStrepsil/web-toggle-point/blob/{gitRevision}/packages/{path}#L{line}",
+  "groupOrder": ["Classes", "Functions", "Interfaces", "Type Aliases", "*"],
+  "basePath": "..",
+  "disableGit": true,
+  "packagesRequiringDocumentation": [
+    "@web-toggle-point/features",
+    "@web-toggle-point/react-pointcuts",
+    "@web-toggle-point/ssr",
+    "@web-toggle-point/webpack"
+  ],
+  "validation": {
+    "notExported": true,
+    "invalidLink": true,
+    "notDocumented": true
+  }
+}

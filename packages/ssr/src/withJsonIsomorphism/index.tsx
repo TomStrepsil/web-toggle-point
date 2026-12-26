@@ -4,24 +4,23 @@ import type { ComponentType } from "react";
 import type { JsonIsomorphismOptions, LogWarning } from "../types";
 
 /**
- * A React Higher-Order-Component that allows serializing data during server-side rendering, via a preceding "application/json" script,
- * which are then realised into a prop when first hydrating on the client. It will be reactive to subsequent non-`undefined` prop values,
- * for that prop.
- * The initial value is read from the script, if there is one in the document, otherwise the value passed as a prop is used.
- * @memberof module:web-toggle-point-ssr
- * @inner
- * @function
- * @param {external:React.Component} WrappedComponent The React component that will receive the props.
- * @param {external:HostApplication.logWarning} logWarning a method that logs warnings; will be used when malformed JSON is found in the backing store.
- * @param {object} params parameters
- * @param {string} params.scriptId The id attribute of the backing application/json script.
- * @param {string} params.propName The name of the prop to inject into the wrapped React component.
- * @returns {external:React.Component} Wrapped react component.
+ * Wrap a React component, so that the value of a prop on the server becomes its initial value in the browser.
+ *
+ * The wrapped component is preceded by a `<script type="application/json">` that holds the value. The initial value is read from the script, if there is one in the document, otherwise the prop is used. Any later value of the prop that is not `undefined` replaces it.
+ * @typeParam TProps - The props of the component.
+ * @param WrappedComponent - The component that receives the prop.
+ * @param logWarning - Called when the script contains malformed JSON.
+ * @param options - The `id` of the script, and the name of the prop.
+ * @returns The wrapped component, for which all props are optional.
  * @example
- * const logWarning = (warning) => console.log(warning);
- * const scriptId = "app_features";
- * const propName = "features";
- * export default withJsonIsomorphism(MyReactComponent, logWarning, { scriptId, propName });
+ * ```ts
+ * import { withJsonIsomorphism } from "@web-toggle-point/ssr";
+ *
+ * export default withJsonIsomorphism(MyReactComponent, console.warn, {
+ *   scriptId: "app_features",
+ *   propName: "features"
+ * });
+ * ```
  */
 const withJsonIsomorphism = <TProps extends object>(
   WrappedComponent: ComponentType<TProps>,

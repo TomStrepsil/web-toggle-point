@@ -14,6 +14,26 @@ N.B. See changelogs for individual packages, where most change will occur:
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
+## [0.16.0] - 2026-12-26
+
+### Added
+
+- a new [documentation site](https://tomstrepsil.github.io/web-toggle-point/), built with [VitePress](https://vitepress.dev/), with search and an API reference generated from types and comments by [TypeDoc](https://typedoc.org/). Links to the previous pages redirect to it
+- `docs:dev` and `docs:preview` scripts, to view the documentation locally
+- a pull request check that builds the documentation, which fails for broken links, or exports without a description
+
+### Changed
+
+- **BREAKING**: needs Node 22.22.2, 24.15, or 26 and above, to build and test the packages
+- packages are written in [TypeScript](https://www.typescriptlang.org/), which is checked when linting
+- build packages with [tsdown](https://tsdown.dev/), rather than [Rollup](https://rollupjs.org/)
+- run unit tests with [Vitest](https://vitest.dev/), rather than [Jest](https://jestjs.io/)
+
+### Removed
+
+- [Babel](https://babeljs.io/) and [JSDoc](https://jsdoc.app/)
+- `eslint-plugin-jsdoc`, since its rules were not enabled, and TypeDoc checks the comments
+
 ## [0.15.0] - 2026-12-26
 
 ### Added

@@ -5,13 +5,16 @@
       "dom.iterable",
       "esnext"
     ],
-    "baseUrl": ".",
     "paths": {
       "@/components/*": [
-        "src/components/*"
+        "./src/components/*"
       ]
     },
     "target": "es2018",
+    "types": [
+      "mdx",
+      "node"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,

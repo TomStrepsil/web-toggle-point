@@ -51,6 +51,24 @@ If you change anything under `.github/`, also run [jactionlint](https://jactionl
 jactionlint --online
 ```
 
+### Documentation
+
+[The documentation site](https://tomstrepsil.github.io/web-toggle-point/) is made from the markdown files in this repository, along with an API reference generated from the types and comments of each package by [TypeDoc](https://typedoc.org/). To view it, and see changes to markdown files as you make them:
+
+```console
+npm run docs:dev
+```
+
+Describe anything that a package exports with a [TSDoc](https://tsdoc.org/) comment. Restart the command to see changes to these.
+
+To check for broken links, and for exports without a description:
+
+```console
+npm run docs
+```
+
+A new markdown file needs a page in [`docs/.vitepress/pages.mts`](./.vitepress/pages.mts), and a link in the sidebar in [`docs/.vitepress/config.mts`](./.vitepress/config.mts).
+
 ### Changelogs
 
 The packages, examples, automation tests and the repo root each have a `docs/CHANGELOG.md`. Update each one that your change affects.

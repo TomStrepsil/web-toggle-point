@@ -24,7 +24,8 @@ jobs:
           [
             { command: "npm exec danger ci", name: "Danger" },
             { command: "npm run lint", name: "Lint" },
-            { command: "npm run test:unit", name: "Unit Tests" }
+            { command: "npm run test:unit", name: "Unit Tests" },
+            { command: "npm run docs", name: "Documentation" }
           ]
     name: ${{ matrix.action.name }}
     steps:

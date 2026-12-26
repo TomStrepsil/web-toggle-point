@@ -1,6 +1,9 @@
+/**
+ * A store for features, held globally in the application.
+ * @module @web-toggle-point/features/storeFactories/globalFeaturesStoreFactory
+ */
 import type {
   DefaultFeatures,
-  FeaturesStore,
   FeaturesStoreFactoryOptions,
   SingletonFeaturesStore
 } from "../types";
@@ -8,28 +11,31 @@ import type {
 const storeMap = new WeakMap();
 
 /**
- * A factory function used to create a store for features, held globally in the application.
- * This is a singleton, and should not be used server-side for anything user or request specific.
- * A thin wrapper around a singleton, used as an extension point for future plugins.
- * Consider {@link https://github.com/christophehurpeau/deep-freeze-es6|deep freezing} the value to prevent accidental mutation, if this is intended to be static.
- * For reactive decisions, consider implementing something that allows for reactivity e.g. a {@link https://github.com/pmndrs/valtio|valtio/vanilla} proxy, and subscribe appropriately in a toggle point.
- * @memberof module:web-toggle-point-features
- * @implements module:web-toggle-point-features.FeaturesStoreFactory
- * @param {object} params parameters
- * @param {string} params.toggleType The type of toggle in the store, used for debugging
- * @returns {module:web-toggle-point-features.globalFeaturesStore} A store for features, held globally in the application.
+ * Create a store for features, held globally in the application.
+ *
+ * This is a singleton, so should not be used server-side for anything user or request specific. Use {@link "@web-toggle-point/features/storeFactories/nodeRequestScopedFeaturesStoreFactory".nodeRequestScopedFeaturesStoreFactory | nodeRequestScopedFeaturesStoreFactory} instead.
+ *
+ * Each call creates a new store, even when given the same `toggleType`, which is only used for debugging.
+ *
+ * - If the value is intended to be static, consider [deep freezing](https://github.com/christophehurpeau/deep-freeze-es6) it, to prevent accidental mutation.
+ * - For reactive decisions, consider a value that can be subscribed to in a toggle point, such as a [`valtio/vanilla`](https://github.com/pmndrs/valtio) proxy.
+ * @typeParam TFeatures - The type of the feature toggle state.
+ * @param options - The type of toggle to store.
+ * @returns A store for features, held globally in the application.
+ * @example
+ * ```ts
+ * import globalFeaturesStoreFactory from "@web-toggle-point/features/storeFactories/globalFeaturesStoreFactory";
+ *
+ * const featuresStore = globalFeaturesStoreFactory({ toggleType: "experiments" });
+ * featuresStore.setValue({ value: { "my-feature": { bucket: "variant-1" } } });
+ *
+ * featuresStore.getFeatures(); // { "my-feature": { bucket: "variant-1" } }
+ * ```
  */
 const globalFeaturesStoreFactory = <TFeatures = DefaultFeatures>({
   toggleType
-}: FeaturesStoreFactoryOptions): FeaturesStore<TFeatures> &
-  SingletonFeaturesStore<TFeatures> => {
+}: FeaturesStoreFactoryOptions): SingletonFeaturesStore<TFeatures> => {
   const identifier = { toggleType };
-  /**
-   * @name globalFeaturesStore
-   * @memberof module:web-toggle-point-features
-   * @implements module:web-toggle-point-features.FeaturesStore
-   * @implements module:web-toggle-point-features.SingletonFeaturesStore
-   */
   return {
     setValue: ({ value }) => {
       storeMap.set(identifier, value);

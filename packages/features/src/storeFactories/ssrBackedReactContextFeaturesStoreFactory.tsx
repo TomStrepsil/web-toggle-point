@@ -1,3 +1,7 @@
+/**
+ * A store for features, held in a React context that is serialized by the server.
+ * @module @web-toggle-point/features/storeFactories/ssrBackedReactContextFeaturesStoreFactory
+ */
 import { withJsonIsomorphism } from "@web-toggle-point/ssr";
 import type { LogWarning } from "@web-toggle-point/ssr";
 import type { ReactNode } from "react";
@@ -6,7 +10,6 @@ import type {
   ContextFeaturesStore,
   DefaultFeatures,
   FeaturesProviderProps,
-  FeaturesStore,
   FeaturesStoreFactoryOptions
 } from "../types";
 
@@ -16,15 +19,45 @@ interface ToggleTypeProps {
 }
 
 /**
- * A factory function used to create a store for features, held in a {@link https://reactjs.org/docs/context.html|React context}, backed by server-side rendering.
- * A wrapper around a {@link module:web-toggle-point-features.reactContextFeaturesStore|reactContextFeaturesStore}, with server-side rendering supplied by the {@link module:web-toggle-point-ssr|toggle-point-ssr} package.
- * @memberof module:web-toggle-point-features
- * @implements module:web-toggle-point-features.FeaturesStoreFactory
- * @param {object} params parameters
- * @param {string} [params.namespace="toggles"] The namespace for the script tag used to inject the initial state into the client-side application.
- * @param {string} params.toggleType The type of toggle in the store, used for debugging, display name of the react context provider, the script name of the json script and the prop name used to pass the value to the provider.
- * @param {function} params.logWarning A function to log warnings, used to highlight any malformed JSON in-case this is processed outside of the SSR process.
- * @returns {module:web-toggle-point-features.ssrBackedReactContextFeaturesStore} A store for features, held within a {@link https://reactjs.org/docs/context.html|React context}.
+ * Options accepted by {@link ssrBackedReactContextFeaturesStoreFactory}.
+ */
+export interface SsrBackedFeaturesStoreFactoryOptions
+  extends FeaturesStoreFactoryOptions {
+  /**
+   * The type of toggle in the store.
+   *
+   * Used for the display name of the context provider, and as the last part of the `id` of the script that holds the serialized state.
+   */
+  toggleType: string;
+  /**
+   * The first part of the `id` of the script that holds the serialized state. Useful for pages with more than one React application.
+   * @defaultValue `"toggles"`
+   */
+  namespace?: string;
+  /**
+   * Called with a warning when the serialized state is malformed, in case it was modified between the server and the browser.
+   */
+  logWarning: LogWarning;
+}
+
+/**
+ * Create a store for features, held in a [React context](https://react.dev/learn/passing-data-deeply-with-context), whose value on the server becomes the initial value in the browser.
+ *
+ * Behaves like {@link reactContextFeaturesStoreFactory}, using {@link withJsonIsomorphism} to serialize the state into the page.
+ * @typeParam TFeatures - The type of the feature toggle state.
+ * @param options - The type of toggle to store, and how to serialize it.
+ * @returns A store for features, held in a React context.
+ * @example
+ * ```tsx
+ * import ssrBackedReactContextFeaturesStoreFactory from "@web-toggle-point/features/storeFactories/ssrBackedReactContextFeaturesStoreFactory";
+ *
+ * export const { getFeatures, providerFactory } =
+ *   ssrBackedReactContextFeaturesStoreFactory({
+ *     namespace: "my-app",
+ *     toggleType: "experiments",
+ *     logWarning: console.warn
+ *   });
+ * ```
  */
 const ssrBackedReactContextFeaturesStoreFactory = <
   TFeatures = DefaultFeatures,
@@ -32,21 +65,12 @@ const ssrBackedReactContextFeaturesStoreFactory = <
   namespace = "toggles",
   toggleType,
   logWarning
-}: FeaturesStoreFactoryOptions & {
-  namespace?: string;
-  logWarning: LogWarning;
-}): FeaturesStore<TFeatures> & ContextFeaturesStore<TFeatures> => {
+}: SsrBackedFeaturesStoreFactoryOptions): ContextFeaturesStore<TFeatures> => {
   const { providerFactory, ...rest } =
     reactContextFeaturesStoreFactory<TFeatures>({
       toggleType
     });
 
-  /**
-   * @name ssrBackedReactContextFeaturesStore
-   * @memberof module:web-toggle-point-features
-   * @implements module:web-toggle-point-features.FeaturesStore
-   * @implements module:web-toggle-point-features.ContextFeaturesStore
-   */
   return {
     providerFactory: () => {
       const FeaturesProvider = providerFactory();

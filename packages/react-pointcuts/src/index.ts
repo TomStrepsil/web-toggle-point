@@ -1,14 +1,14 @@
+/**
+ * Toggle points for [React](https://react.dev/) components and hooks, for use as the `togglePointModule` of a [point cut](https://en.wikipedia.org/wiki/Pointcut).
+ * @module @web-toggle-point/react-pointcuts
+ */
 import withTogglePointFactory from "./withTogglePointFactory";
 import withToggledHookFactory from "./withToggledHookFactory";
-import "./external";
-
-/**
- * Application code for creating a React {@link https://en.wikipedia.org/wiki/Pointcut|pointcut}.
- * @module web-toggle-point-react-pointcuts
- */
 export { withTogglePointFactory, withToggledHookFactory };
 export type {
   ActiveFeatures,
+  AnyComponent,
+  AnyHook,
   FeaturesMap,
   MatchedFeatures,
   ModuleNamespace,

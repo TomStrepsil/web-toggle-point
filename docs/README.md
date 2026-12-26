@@ -1,6 +1,5 @@
-<p align="center">
-  <h1 align="center">Web Toggle Point</h1>
-</p>
+<h1 align="center">Web Toggle Point</h1>
+
 <p align="center">
 A library providing a means to toggle or branch web application code.
 </p>
@@ -111,4 +110,5 @@ Please see [discussions](https://github.com/TomStrepsil/web-toggle-point/discuss
 
 ### 🔗 Links
 
-- [Developer Documentation](https://tomstrepsil.github.io/web-toggle-point/)
+- [Documentation](https://tomstrepsil.github.io/web-toggle-point/)
+- [API Reference](https://tomstrepsil.github.io/web-toggle-point/api/)

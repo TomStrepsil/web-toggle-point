@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@web-toggle-point/ssr": ["../packages/ssr/src/index.ts"]
+    }
+  },
+  "include": ["../packages/*/src"]
+}

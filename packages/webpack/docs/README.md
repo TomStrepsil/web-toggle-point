@@ -22,7 +22,7 @@ The join points are configured using a [glob](https://en.wikipedia.org/wiki/Glob
 
 ### Configuration
 
-See [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-toggle-point-webpack.html)
+See the [API reference](https://tomstrepsil.github.io/web-toggle-point/api/webpack/plugins).
 
 Different code paths may have different toggling needs, and may want a toggle point applied in differing ways. Independent point cuts should be configured for each different:
 
@@ -243,5 +243,3 @@ sequenceDiagram
     togglePoint -->> issuer: result
   end
 ```
-
-<script src="./mermaidJsdoc.js"></script>
