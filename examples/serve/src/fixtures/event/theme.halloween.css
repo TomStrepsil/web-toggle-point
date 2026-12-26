@@ -3,7 +3,8 @@
   color: darkred;
   font-family: Nosifer;
 }
-.theme:before, .theme:after {
+.theme:before,
+.theme:after {
   content: "🎃";
   padding: 0 0.5em;
 }
