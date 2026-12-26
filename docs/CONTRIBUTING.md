@@ -49,7 +49,7 @@ npm run danger:local
 
 The packages, examples, automation tests and the repo root each have a `docs/CHANGELOG.md`. Add an entry to the `[Unreleased]` section of each one that your change affects.
 
-The heading ends with how much the version should increase when next released: `major`, `minor` or `patch`. Set it if there are no other entries, or raise it if your change needs a bigger increase than the changes already there:
+The heading ends with how much the version should increase when next released: `major`, `minor` or `patch`. Set it if there are no other entries, or raise it if your change needs a bigger increase than the changes already there. It can only be lowered when removing an entry:
 
 ```markdown
 ## [Unreleased] - minor
