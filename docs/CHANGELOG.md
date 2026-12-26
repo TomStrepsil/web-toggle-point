@@ -20,7 +20,7 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
 - collect changes to packages in an `[Unreleased]` section of their changelogs, with versions and dates set when released, so that many pull requests can be merged before a release
   - versions that were never published are combined into the `[Unreleased]` sections, and the versions of packages returned to those last published
-  - the release workflow commits and tags the new versions, and drafts a GitHub release. It also has a `dry_run` option
+  - the release workflow commits the new versions, tags each package and, once they're published to npm, drafts a GitHub release for each, with links to the package and its changelog. It also has a `dry_run` option
   - `danger` checks for new `[Unreleased]` entries, and that the size of the increase isn't lowered while they remain
   - the repo root, examples and automation tests aren't released, so still have a new version for each change, which `danger` now checks for
 - publish using [trusted publishing](https://docs.npmjs.com/trusted-publishers), rather than an npm token

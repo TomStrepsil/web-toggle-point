@@ -101,14 +101,14 @@ Run the [Release workflow](https://github.com/TomStrepsil/web-toggle-point/actio
 - on `main`, to release every package with unreleased changes. This will:
     - set new versions, and update the ranges with which packages depend on each other
     - move their unreleased changes to a dated section of each changelog
-    - commit and tag the above, using the version of the repo root
-    - draft a [GitHub release](https://github.com/TomStrepsil/web-toggle-point/releases), to edit and publish when ready
+    - commit the above, with a tag for each package, such as `@web-toggle-point/webpack@0.10.0`
     - publish the packages to npm
+    - draft a [GitHub release](https://github.com/TomStrepsil/web-toggle-point/releases) for each package, to edit and publish when ready. The notes are its changes, with links to the version on npm and in the changelog
 - on any other branch, to publish beta versions with the `pre-release` tag on npm. The branch isn't changed
 
 The `dry_run` option shows what would be released in the job summary, without pushing or publishing.
 
-If drafting the GitHub release or publishing a package fails, re-run the failed jobs.
+If publishing a package or drafting its GitHub release fails, re-run the failed jobs. Releases are only drafted once every package is published.
 
 #### Publishing a new package
 

@@ -2,10 +2,6 @@ name: Version Release
 
 description: Version packages with unreleased changes, dating them in each changelog
 
-outputs:
-  version:
-    description: Version of the repo root
-    value: ${{ steps.version.outputs.version }}
 runs:
   using: composite
   steps:
@@ -16,8 +12,4 @@ runs:
 
     - name: Set versions
       run: set-versions.sh
-      shell: bash
-
-    - id: version
-      run: echo "version=$(jq --raw-output '.version' package.json)" >> "$GITHUB_OUTPUT"
       shell: bash

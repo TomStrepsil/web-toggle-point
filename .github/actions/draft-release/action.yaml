@@ -1,0 +1,30 @@
+name: Draft Release
+
+description: Draft a GitHub release for a published package, with notes from its changelog
+
+inputs:
+  name:
+    description: Workspace name
+    required: true
+  version:
+    description: Published version of package
+    required: true
+  location:
+    description: Location of the package.json of the package
+    required: true
+runs:
+  using: composite
+  steps:
+    - run: echo ${{ github.action_path }} >> "$GITHUB_PATH"
+      shell: bash
+
+    - run: |
+        NOTES=$(get-release-notes.sh)
+        gh release create "$NAME@$VERSION" --draft --verify-tag --title "$NAME@$VERSION" --notes "$NOTES"
+      env:
+        GH_REPO: ${{ github.repository }}
+        GH_TOKEN: ${{ github.token }}
+        NAME: ${{ inputs.name }}
+        VERSION: ${{ inputs.version }}
+        LOCATION: ${{ inputs.location }}
+      shell: bash

@@ -151,7 +151,7 @@ jobs:
     timeout-minutes: 10
     needs: prepare-publish
     outputs:
-      version: ${{ steps.push.outputs.version }}
+      released: ${{ steps.push.outcome == 'success' }}
     name: 🏗️ Reify Package Versions
     permissions:
       contents: write
@@ -182,8 +182,7 @@ jobs:
           pattern: ${{ env.PACKAGE_ARTIFACT }}-*
           merge-multiple: true
 
-      - id: release-version
-        name: Version release packages
+      - name: Version release packages
         if: ${{ !fromJSON(env.IS_PRE_RELEASE) }}
         uses: ./.github/actions/version-release-packages
 
@@ -229,31 +228,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git commit --all --message "Release version $VERSION"
-          git tag --annotate "v$VERSION" --message "Release version $VERSION"
-          git push --atomic origin "HEAD:$GITHUB_REF" "v$VERSION"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          mapfile -t TAGS < <(jq --raw-output '.[] | "\(.name)@\(.version)"' <<< "$PACKAGES")
+          git commit --all --message "Release packages" --message "$(printf -- '- %s\n' "${TAGS[@]}")"
+          for TAG in "${TAGS[@]}"; do
+            git tag --annotate "$TAG" --message "Release $TAG"
+          done
+          git push --atomic origin "HEAD:$GITHUB_REF" "${TAGS[@]}"
         env:
-          VERSION: ${{ steps.release-version.outputs.version }}
-        shell: bash
-
-  draft-release:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    needs: reify-workspace
-    if: needs.reify-workspace.outputs.version != ''
-    name: 📝 Draft GitHub Release
-    permissions:
-      contents: write
-    steps:
-      - name: Draft GitHub release
-        run: |
-          gh release create "v$VERSION" --draft --verify-tag --generate-notes --title "v$VERSION" \
-            --notes "See the [changelog](https://github.com/$GITHUB_REPOSITORY/blob/v$VERSION/docs/CHANGELOG.md) for details."
-        env:
-          GH_REPO: ${{ github.repository }}
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.reify-workspace.outputs.version }}
+          PACKAGES: ${{ needs.prepare-publish.outputs.matrix }}
         shell: bash
 
   publish:
@@ -299,3 +281,33 @@ jobs:
           version: ${{ steps.newVersion.outputs.version }}
           is-pre-release: ${{ env.IS_PRE_RELEASE }}
           dry-run: ${{ inputs.dry_run }}
+
+  draft-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [reify-workspace, prepare-publish, publish]
+    if: needs.reify-workspace.outputs.released == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJson(needs.prepare-publish.outputs.matrix) }}
+    name: ${{ format('📝 Draft "{0}" Release', matrix.package.shortName) }}
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout released code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ format('refs/tags/{0}@{1}', matrix.package.name, matrix.package.version) }}
+          persist-credentials: false
+          sparse-checkout: |
+            **/CHANGELOG.md
+            .github/**
+          sparse-checkout-cone-mode: false
+
+      - name: Draft GitHub release
+        uses: ./.github/actions/draft-release
+        with:
+          name: ${{ matrix.package.name }}
+          version: ${{ matrix.package.version }}
+          location: ${{ matrix.package.location }}
