@@ -38,8 +38,9 @@ export interface FeaturesStore<TFeatures = DefaultFeatures> {
  * A store that holds a single value.
  * @typeParam TFeatures - The type of the feature toggle state.
  */
-export interface SingletonFeaturesStore<TFeatures = DefaultFeatures>
-  extends FeaturesStore<TFeatures> {
+export interface SingletonFeaturesStore<
+  TFeatures = DefaultFeatures
+> extends FeaturesStore<TFeatures> {
   /**
    * Set the current feature toggle state.
    */
@@ -55,8 +56,9 @@ export interface SingletonFeaturesStore<TFeatures = DefaultFeatures>
  * A store that holds a value for the duration of a request.
  * @typeParam TFeatures - The type of the feature toggle state.
  */
-export interface RequestScopedFeaturesStore<TFeatures = DefaultFeatures>
-  extends FeaturesStore<TFeatures> {
+export interface RequestScopedFeaturesStore<
+  TFeatures = DefaultFeatures
+> extends FeaturesStore<TFeatures> {
   /**
    * Set the feature toggle state for everything called by `scopeCallBack`.
    */
@@ -91,8 +93,9 @@ export interface FeaturesProviderProps<TFeatures = DefaultFeatures> {
  * A store that holds a value in a [React context](https://react.dev/learn/passing-data-deeply-with-context).
  * @typeParam TFeatures - The type of the feature toggle state.
  */
-export interface ContextFeaturesStore<TFeatures = DefaultFeatures>
-  extends FeaturesStore<TFeatures> {
+export interface ContextFeaturesStore<
+  TFeatures = DefaultFeatures
+> extends FeaturesStore<TFeatures> {
   /**
    * Create a context provider that sets the feature toggle state for the components within it.
    */

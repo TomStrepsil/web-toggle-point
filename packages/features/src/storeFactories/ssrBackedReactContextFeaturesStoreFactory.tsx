@@ -21,8 +21,7 @@ interface ToggleTypeProps {
 /**
  * Options accepted by {@link ssrBackedReactContextFeaturesStoreFactory}.
  */
-export interface SsrBackedFeaturesStoreFactoryOptions
-  extends FeaturesStoreFactoryOptions {
+export interface SsrBackedFeaturesStoreFactoryOptions extends FeaturesStoreFactoryOptions {
   /**
    * The type of toggle in the store.
    *
