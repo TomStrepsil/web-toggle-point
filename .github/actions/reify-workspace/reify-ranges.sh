@@ -3,7 +3,7 @@ VERSIONS=$(jq '{ (.name): .version }' $PACKAGES | jq --slurp 'add')
 
 for PACKAGE in $PACKAGES; do
   jq --argjson versions "$VERSIONS" '
-    def compatibility: split(".") | if .[0] == "0" then .[:2] else .[:1] end;
+    def compatibility: split(".") | if .[0] != "0" then .[:1] elif .[1] != "0" then .[:2] else . end;
     def is_outside($version):
       ($version | contains("-")) or
       (ltrimstr("^") | compatibility) != ($version | compatibility);
