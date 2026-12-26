@@ -35,11 +35,11 @@ describe("withTogglePointFactory", () => {
   const mockActiveFeatures = Symbol("test-active-features");
   const getActiveFeatures = vi.fn(() => mockActiveFeatures);
 
-  let Toggled, variantKey;
+  let Toggled;
 
   describe.each`
     inputVariantKey | expectedVariantKey
-    ${variantKey}   | ${"bucket"}
+    ${undefined}    | ${"bucket"}
     ${"test-key"}   | ${"test-key"}
   `(
     "when given a variant key of $inputVariantKey",

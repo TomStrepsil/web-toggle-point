@@ -34,7 +34,7 @@ const fileExists = async (fileSystem: FileSystem, path: string) => {
   );
   try {
     return (await stat(path)).isFile();
-  } catch {} // eslint-disable-line no-empty
+  } catch {} // oxlint-disable-line no-empty
   return false;
 };
 

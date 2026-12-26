@@ -63,7 +63,7 @@ describe("togglePointInjection", () => {
   describe("when a module is toggled and no matching variant exists", () => {
     beforeEach(async () => {
       plugin = new TogglePointInjection({
-        pointCuts: testCases.map(({ moduleName, ...rest }) => rest) // eslint-disable-line no-unused-vars
+        pointCuts: testCases.map(({ moduleName, ...rest }) => rest) // oxlint-disable-line no-unused-vars
       });
       const [{ moduleName }] = testCases;
       built = await build(
@@ -91,7 +91,7 @@ describe("togglePointInjection", () => {
     "when a module is toggled and a matching variant exists",
     ({ name, togglePointModule, moduleName }) => {
       plugin = new TogglePointInjection({
-        pointCuts: testCases.map(({ moduleName, ...rest }) => rest) // eslint-disable-line no-unused-vars
+        pointCuts: testCases.map(({ moduleName, ...rest }) => rest) // oxlint-disable-line no-unused-vars
       });
       beforeEach(async () => {
         built = await build(
@@ -136,7 +136,7 @@ describe("togglePointInjection", () => {
   describe("when a module is toggled and a matching variant exists, but a join point config excludes the match", () => {
     beforeEach(async () => {
       plugin = new TogglePointInjection({
-        pointCuts: testCases.map(({ moduleName, ...rest }) => rest) // eslint-disable-line no-unused-vars
+        pointCuts: testCases.map(({ moduleName, ...rest }) => rest) // oxlint-disable-line no-unused-vars
       });
       const [{ moduleName }] = testCases;
       built = await build(
@@ -171,7 +171,7 @@ describe("togglePointInjection", () => {
         `${modulesFolder}**/${variantsFolder}/*/*/*.js`
       ];
       plugin = new TogglePointInjection({
-        pointCuts: testCases.map(({ moduleName, ...rest }) => rest) // eslint-disable-line no-unused-vars
+        pointCuts: testCases.map(({ moduleName, ...rest }) => rest) // oxlint-disable-line no-unused-vars
       });
       built = await build(
         {

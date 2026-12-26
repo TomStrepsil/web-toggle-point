@@ -52,7 +52,7 @@ const getComponent = (params: ComponentParams): AnyComponent => {
       Promise.resolve().then(() => {
         try {
           onVariantError(error);
-        } catch {} // eslint-disable-line no-empty
+        } catch {} // oxlint-disable-line no-empty
       });
     });
   };

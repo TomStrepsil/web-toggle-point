@@ -1,6 +1,6 @@
 {
   "name": "web-toggle-point-express-example",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "type": "module",
   "engines": {
     "node": ">=20.6.0"
@@ -12,12 +12,7 @@
     "build": "webpack",
     "start": "cross-env PORT=3002 node bin/server.cjs",
     "start:small-env": "cross-env PORT=3003 node --env-file=./src/routes/config/.env-small bin/server.cjs",
-    "start:large-env": "cross-env PORT=3004 node --env-file=./src/routes/config/.env-large bin/server.cjs",
-    "prelint": "npm run build-dependencies",
-    "lint": "npm run lint:code && npm run lint:docs",
-    "lint:fix": "npm run lint:code -- --fix && npm run lint:docs -- --fix",
-    "lint:code": "eslint src --flag v10_config_lookup_from_file",
-    "lint:docs": "eslint *.md --flag v10_config_lookup_from_file"
+    "start:large-env": "cross-env PORT=3004 node --env-file=./src/routes/config/.env-large bin/server.cjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.8.2",
@@ -36,10 +31,6 @@
   "devDependencies": {
     "@swc/core": "^1.16.32",
     "css-loader": "^7.1.2",
-    "eslint-import-resolver-typescript": "^3.10.1",
-    "eslint-plugin-jsx-a11y": "^6.7.1",
-    "eslint-plugin-react": "^7.31.10",
-    "eslint-plugin-react-hooks": "^5.0.0",
     "mini-css-extract-plugin": "^2.9.2",
     "path-exists-cli": "^2.0.0",
     "prop-types": "^15.7.2",
