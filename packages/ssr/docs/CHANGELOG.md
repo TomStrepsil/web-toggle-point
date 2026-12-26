@@ -13,10 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BREAKING**: published as ES2022, and no longer minified or transpiled for browsers (previously Safari & iOS 13+). Applications supporting older browsers should [transpile the package themselves](../../../docs/README.md#-browser-support)
 - a single build, rather than separate ones for browsers and servers
 - `withJsonIsomorphism` starts with the value of its prop when there is no matching script
-- `getJSONFromScript` returns `undefined` when there is no matching script, rather than `null` with a misleading warning
+- **BREAKING**: `getJSONFromScript` returns `undefined` when there is no matching script, rather than `null` with a misleading warning
 - content is serialized with `JSON.stringify`, rather than `jsesc`
-  - properties that are `undefined`, or functions, are omitted, rather than `null`
-  - a `BigInt` throws an error, rather than becoming a number
+  - **BREAKING**: properties that are `undefined`, or functions, are omitted, rather than `null`
+  - **BREAKING**: a `BigInt` throws an error, rather than becoming a number
 - corrected JSDoc types that TypeScript could not parse
 
 ### Removed
