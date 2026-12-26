@@ -26,7 +26,7 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
 - collect changes to packages in an `[Unreleased]` section of their changelogs, checked by `danger`, to be versioned and dated when released
 - publish using [trusted publishing](https://docs.npmjs.com/trusted-publishers), rather than an npm token
-- pin the version of npm used by GitHub actions, using [Corepack](https://github.com/nodejs/corepack)
+- updated Node from version 22 to 26, the current [LTS release](https://nodejs.org/en/about/previous-releases)
 - packages depend on each other using version ranges, replacing `file:` links and [`workspace-version`](https://github.com/Roaders/workspace-version)
 - npm version badges in the main `README.md`, replacing the pull request checks badge
 

@@ -27,12 +27,6 @@ runs:
         registry-url: https://registry.npmjs.org/
         cache: npm
 
-    - name: Corepack
-      run: |
-        corepack enable npm
-        corepack install
-      shell: bash
-
     - name: Install
       run: npm ci
       shell: bash

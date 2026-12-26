@@ -11,12 +11,6 @@ runs:
         node-version-file: .nvmrc
         cache: npm
 
-    - name: Corepack
-      run: |
-        corepack enable npm
-        corepack install
-      shell: bash
-
     - name: Install
       run: npm ci
       shell: bash
