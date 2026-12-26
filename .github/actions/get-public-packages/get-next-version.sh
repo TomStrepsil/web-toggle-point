@@ -2,7 +2,7 @@ LOCATION=$1
 VERSION=$(jq --raw-output '.version' "$LOCATION")
 UNRELEASED=$(awk '/^## \[/ && found++ { exit } found' "$(dirname "$LOCATION")/docs/CHANGELOG.md")
 HEADING=$(head -n 1 <<< "$UNRELEASED")
-ENTRIES=$(tail -n +2 <<< "$UNRELEASED" | tr -d '[:space:]')
+ENTRIES=$(grep '^ *- .' <<< "$UNRELEASED")
 
 if [[ "$HEADING" != "## [Unreleased]"* || -z "$ENTRIES" ]]; then
   echo "$VERSION"
