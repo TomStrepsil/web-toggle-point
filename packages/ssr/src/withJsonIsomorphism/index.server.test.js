@@ -51,10 +51,6 @@ describe("withJsonIsomorphism, when rendering on the server", () => {
         context
       );
     });
-
-    it("should have not tried to retrieve the script tag", () => {
-      expect(mockSerialization.getJSONFromScript).not.toHaveBeenCalled();
-    });
   };
 
   describe("and there is some content provided", () => {

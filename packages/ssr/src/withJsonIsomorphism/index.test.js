@@ -23,6 +23,44 @@ describe("withJsonIsomorphism", () => {
     Wrapped = jest.fn(() => <div />);
   });
 
+  describe("when there is no script in the document", () => {
+    const value = Symbol("test-prop-value");
+
+    beforeEach(() => {
+      mockSerialization.getJSONFromScript.mockReturnValue(undefined);
+      Test = withJsonIsomorphism(Wrapped, logWarning, {
+        scriptId,
+        propName
+      });
+      render(<Test {...{ ...props, [propName]: value }} />);
+    });
+
+    it("should pass the value from the prop to the component, from the first render", () => {
+      expect(Wrapped.mock.calls[0][0]).toEqual({ ...props, [propName]: value });
+    });
+
+    it("should create the script from the value", () => {
+      expect(mockSerialization.getScriptReactElement).toHaveBeenCalledWith({
+        content: value
+      });
+    });
+  });
+
+  describe("when the script contains null, but a value is passed as a prop", () => {
+    beforeEach(() => {
+      mockSerialization.getJSONFromScript.mockReturnValue(null);
+      Test = withJsonIsomorphism(Wrapped, logWarning, {
+        scriptId,
+        propName
+      });
+      render(<Test {...{ ...props, [propName]: Symbol("test-value") }} />);
+    });
+
+    it("should pass null to the component on first render, to match the server-rendered markup", () => {
+      expect(Wrapped.mock.calls[0][0]).toEqual({ ...props, [propName]: null });
+    });
+  });
+
   describe("when hydrating on the client", () => {
     let rerender;
     const testEncodedContent = `{ "test-key": "test-value" }`;

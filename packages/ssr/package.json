@@ -39,9 +39,6 @@
     "lint:fix": "npm run lint -- --fix",
     "test": "jest"
   },
-  "dependencies": {
-    "jsesc": "^3.0.2"
-  },
   "devDependencies": {
     "@rollup/plugin-babel": "^6.0.2",
     "@rollup/plugin-commonjs": "^25.0.4",

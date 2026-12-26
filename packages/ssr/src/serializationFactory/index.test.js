@@ -1,13 +1,11 @@
 import serializationFactory from "./index";
-import jsesc from "jsesc";
 import { render } from "@testing-library/react";
-
-jest.mock("jsesc", () => jest.fn((x) => `secure: ${JSON.stringify(x)}`));
 
 describe("serializationFactory", () => {
   const logWarning = jest.fn();
   const id = "test-id";
-  const content = { test: "value" };
+  const content = { test: "</script><!--<script>" };
+  const escapedContent = String.raw`{"test":"\u003c/script>\u003c!--\u003cscript>"}`;
   let serialization;
 
   beforeEach(() => {
@@ -31,13 +29,44 @@ describe("serializationFactory", () => {
       result = getScriptMarkup({ content });
     });
 
-    it("should return a string containing a JSON script tag, appropriately quoted by jsesc", () => {
-      expect(jsesc).toHaveBeenCalledWith(content, {
-        isScriptContext: true,
-        json: true
-      });
+    it("should return a string containing a JSON script tag, with content that cannot close the script", () => {
       expect(result).toStrictEqual(
-        `<script id="${id}" type="application/json">${jsesc(content)}</script>`
+        `<script id="${id}" type="application/json">${escapedContent}</script>`
+      );
+    });
+
+    it("should be readable from the document as the original content", () => {
+      document.body.innerHTML = result;
+      expect(serialization.getJSONFromScript()).toStrictEqual(content);
+      document.body.innerHTML = "";
+    });
+  });
+
+  describe("when getting script markup for content with non-ASCII characters", () => {
+    const content = { "test-é": "😀 日本" };
+    let result;
+
+    beforeEach(() => {
+      result = serialization.getScriptMarkup({ content });
+    });
+
+    it("should return a string containing only ASCII characters, to be independent of the encoding of the page", () => {
+      expect(result).toStrictEqual(
+        String.raw`<script id="${id}" type="application/json">{"test-\u00e9":"\ud83d\ude00 \u65e5\u672c"}</script>`
+      );
+    });
+
+    it("should be readable from the document as the original content", () => {
+      document.body.innerHTML = result;
+      expect(serialization.getJSONFromScript()).toStrictEqual(content);
+      document.body.innerHTML = "";
+    });
+  });
+
+  describe("when getting script markup without any content", () => {
+    it("should return a string containing a script tag with a null value", () => {
+      expect(serialization.getScriptMarkup({})).toStrictEqual(
+        `<script id="${id}" type="application/json">null</script>`
       );
     });
   });
@@ -49,7 +78,7 @@ describe("serializationFactory", () => {
       ({ container: result } = render(getScriptReactElement({ content })));
     });
 
-    it("should return a react element containing a JSON script tag, appropriately quoted by jsesc", () => {
+    it("should return a react element containing a JSON script tag, with content that cannot close the script", () => {
       // eslint-disable-next-line testing-library/no-node-access -- script elements have no role to query by
       expect(result.firstChild).toMatchSnapshot();
     });
@@ -84,6 +113,22 @@ describe("serializationFactory", () => {
       });
 
       it("should not have called any logger warning", () => {
+        expect(logWarning).not.toHaveBeenCalled();
+      });
+    });
+
+    describe("when there is no matching script in the document", () => {
+      beforeEach(() => {
+        const { getJSONFromScript } = serialization;
+        document.body.innerHTML = "";
+        result = getJSONFromScript();
+      });
+
+      it("should return undefined", () => {
+        expect(result).toBeUndefined();
+      });
+
+      it("should not have logged a warning", () => {
         expect(logWarning).not.toHaveBeenCalled();
       });
     });

@@ -1,10 +1,8 @@
-import jsesc from "jsesc";
-
 const serialize = (content) =>
-  jsesc(content, {
-    isScriptContext: true,
-    json: true
-  });
+  JSON.stringify(content ?? null).replace(
+    /[<\u0080-\uffff]/g,
+    (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`
+  );
 
 // eslint-disable-next-line prettier/prettier, no-empty -- https://github.com/babel/babel/issues/15156
 {
@@ -42,7 +40,7 @@ const serializationFactory = ({ id, logWarning }) =>
   /**
    * @typedef {function} getJSONFromScript
    * @memberof module:web-toggle-point-ssr
-   * @returns {object} The JSON content of the script element.
+   * @returns {(object|null|undefined)} The JSON content of the script element; `null` if malformed, or `undefined` if there is no such element.
    */
 
   /**
@@ -77,7 +75,12 @@ const serializationFactory = ({ id, logWarning }) =>
       );
     },
     getJSONFromScript() {
-      const input = document.querySelector(`#${id}`)?.textContent;
+      const script = globalThis.document?.querySelector(`#${id}`);
+      if (!script) {
+        return undefined;
+      }
+
+      const input = script.textContent;
       let output = null;
       try {
         output = JSON.parse(input);
