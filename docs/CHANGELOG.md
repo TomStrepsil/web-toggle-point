@@ -14,6 +14,12 @@ N.B. See changelogs for individual packages, where most change will occur:
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
+## [0.17.2] - 2026-12-27
+
+### Removed
+
+- instructions for maintainers from `CONTRIBUTING.md`, such as how to release packages
+
 ## [0.17.1] - 2026-12-27
 
 ### Fixed
