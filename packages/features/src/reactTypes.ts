@@ -40,15 +40,10 @@ export interface ContextFeaturesStore<TFeatures = DefaultFeatures>
  * Props of the provider component created by a {@link SsrBackedContextFeaturesStore}.
  * @typeParam TFeatures - The type of the feature toggle state.
  */
-export interface SsrBackedFeaturesProviderProps<TFeatures = DefaultFeatures> {
+export interface SsrBackedFeaturesProviderProps<TFeatures = DefaultFeatures>
+  extends Omit<FeaturesProviderProps<TFeatures>, "value"> {
   /**
-   * The part of the application that contains toggled code.
-   */
-  children?: ReactNode;
-  /**
-   * The feature toggle state to provide.
-   *
-   * Needed on the server. Can be omitted in the browser, where the initial value is read from the page.
+   * The feature toggle state to provide. Not needed in the browser, where the initial state is read from the page, if the server serialized it.
    */
   value?: TFeatures;
 }

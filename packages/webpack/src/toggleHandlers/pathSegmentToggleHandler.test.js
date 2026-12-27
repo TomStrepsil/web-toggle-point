@@ -11,6 +11,24 @@ describe("pathSegmentToggleHandler", () => {
     vi.clearAllMocks();
   });
 
+  describe("given no variant paths", () => {
+    beforeEach(() => {
+      result = pathSegmentToggleHandler({
+        togglePoint,
+        joinPoint,
+        variantPathMap: new Map()
+      });
+    });
+
+    it("should call the toggle point with the join point module and an empty map", () => {
+      expect(togglePoint).toHaveBeenCalledWith(joinPoint, new Map());
+    });
+
+    it("should return the outcome of the toggle point", () => {
+      expect(result).toBe(toggleOutcome);
+    });
+  });
+
   [1, 2, 3].forEach((segmentCount) => {
     const keyArray = [...Array(segmentCount).keys()];
 

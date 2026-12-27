@@ -69,12 +69,12 @@ const pathSegmentToggleHandler = <TModule, TToggled>({
   joinPoint,
   variantPathMap
 }: ToggleHandlerOptions<TModule, TToggled>): TToggled => {
-  let featuresMap: FeaturesTree<TModule> | undefined;
+  let featuresMap: FeaturesTree<TModule> = new Map();
   for (const [key, value] of variantPathMap) {
     const parts = key.split("/").slice(0, -1).slice(2);
     featuresMap = buildTree(featuresMap, parts, value);
   }
-  return togglePoint(joinPoint, featuresMap!);
+  return togglePoint(joinPoint, featuresMap);
 };
 
 export default pathSegmentToggleHandler;
