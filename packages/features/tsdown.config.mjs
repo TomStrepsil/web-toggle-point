@@ -4,7 +4,7 @@ export default defineConfig({
   entry: [
     "src/*.ts",
     "src/storeFactories/*.{ts,tsx}",
-    "!src/**/*.test-d.{ts,tsx}"
+    "!src/**/*.test.{ts,tsx}"
   ],
   outDir: "lib",
   format: ["esm", "cjs"],

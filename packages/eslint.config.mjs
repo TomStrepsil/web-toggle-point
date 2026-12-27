@@ -4,11 +4,11 @@ import rootConfig from "../eslint.config.mjs";
 import tseslint from "typescript-eslint";
 import vitest from "@vitest/eslint-plugin";
 
-const typeScripts = ["src/**/*.{ts,tsx}"];
-const tests = ["**/*.test.{js,jsx}", "test/**/*.js", "vitest.setup.js"];
+const typeScripts = ["src/**/*.{ts,tsx}", "test/**/*.ts", "vitest.setup.ts"];
+const tests = ["**/*.test.{ts,tsx}", "test/**/*.ts", "vitest.setup.ts"];
 const rootConfigWithTypeScript = rootConfig.map((config) =>
   config.files?.includes("**/*.{js,mjs}")
-    ? { ...config, files: [...config.files, "**/*.jsx", ...typeScripts] }
+    ? { ...config, files: [...config.files, ...typeScripts] }
     : config
 );
 
@@ -18,6 +18,13 @@ export default defineConfig([
     ...vitest.configs.recommended,
     languageOptions: {
       globals: vitest.environments.env.globals
+    },
+    rules: {
+      ...vitest.configs.recommended.rules,
+      "vitest/expect-expect": [
+        "error",
+        { assertFunctionNames: ["expect", "expectTypeOf"] }
+      ]
     }
   },
   rootConfigWithTypeScript,
@@ -46,7 +53,7 @@ export default defineConfig([
     }
   },
   {
-    files: ["**/*.test.{js,jsx}", "prepare-publish.mjs"],
+    files: ["**/*.test.{ts,tsx}", "prepare-publish.mjs"],
     languageOptions: {
       globals: globals.node
     }

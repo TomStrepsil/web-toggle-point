@@ -39,8 +39,10 @@
     "build": "tsdown",
     "prepublishOnly": "node ../prepare-publish.mjs && npm run build",
     "postpublish": "shx rm ./README.md LICENSE",
-    "lint": "tsc && eslint src docs --flag v10_config_lookup_from_file",
+    "lint": "eslint src docs --flag v10_config_lookup_from_file",
     "lint:fix": "npm run lint -- --fix",
+    "typecheck": "tsc",
+    "check:attw": "attw --pack . --profile node16",
     "test": "vitest run"
   },
   "devDependencies": {

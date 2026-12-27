@@ -1,0 +1,10 @@
+{
+  "entrypoints": [
+    "storeFactories/globalFeaturesStoreFactory",
+    "storeFactories/nodeRequestScopedFeaturesStoreFactory",
+    "storeFactories/reactContextFeaturesStoreFactory",
+    "storeFactories/ssrBackedReactContextFeaturesStoreFactory",
+    "reactTypes",
+    "types"
+  ]
+}

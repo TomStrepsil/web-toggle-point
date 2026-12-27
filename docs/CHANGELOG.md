@@ -21,11 +21,13 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 - a new [documentation site](https://tomstrepsil.github.io/web-toggle-point/), built with [VitePress](https://vitepress.dev/), with search and an API reference generated from types and comments by [TypeDoc](https://typedoc.org/). Links to the previous pages redirect to it
 - `docs:dev` and `docs:preview` scripts, to view the documentation locally
 - a pull request check that builds the documentation, which fails for broken links, or exports without a description
+- `typecheck` script and pull request check
+- `check:attw` script and pull request check, which use [Are The Types Wrong?](https://github.com/arethetypeswrong/arethetypeswrong.github.io) to check that published types match the published code
 
 ### Changed
 
 - **BREAKING**: needs Node 22.22.2, 24.15, or 26 and above, to build and test the packages
-- packages are written in [TypeScript](https://www.typescriptlang.org/), which is checked when linting
+- packages, and their tests, are written in [TypeScript](https://www.typescriptlang.org/)
 - build packages with [tsdown](https://tsdown.dev/), rather than [Rollup](https://rollupjs.org/)
 - run unit tests with [Vitest](https://vitest.dev/), rather than [Jest](https://jestjs.io/)
 - pull request checks for linting and unit tests can no longer write to pull requests, issues or statuses, which only `danger` needs

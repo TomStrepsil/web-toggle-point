@@ -5,7 +5,6 @@ export default defineConfig({
     name: "ssr",
     environment: "jsdom",
     globals: true,
-    setupFiles: ["./vitest.setup.js"],
-    typecheck: { enabled: true }
+    setupFiles: ["./vitest.setup.ts"]
   }
 });

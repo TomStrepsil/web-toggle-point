@@ -5,5 +5,6 @@
       "@web-toggle-point/ssr": ["../packages/ssr/src/index.ts"]
     }
   },
-  "include": ["../packages/*/src"]
+  "include": ["../packages/*/src"],
+  "exclude": ["../packages/*/src/**/*.test.*"]
 }
