@@ -20,7 +20,7 @@
     "prelint": "npm run build",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt",
-    "typecheck": "tsc --project danger && npm run typecheck --workspaces --if-present",
+    "typecheck": "tsc --project danger && tsc --project docs/.vitepress && npm run typecheck --workspaces --if-present",
     "check:attw": "npm run build && npm run check:attw --workspaces --if-present",
     "test": "npm run test:unit && npm run test:automation",
     "test:unit": "npm test --workspace packages",

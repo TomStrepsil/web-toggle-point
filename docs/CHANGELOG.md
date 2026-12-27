@@ -22,11 +22,11 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
   - a single configuration for each, at the root
   - also covers configuration files, `danger` scripts, the documentation site, CSS, JSON, YAML and MDX
 - **BREAKING**: `npm run lint` and `npm run lint:fix` cover the whole repository, replacing the `lint:danger`, `lint:docs` and `lint:code` scripts, and those of each package and example
-- the `typecheck` script includes the `danger` scripts
+- the `typecheck` script includes the `danger` scripts and the configuration of the documentation site
 
 ### Fixed
 
-- type errors in the `danger` scripts, shown by editors since the root `tsconfig.json` was added
+- type errors shown by editors in the `danger` scripts, since the root `tsconfig.json` was added, and in the configuration of the documentation site
 
 ### Removed
 
