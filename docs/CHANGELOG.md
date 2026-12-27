@@ -28,6 +28,7 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 - packages are written in [TypeScript](https://www.typescriptlang.org/), which is checked when linting
 - build packages with [tsdown](https://tsdown.dev/), rather than [Rollup](https://rollupjs.org/)
 - run unit tests with [Vitest](https://vitest.dev/), rather than [Jest](https://jestjs.io/)
+- pull request checks for linting and unit tests can no longer write to pull requests, issues or statuses, which only `danger` needs
 
 ### Removed
 

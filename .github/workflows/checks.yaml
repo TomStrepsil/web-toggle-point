@@ -9,7 +9,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  danger-lint-unit:
+  danger:
+    name: Danger
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -17,17 +18,46 @@ jobs:
       pull-requests: write
       statuses: write
       issues: write
+    steps:
+      - name: Checkout git folder
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: |
+            .git/**
+          sparse-checkout-cone-mode: false
+
+      - name: Workaround actions/checkout#1475
+        run: git config core.sparseCheckout false
+        shell: bash
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Setup Node
+        uses: ./.github/actions/setup-node
+
+      - run: npm exec danger ci
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  checks:
+    name: ${{ matrix.action.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
         action:
           [
-            { command: "npm exec danger ci", name: "Danger" },
             { command: "npm run lint", name: "Lint" },
             { command: "npm run test:unit", name: "Unit Tests" },
             { command: "npm run docs", name: "Documentation" }
           ]
-    name: ${{ matrix.action.name }}
     steps:
       - name: Checkout git folder
         uses: actions/checkout@v7
@@ -50,8 +80,6 @@ jobs:
         uses: ./.github/actions/setup-node
 
       - run: ${{ matrix.action.command }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   lint-workflows:
     name: Lint Workflows
