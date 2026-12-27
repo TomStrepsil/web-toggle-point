@@ -10,7 +10,7 @@ A store should be chosen based on the requirement for global or partitioned stat
 
 ## Usage
 
-See the API reference of each export below, along with the [types](https://tomstrepsil.github.io/web-toggle-point/api/features/types) they share.
+See the API reference of each export below, along with the [types](https://tomstrepsil.github.io/web-toggle-point/api/features/types) they share, and the [types for stores that use React](https://tomstrepsil.github.io/web-toggle-point/api/features/reactTypes).
 
 > [!NOTE]
 > This package is published as ES2022, and is not transpiled for browsers. To support older browsers, see [browser support](../../../docs/README.md#-browser-support).

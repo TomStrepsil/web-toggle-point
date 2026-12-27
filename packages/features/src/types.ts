@@ -2,7 +2,6 @@
  * Types shared by the store factories.
  * @module @web-toggle-point/features/types
  */
-import type { ComponentType, ReactNode } from "react";
 
 /**
  * Feature toggle state, keyed by feature. Used unless a store factory is given a more specific type argument.
@@ -26,12 +25,11 @@ export interface FeaturesStoreFactoryOptions {
  */
 export interface FeaturesStore<TFeatures = DefaultFeatures> {
   /**
-   * Get the current feature toggle state.
+   * Get the current feature toggle state, or `undefined` if there is none.
    *
-   * Designed to be passed as the `getActiveFeatures` option of {@link "@web-toggle-point/react-pointcuts".withTogglePointFactory | withTogglePointFactory} or {@link "@web-toggle-point/react-pointcuts".withToggledHookFactory | withToggledHookFactory}.
-   * For stores backed by a [React context](https://react.dev/learn/passing-data-deeply-with-context), it must be called following [the rules of hooks](https://react.dev/reference/rules/rules-of-hooks).
+   * To toggle React components or hooks, pass this as the `getActiveFeatures` option of {@link "@web-toggle-point/react-pointcuts".withTogglePointFactory | withTogglePointFactory} or {@link "@web-toggle-point/react-pointcuts".withToggledHookFactory | withToggledHookFactory}.
    */
-  getFeatures: () => TFeatures;
+  getFeatures: () => TFeatures | undefined;
 }
 
 /**
@@ -72,32 +70,10 @@ export interface RequestScopedFeaturesStore<
      */
     scopeCallBack: () => unknown;
   }) => void;
-}
-
-/**
- * Props of the provider component created by a {@link ContextFeaturesStore}.
- * @typeParam TFeatures - The type of the feature toggle state.
- */
-export interface FeaturesProviderProps<TFeatures = DefaultFeatures> {
   /**
-   * The part of the application that contains toggled code.
+   * Get the feature toggle state of the current request.
+   *
+   * Throws an error if called outside of a request.
    */
-  children?: ReactNode;
-  /**
-   * The feature toggle state to provide.
-   */
-  value: TFeatures;
-}
-
-/**
- * A store that holds a value in a [React context](https://react.dev/learn/passing-data-deeply-with-context).
- * @typeParam TFeatures - The type of the feature toggle state.
- */
-export interface ContextFeaturesStore<
-  TFeatures = DefaultFeatures
-> extends FeaturesStore<TFeatures> {
-  /**
-   * Create a context provider that sets the feature toggle state for the components within it.
-   */
-  providerFactory: () => ComponentType<FeaturesProviderProps<TFeatures>>;
+  getFeatures: () => TFeatures;
 }

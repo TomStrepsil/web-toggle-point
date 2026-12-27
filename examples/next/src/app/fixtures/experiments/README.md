@@ -27,7 +27,7 @@ The fixtures are using a contrived point cut plugin, replicating an Optimizely a
     if (matchedFeatures?.length) {
       const [[feature]] = matchedFeatures;
       console.log(
-        `activated ${feature} with audience ${getFeatures().audience}`
+        `activated ${feature} with audience ${getFeatures()?.audience}`
       );
     }
   }

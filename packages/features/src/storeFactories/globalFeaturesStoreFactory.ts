@@ -17,6 +17,8 @@ const storeMap = new WeakMap();
  *
  * Each call creates a new store, even when given the same `toggleType`, which is only used for debugging.
  *
+ * `getFeatures` returns `undefined` until `setValue` is called.
+ *
  * - If the value is intended to be static, consider [deep freezing](https://github.com/christophehurpeau/deep-freeze-es6) it, to prevent accidental mutation.
  * - For reactive decisions, consider a value that can be subscribed to in a toggle point, such as a [`valtio/vanilla`](https://github.com/pmndrs/valtio) proxy.
  * @typeParam TFeatures - The type of the feature toggle state.

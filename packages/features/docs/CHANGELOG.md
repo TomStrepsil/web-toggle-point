@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - type definitions, for both ES modules and CommonJS
 - `@web-toggle-point/features/types`, with the types that the store factories share
+- `@web-toggle-point/features/reactTypes`, with the types of the stores that use React, so that the others don't need it
 
 ### Changed
 

@@ -3,40 +3,18 @@
  * @module @web-toggle-point/features/storeFactories/ssrBackedReactContextFeaturesStoreFactory
  */
 import { withJsonIsomorphism } from "@web-toggle-point/ssr";
-import type { LogWarning } from "@web-toggle-point/ssr";
 import type { ReactNode } from "react";
 import reactContextFeaturesStoreFactory from "./reactContextFeaturesStoreFactory";
 import type {
   ContextFeaturesStore,
-  DefaultFeatures,
   FeaturesProviderProps,
-  FeaturesStoreFactoryOptions
-} from "../types";
+  SsrBackedFeaturesStoreFactoryOptions
+} from "../reactTypes";
+import type { DefaultFeatures } from "../types";
 
 interface ToggleTypeProps {
   children?: ReactNode;
   [toggleType: string]: unknown;
-}
-
-/**
- * Options accepted by {@link ssrBackedReactContextFeaturesStoreFactory}.
- */
-export interface SsrBackedFeaturesStoreFactoryOptions extends FeaturesStoreFactoryOptions {
-  /**
-   * The type of toggle in the store.
-   *
-   * Used for the display name of the context provider, and as the last part of the `id` of the script that holds the serialized state.
-   */
-  toggleType: string;
-  /**
-   * The first part of the `id` of the script that holds the serialized state. Useful for pages with more than one React application.
-   * @defaultValue `"toggles"`
-   */
-  namespace?: string;
-  /**
-   * Called with a warning when the serialized state is malformed, in case it was modified between the server and the browser.
-   */
-  logWarning: LogWarning;
 }
 
 /**

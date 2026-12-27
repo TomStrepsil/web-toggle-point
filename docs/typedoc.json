@@ -5,6 +5,7 @@
   "entryPoints": [
     "../packages/features/src/storeFactories/*FeaturesStoreFactory.{ts,tsx}",
     "../packages/features/src/types.ts",
+    "../packages/features/src/reactTypes.ts",
     "../packages/react-pointcuts/src/index.ts",
     "../packages/ssr/src/index.ts",
     "../packages/webpack/src/index.ts",
