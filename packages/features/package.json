@@ -1,7 +1,7 @@
 {
   "name": "@web-toggle-point/features",
   "description": "toggle point features code, used to store toggle state",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "license": "MIT",
   "type": "module",
   "main": "./lib/types.js",
@@ -73,7 +73,7 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "@web-toggle-point/ssr": "^0.3.0",
+    "@web-toggle-point/ssr": "^0.4.0",
     "react": ">=17"
   },
   "peerDependenciesMeta": {
