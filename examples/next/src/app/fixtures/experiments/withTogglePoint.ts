@@ -4,7 +4,7 @@ import { withTogglePointFactory } from "@web-toggle-point/react-pointcuts";
 import featuresStore from "./featuresStore";
 
 const { getFeatures } = featuresStore;
-const getActiveFeatures = () => getFeatures().decisions;
+const getActiveFeatures = () => getFeatures()?.decisions;
 
 const withTogglePoint = withTogglePointFactory({
   getActiveFeatures,
@@ -15,7 +15,7 @@ const withTogglePoint = withTogglePointFactory({
         if (matchedFeatures?.length) {
           const [[feature]] = matchedFeatures;
           console.log(
-            `activated ${feature} with audience ${getFeatures().audience}`
+            `activated ${feature} with audience ${getFeatures()?.audience}`
           );
         }
       }

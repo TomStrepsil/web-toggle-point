@@ -5,12 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.4.3] - 2026-12-27
+## [0.4.6] - 2026-12-27
 
 ### Fixed
 
 - visiting the "content management" example re-wrote its `README.mdx` on every render, which could empty the file if visited simultaneously
   - the layout now only imports the [server function](https://react.dev/reference/rsc/server-functions), rather than calling it. The import remains necessary, since [Next.js](https://nextjs.org/) does not find server functions that are only imported by variants
+
+## [0.4.5] - 2026-12-27
+
+### Fixed
+
+- saving the "content management" example with `next dev` added the scripts and dev tools of [Next.js](https://nextjs.org/) to its `README.mdx`, which then failed to render
+  - only the content of the page's `<main>` element is now converted to markdown
+
+## [0.4.4] - 2026-12-26
+
+### Changed
+
+- linted and formatted from the root of the repository
+
+### Fixed
+
+- the "content management" example failed with an error, if saving before [turndown](https://github.com/mixmark-io/turndown) had loaded
+
+## [0.4.3] - 2026-12-26
+
+### Changed
+
+- updated TypeScript configuration for [version 6](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/), which deprecates `baseUrl`, and only includes the types that are listed
+- the "experiments" toggle point allows for a store without a value
 
 ## [0.4.2] - 2026-12-26
 

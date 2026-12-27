@@ -6,7 +6,11 @@ import useContentEditable from "./useContentEditable";
 
 const Page = (): JSX.Element => {
   useContentEditable();
-  return <ReadMe />;
+  return (
+    <main>
+      <ReadMe />
+    </main>
+  );
 };
 
 export default Page;

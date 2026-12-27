@@ -1,17 +1,11 @@
 {
   "compilerOptions": {
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-    "baseUrl": ".",
+    "lib": ["dom", "dom.iterable", "esnext"],
     "paths": {
-      "@/components/*": [
-        "src/components/*"
-      ]
+      "@/components/*": ["./src/components/*"]
     },
     "target": "es2018",
+    "types": ["mdx", "node"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,
@@ -37,7 +31,5 @@
     "**/*.tsx",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules"]
 }

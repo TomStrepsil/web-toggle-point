@@ -23,10 +23,16 @@ Therefore you need to branch / fork from `main` and merge into `main`.
 
 Generally try to match the style and conventions of the code around your changes. Ultimately we want code that is clear, concise, consistent and easy to read.
 
-You can format the code with:
+[oxlint](https://oxc.rs/docs/guide/usage/linter) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter) check the code, configured by [`oxlint.config.mts`](../oxlint.config.mts) and [`.oxfmtrc.json`](../.oxfmtrc.json). To fix what can be fixed automatically, and format the code:
 
 ```console
 npm run lint:fix
+```
+
+To check lint and formatting, without changing anything:
+
+```console
+npm run lint
 ```
 
 ### Tests
@@ -34,8 +40,11 @@ npm run lint:fix
 Before opening a PR, please run the following command to make sure your branch will build and pass all the tests & requirements of the monorepo:
 
 ```console
+npm run lint
+npm run typecheck
 npm run test:unit
 npm run test:automation
+npm run check:attw
 npm run danger:local
 ```
 > [!NOTE]
@@ -45,11 +54,31 @@ npm run danger:local
 >
 > If you'd like to check just staged commits, you can instead run `npm run danger:local:staged`
 
+Tests of types use Vitest's [`expectTypeOf`](https://vitest.dev/api/expect-typeof), alongside the other tests of the same code. They are checked by `npm run typecheck`, rather than when the tests run. `npm run check:attw` uses [Are The Types Wrong?](https://github.com/arethetypeswrong/arethetypeswrong.github.io) to check that the published types match the published code, for ES modules and CommonJS. If you add an entry point to the `features` package, add it to [`.attw.json`](../packages/features/.attw.json).
+
 If you change anything under `.github/`, also run [jactionlint](https://jactionlint.jdx.dev), which checks the workflows and actions for mistakes and security problems. Install the version in [`.tool-versions`](../.tool-versions) with mise (`mise install`), pipx or the other [installation methods](https://jactionlint.jdx.dev/install). The configuration is in `.github/jactionlint.yaml`:
 
 ```console
 jactionlint --online
 ```
+
+### Documentation
+
+[The documentation site](https://tomstrepsil.github.io/web-toggle-point/) is made from the markdown files in this repository, along with an API reference generated from the types and comments of each package by [TypeDoc](https://typedoc.org/). To view it, and see changes to markdown files as you make them:
+
+```console
+npm run docs:dev
+```
+
+Describe anything that a package exports with a [TSDoc](https://tsdoc.org/) comment. Restart the command to see changes to these.
+
+To check for broken links, and for exports without a description:
+
+```console
+npm run docs
+```
+
+A new markdown file needs a page in [`docs/.vitepress/pages.mts`](./.vitepress/pages.mts), and a link in the sidebar in [`docs/.vitepress/config.mts`](./.vitepress/config.mts).
 
 ### Changelogs
 

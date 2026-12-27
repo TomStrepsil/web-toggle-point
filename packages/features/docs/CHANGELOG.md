@@ -5,7 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [Unreleased] - minor
+
+### Added
+
+- type definitions, for both ES modules and CommonJS
+- `@web-toggle-point/features/types`, with the types that the store factories share
+- `@web-toggle-point/features/reactTypes`, with the types of the stores that use React, so that the others don't need it
+
+### Changed
+
+- converted to [TypeScript](https://www.typescriptlang.org/), and built with [tsdown](https://tsdown.dev/)
+- linted and formatted with [oxlint](https://oxc.rs/docs/guide/usage/linter) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter), rather than [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/)
+- documentation links to the [API reference](https://tomstrepsil.github.io/web-toggle-point/api/) of each store factory
 
 ## [0.6.0] - 2026-12-26
 

@@ -18,11 +18,12 @@ const useContentEditable = () => {
     if (e.metaKey && e.key === "s") {
       e.preventDefault();
       startTransition(async () => {
-        await saveMarkdown(
-          turndownServiceRef.current?.turndown(
-            document.body.innerHTML.replaceAll(/<script>(.*?)<\/script>/g, "")!
-          )!
+        const markdown = turndownServiceRef.current?.turndown(
+          document.querySelector("main")!
         );
+        if (markdown !== undefined) {
+          await saveMarkdown(markdown);
+        }
       });
     }
   };
