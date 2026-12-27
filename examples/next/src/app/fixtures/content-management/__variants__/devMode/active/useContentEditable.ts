@@ -19,7 +19,7 @@ const useContentEditable = () => {
       e.preventDefault();
       startTransition(async () => {
         const markdown = turndownServiceRef.current?.turndown(
-          document.body.innerHTML.replaceAll(/<script>(.*?)<\/script>/g, "")
+          document.querySelector("main")!
         );
         if (markdown !== undefined) {
           await saveMarkdown(markdown);
