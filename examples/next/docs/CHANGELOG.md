@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- the "content management" example could save `undefined`, if saving before [turndown](https://github.com/mixmark-io/turndown) had loaded
+- the "content management" example failed with an error, if saving before [turndown](https://github.com/mixmark-io/turndown) had loaded
 
 ## [0.4.3] - 2026-12-26
 
