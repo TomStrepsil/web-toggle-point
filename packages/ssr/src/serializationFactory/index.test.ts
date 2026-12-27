@@ -66,9 +66,7 @@ describe("serializationFactory", () => {
 
   describe("when getting script markup without any content", () => {
     it("should return a string containing a script tag with a null value", () => {
-      expect(
-        serialization.getScriptMarkup({ content: undefined })
-      ).toStrictEqual(
+      expect(serialization.getScriptMarkup({})).toStrictEqual(
         `<script id="${id}" type="application/json">null</script>`
       );
     });
@@ -84,6 +82,16 @@ describe("serializationFactory", () => {
     it("should return a react element containing a JSON script tag, with content that cannot close the script", () => {
       // eslint-disable-next-line testing-library/no-node-access -- script elements have no role to query by
       expect(result.firstChild).toMatchSnapshot();
+    });
+  });
+
+  describe("when rendering a scriptReactElement without any content", () => {
+    it("should render a script tag with a null value", () => {
+      const { container } = render(serialization.getScriptReactElement({}));
+
+      expect(container.innerHTML).toStrictEqual(
+        `<script id="${id}" type="application/json">null</script>`
+      );
     });
   });
 
