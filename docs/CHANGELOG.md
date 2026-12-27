@@ -34,6 +34,7 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
 - [Babel](https://babeljs.io/) and [JSDoc](https://jsdoc.app/)
 - `eslint-plugin-jsdoc`, since its rules were not enabled, and TypeDoc checks the comments
+- npm version badges in the main `README.md`
 
 ## [0.15.0] - 2026-12-26
 

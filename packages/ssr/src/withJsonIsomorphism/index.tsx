@@ -1,13 +1,13 @@
 import serializationFactory from "../serializationFactory";
 import { useState, useEffect } from "react";
-import type { ComponentType } from "react";
+import type { ComponentProps, ComponentType } from "react";
 import type { JsonIsomorphismOptions, LogWarning } from "../types";
 
 /**
  * Wrap a React component, so that the value of a prop on the server becomes its initial value in the browser.
  *
  * The wrapped component is preceded by a `<script type="application/json">` that holds the value. The initial value is read from the script, if there is one in the document, otherwise the prop is used. Any later value of the prop that is not `undefined` replaces it.
- * @typeParam TProps - The props of the component.
+ * @typeParam TComponent - The type of the component.
  * @typeParam TPropName - The name of the prop to serialize.
  * @param WrappedComponent - The component that receives the prop.
  * @param logWarning - Called when the script contains malformed JSON.
@@ -24,14 +24,16 @@ import type { JsonIsomorphismOptions, LogWarning } from "../types";
  * ```
  */
 const withJsonIsomorphism = <
-  TProps extends object,
-  TPropName extends keyof TProps & string
+  /* eslint-disable-next-line @typescript-eslint/no-explicit-any -- components are application-defined, with any props */
+  TComponent extends ComponentType<any>,
+  TPropName extends keyof ComponentProps<TComponent> & string
 >(
-  WrappedComponent: ComponentType<TProps>,
+  WrappedComponent: TComponent,
   logWarning: LogWarning,
   { scriptId, propName }: JsonIsomorphismOptions<TPropName>
 ): ComponentType<
-  Omit<TProps, TPropName> & Partial<Pick<TProps, TPropName>>
+  Omit<ComponentProps<TComponent>, TPropName> &
+    Partial<Pick<ComponentProps<TComponent>, TPropName>>
 > => {
   const serialization = serializationFactory({ id: scriptId, logWarning });
   const WithJsonIsomorphism = ({
@@ -54,7 +56,9 @@ const withJsonIsomorphism = <
         {serialization.getScriptReactElement({
           content: state ?? null
         })}
-        <WrappedComponent {...({ [propName]: state, ...rest } as TProps)} />
+        <WrappedComponent
+          {...({ [propName]: state, ...rest } as ComponentProps<TComponent>)}
+        />
       </>
     );
   };

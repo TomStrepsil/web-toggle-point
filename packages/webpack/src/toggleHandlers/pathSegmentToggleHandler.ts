@@ -37,10 +37,13 @@ const buildTree = <TModule>(
 export interface ToggleHandlerOptions<TModule, TToggled> {
   /**
    * Chooses between the join point and its variants, at runtime.
+   *
+   * Can accept a narrower type of map than a {@link FeaturesTree}, when the depth of the variant folders is known.
    */
   togglePoint: (
     joinPoint: TModule,
-    featuresMap: FeaturesTree<TModule>
+    /* eslint-disable-next-line @typescript-eslint/no-explicit-any -- the depth of the tree depends on the variant folders, so toggle points describe the map they need */
+    featuresMap: FeaturesTree<any>
   ) => TToggled;
   /**
    * The join point (base) module.
