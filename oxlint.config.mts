@@ -46,11 +46,14 @@ export default defineConfig({
       rules: { "no-redeclare": "error", "no-undef": "error" }
     },
     {
-      files: ["{packages,examples}/**/*.{js,jsx}"],
+      files: ["examples/**/*.{js,jsx}"],
       env: { browser: true }
     },
     {
-      files: ["packages/*/src/**/*.{ts,tsx}"],
+      files: [
+        "packages/*/{src,test}/**/*.{ts,tsx}",
+        "packages/*/vitest.setup.ts"
+      ],
       rules: {
         "no-var": "error",
         "prefer-const": "error",
@@ -62,8 +65,8 @@ export default defineConfig({
     },
     {
       files: [
-        "packages/**/*.test.{js,jsx}",
-        "packages/*/{test/**,vitest.setup.js}"
+        "packages/**/*.test.{ts,tsx}",
+        "packages/*/{test/**,vitest.setup.ts}"
       ],
       plugins: ["vitest"],
       jsPlugins: ["eslint-plugin-testing-library"],
@@ -71,13 +74,18 @@ export default defineConfig({
       rules: {
         ...testingLibrary.configs["flat/react"].rules,
         "testing-library/no-render-in-lifecycle": "off",
+        "vitest/expect-expect": [
+          "error",
+          { assertFunctionNames: ["expect", "expectTypeOf"] }
+        ],
         "vitest/no-commented-out-tests": "error",
         "vitest/no-identical-title": "error",
         "vitest/no-import-node-test": "error",
         "vitest/no-interpolation-in-snapshots": "error",
         "vitest/no-mocks-import": "error",
         "vitest/no-unneeded-async-expect-function": "error",
-        "vitest/prefer-called-exactly-once-with": "error"
+        "vitest/prefer-called-exactly-once-with": "error",
+        "vitest/require-mock-type-parameters": "off"
       }
     },
     {

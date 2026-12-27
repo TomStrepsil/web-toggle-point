@@ -37,10 +37,13 @@ const buildTree = <TModule>(
 export interface ToggleHandlerOptions<TModule, TToggled> {
   /**
    * Chooses between the join point and its variants, at runtime.
+   *
+   * Can accept a narrower type of map than a {@link FeaturesTree}, when the depth of the variant folders is known.
    */
   togglePoint: (
     joinPoint: TModule,
-    featuresMap: FeaturesTree<TModule>
+    /* oxlint-disable-next-line typescript/no-explicit-any -- the depth of the tree depends on the variant folders, so toggle points describe the map they need */
+    featuresMap: FeaturesTree<any>
   ) => TToggled;
   /**
    * The join point (base) module.
@@ -66,12 +69,12 @@ const pathSegmentToggleHandler = <TModule, TToggled>({
   joinPoint,
   variantPathMap
 }: ToggleHandlerOptions<TModule, TToggled>): TToggled => {
-  let featuresMap: FeaturesTree<TModule> | undefined;
+  let featuresMap: FeaturesTree<TModule> = new Map();
   for (const [key, value] of variantPathMap) {
     const parts = key.split("/").slice(0, -1).slice(2);
     featuresMap = buildTree(featuresMap, parts, value);
   }
-  return togglePoint(joinPoint, featuresMap!);
+  return togglePoint(joinPoint, featuresMap);
 };
 
 export default pathSegmentToggleHandler;

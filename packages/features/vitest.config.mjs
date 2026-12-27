@@ -5,6 +5,6 @@ export default defineConfig({
     name: "features",
     environment: "jsdom",
     globals: true,
-    setupFiles: ["./vitest.setup.js"]
+    setupFiles: ["./vitest.setup.ts"]
   }
 });

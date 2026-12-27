@@ -1,5 +1,5 @@
 import { existsSync, statSync } from "node:fs";
-import { join, posix } from "node:path";
+import { join, posix, relative, sep } from "node:path";
 import type { MarkdownEnv, MarkdownRenderer } from "vitepress";
 import { getPage } from "./pages.mts";
 
@@ -40,7 +40,7 @@ const repositoryLinks = (
     if (!realPath) {
       return;
     }
-    const source = posix.relative(root, realPath);
+    const source = relative(root, realPath).replaceAll(sep, posix.sep);
     for (const link of tokens
       .flatMap(({ children }) => children ?? [])
       .filter(({ type }) => type === "link_open")) {

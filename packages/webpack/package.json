@@ -44,7 +44,8 @@
     "build": "tsdown",
     "prepublishOnly": "node ../prepare-publish.mjs && npm run build",
     "postpublish": "shx rm ./README.md LICENSE",
-    "lint": "tsc",
+    "typecheck": "tsc",
+    "check:attw": "attw --pack . --profile node16 --entrypoints plugins && attw --pack . --profile esm-only --entrypoints pathSegmentToggleHandler",
     "test": "vitest run"
   },
   "dependencies": {

@@ -1,5 +1,5 @@
 import { useMemo, forwardRef } from "react";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ComponentRef } from "react";
 import getComponent from "./getComponent";
 import useCodeMatches from "../useCodeMatches";
 import getHooksFromPlugins from "../getHooksFromPlugins";
@@ -48,30 +48,31 @@ const withTogglePointFactory = ({
     featuresMap: FeaturesMap<AnyComponent>
   ) => {
     const { default: control }: ModuleNamespace<AnyComponent> = controlModule;
-    const WithTogglePoint = forwardRef<unknown, ComponentProps<TComponent>>(
-      (props, ref) => {
-        const activeFeatures = getActiveFeatures();
-        const { matchedFeatures, matchedVariant } = useCodeMatches({
-          featuresMap,
-          variantKey,
-          activeFeatures
-        });
+    const WithTogglePoint = forwardRef<
+      ComponentRef<TComponent>,
+      ComponentProps<TComponent>
+    >((props, ref) => {
+      const activeFeatures = getActiveFeatures();
+      const { matchedFeatures, matchedVariant } = useCodeMatches({
+        featuresMap,
+        variantKey,
+        activeFeatures
+      });
 
-        const Component = useMemo(
-          () =>
-            getComponent({
-              matchedFeatures,
-              matchedVariant,
-              control,
-              codeSelectionPlugins,
-              variantErrorPlugins
-            }),
-          [matchedFeatures, matchedVariant]
-        );
+      const Component = useMemo(
+        () =>
+          getComponent({
+            matchedFeatures,
+            matchedVariant,
+            control,
+            codeSelectionPlugins,
+            variantErrorPlugins
+          }),
+        [matchedFeatures, matchedVariant]
+      );
 
-        return <Component {...props} ref={ref} />;
-      }
-    );
+      return <Component {...props} ref={ref} />;
+    });
 
     WithTogglePoint.displayName = `withTogglePoint(${
       control.displayName || control.name || "Component"

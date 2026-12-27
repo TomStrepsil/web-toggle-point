@@ -29,7 +29,7 @@ Generally try to match the style and conventions of the code around your changes
 npm run lint:fix
 ```
 
-To check types, lint and formatting, without changing anything:
+To check lint and formatting, without changing anything:
 
 ```console
 npm run lint
@@ -40,8 +40,11 @@ npm run lint
 Before opening a PR, please run the following command to make sure your branch will build and pass all the tests & requirements of the monorepo:
 
 ```console
+npm run lint
+npm run typecheck
 npm run test:unit
 npm run test:automation
+npm run check:attw
 npm run danger:local
 ```
 > [!NOTE]
@@ -50,6 +53,8 @@ npm run danger:local
 > `No git changes detected between head and main`
 >
 > If you'd like to check just staged commits, you can instead run `npm run danger:local:staged`
+
+Tests of types use Vitest's [`expectTypeOf`](https://vitest.dev/api/expect-typeof), alongside the other tests of the same code. They are checked by `npm run typecheck`, rather than when the tests run. `npm run check:attw` uses [Are The Types Wrong?](https://github.com/arethetypeswrong/arethetypeswrong.github.io) to check that the published types match the published code, for ES modules and CommonJS. If you add an entry point to the `features` package, add it to [`.attw.json`](../packages/features/.attw.json).
 
 If you change anything under `.github/`, also run [jactionlint](https://jactionlint.jdx.dev), which checks the workflows and actions for mistakes and security problems. Install the version in [`.tool-versions`](../.tool-versions) with mise (`mise install`), pipx or the other [installation methods](https://jactionlint.jdx.dev/install). The configuration is in `.github/jactionlint.yaml`:
 
