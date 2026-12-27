@@ -5,7 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [Unreleased] - minor
+
+### Added
+
+- type definitions, for both ES modules and CommonJS
+
+### Changed
+
+- converted to [TypeScript](https://www.typescriptlang.org/), and built with [tsdown](https://tsdown.dev/)
+- documentation links to the [API reference](https://tomstrepsil.github.io/web-toggle-point/api/webpack/plugins)
+- the default `toggleHandler` passes an empty map to the toggle point when there are no variants, rather than `undefined`
 
 ## [0.10.0] - 2026-12-26
 

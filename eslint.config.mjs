@@ -1,8 +1,7 @@
-import { defineConfig } from "eslint/config";
+import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import importPlugin from "eslint-plugin-import";
 import js from "@eslint/js";
-import jsdoc from "eslint-plugin-jsdoc";
 import markdown from "@eslint/markdown";
 import prettier from "eslint-plugin-prettier/recommended";
 import workspaces from "eslint-plugin-workspaces";
@@ -11,6 +10,7 @@ const scripts = ["*.{js,mjs}", "**/*.{js,mjs}"];
 const markDowns = ["*.md", "**/*.md"];
 
 export default defineConfig([
+  globalIgnores(["docs/api/", "docs/.vitepress/{cache,dist}/"]),
   workspaces.configs["flat/recommended"],
   {
     files: scripts,
@@ -22,13 +22,6 @@ export default defineConfig([
     ],
     languageOptions: {
       ecmaVersion: "latest"
-    }
-  },
-  {
-    files: scripts,
-    ...jsdoc.configs["flat/recommended"],
-    rules: {
-      "jsdoc/valid-types": "off" // Needed to allow JSDoc external: types (needed for documentation) in "mode:typescript" (needed for types)
     }
   },
   {

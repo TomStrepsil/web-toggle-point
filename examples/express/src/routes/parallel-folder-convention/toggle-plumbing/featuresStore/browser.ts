@@ -16,5 +16,5 @@ export const setValue = (input) => {
 export { getFeatures };
 export const useFeatures = () => ({ feature: useSnapshot(getFeatures()) });
 
-const { selection } = getJSONFromScript();
+const { selection } = getJSONFromScript() as { selection: string };
 setValue({ selection });

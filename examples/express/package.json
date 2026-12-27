@@ -1,6 +1,6 @@
 {
   "name": "web-toggle-point-express-example",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "type": "module",
   "engines": {
     "node": ">=20.6.0"
@@ -20,11 +20,11 @@
     "lint:docs": "eslint *.md --flag v10_config_lookup_from_file"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.8.2",
     "@web-toggle-point/features": "file:../../packages/features",
     "@web-toggle-point/react-pointcuts": "file:../../packages/react-pointcuts",
     "@web-toggle-point/ssr": "file:../../packages/ssr",
     "@web-toggle-point/webpack": "file:../../packages/webpack",
-    "@reduxjs/toolkit": "^2.8.2",
     "cross-env": "^7.0.3",
     "express": "^4.17.1",
     "http-status-codes": "^2.3.0",
@@ -34,12 +34,8 @@
     "valtio": "^2.1.5"
   },
   "devDependencies": {
-    "@babel/core": "^7.23.2",
-    "@babel/preset-env": "^7.28.3",
-    "@babel/preset-react": "^7.27.1",
-    "babel-loader": "^9.2.1",
+    "@swc/core": "^1.16.32",
     "css-loader": "^7.1.2",
-    "enhanced-tsconfig-paths-webpack-plugin": "^0.2.3",
     "eslint-import-resolver-typescript": "^3.10.1",
     "eslint-plugin-jsx-a11y": "^6.7.1",
     "eslint-plugin-react": "^7.31.10",
@@ -49,8 +45,9 @@
     "prop-types": "^15.7.2",
     "source-map-loader": "^5.0.0",
     "style-loader": "^4.0.0",
+    "swc-loader": "^0.2.7",
     "ts-loader": "^9.5.2",
-    "webpack": "^5.38.1",
+    "webpack": "^5.114.4",
     "webpack-cli": "^4.7.2",
     "webpack-node-externals": "^3.0.0"
   },

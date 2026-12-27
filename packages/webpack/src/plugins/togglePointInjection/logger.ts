@@ -1,0 +1,35 @@
+import { PLUGIN_NAME } from "./constants";
+import type { Compilation } from "webpack";
+import type { JoinPointFiles } from "./types";
+
+class Logger {
+  #logger: ReturnType<Compilation["getLogger"]>;
+
+  constructor(compilation: Compilation) {
+    this.#logger = compilation.getLogger(PLUGIN_NAME);
+  }
+
+  logJoinPoints(joinPointFiles: JoinPointFiles) {
+    for (const [
+      joinPoint,
+      {
+        variantPathMap,
+        pointCut: { name }
+      }
+    ] of joinPointFiles.entries()) {
+      this.#logger.info(
+        `Identified '${name}' point cut for join point '${joinPoint}' with potential variants:\n${[
+          ...variantPathMap.values()
+        ].join("\n")}`
+      );
+    }
+  }
+
+  logWarnings(warnings: string[]) {
+    if (warnings.length) {
+      this.#logger.warn(warnings.join("\n"));
+    }
+  }
+}
+
+export default Logger;

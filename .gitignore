@@ -19,4 +19,6 @@ node_modules/
 lib
 
 # documentation
-**/docs/html
+docs/api
+docs/.vitepress/cache
+docs/.vitepress/dist

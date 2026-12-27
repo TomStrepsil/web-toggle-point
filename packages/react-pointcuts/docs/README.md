@@ -20,7 +20,7 @@ Both accept plugins, currently supporting a hook called during code activation (
 
 ## Usage
 
-See: [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-toggle-point-react-pointcuts.html)
+See the [API reference](https://tomstrepsil.github.io/web-toggle-point/api/react-pointcuts).
 
 > [!NOTE]
 > This package is published as ES2022, and is not transpiled for browsers. To support older browsers, see [browser support](../../../docs/README.md#-browser-support).

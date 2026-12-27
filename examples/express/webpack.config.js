@@ -4,7 +4,6 @@ import { TogglePointInjection } from "@web-toggle-point/webpack/plugins";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import { fileURLToPath } from "url";
 import parallelFolderConventionPointCutConfig from "./src/routes/parallel-folder-convention/toggle-plumbing/pointCutConfig.js";
-import { EnhancedTsconfigWebpackPlugin } from "enhanced-tsconfig-paths-webpack-plugin";
 import webpack from "webpack";
 
 const configPointCutConfig = {
@@ -22,7 +21,7 @@ const common = {
         test: /\.jsx?$/,
         exclude: /node_modules/,
         use: {
-          loader: "babel-loader"
+          loader: "swc-loader"
         }
       },
       {
@@ -53,13 +52,7 @@ const common = {
   },
   resolve: {
     extensions: [".tsx", ".ts", ".js"],
-    plugins: [
-      new EnhancedTsconfigWebpackPlugin({
-        tsconfigPaths: {
-          extensions: [".ts", ".tsx", ".css"]
-        }
-      })
-    ]
+    tsconfig: resolve("src/routes/parallel-folder-convention/tsconfig.json")
   }
 };
 
