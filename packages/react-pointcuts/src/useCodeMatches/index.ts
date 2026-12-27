@@ -29,7 +29,7 @@ const useCodeMatches = <TCode>({
       matchedFeatures,
       matchedVariant
     };
-  }, [seriazlizedActiveFeatures]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [seriazlizedActiveFeatures]); // oxlint-disable-line react/exhaustive-deps
 
   return matches;
 };

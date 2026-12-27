@@ -28,8 +28,9 @@ export interface FeaturesProviderProps<TFeatures = DefaultFeatures> {
  * A store that holds a value in a [React context](https://react.dev/learn/passing-data-deeply-with-context).
  * @typeParam TFeatures - The type of the feature toggle state.
  */
-export interface ContextFeaturesStore<TFeatures = DefaultFeatures>
-  extends FeaturesStore<TFeatures> {
+export interface ContextFeaturesStore<
+  TFeatures = DefaultFeatures
+> extends FeaturesStore<TFeatures> {
   /**
    * Create a context provider that sets the feature toggle state for the components within it.
    */
@@ -40,8 +41,9 @@ export interface ContextFeaturesStore<TFeatures = DefaultFeatures>
  * Props of the provider component created by a {@link SsrBackedContextFeaturesStore}.
  * @typeParam TFeatures - The type of the feature toggle state.
  */
-export interface SsrBackedFeaturesProviderProps<TFeatures = DefaultFeatures>
-  extends Omit<FeaturesProviderProps<TFeatures>, "value"> {
+export interface SsrBackedFeaturesProviderProps<
+  TFeatures = DefaultFeatures
+> extends Omit<FeaturesProviderProps<TFeatures>, "value"> {
   /**
    * The feature toggle state to provide. Not needed in the browser, where the initial state is read from the page, if the server serialized it.
    */
@@ -52,8 +54,9 @@ export interface SsrBackedFeaturesProviderProps<TFeatures = DefaultFeatures>
  * A store that holds a value in a [React context](https://react.dev/learn/passing-data-deeply-with-context), whose value on the server becomes the initial value in the browser.
  * @typeParam TFeatures - The type of the feature toggle state.
  */
-export interface SsrBackedContextFeaturesStore<TFeatures = DefaultFeatures>
-  extends FeaturesStore<TFeatures> {
+export interface SsrBackedContextFeaturesStore<
+  TFeatures = DefaultFeatures
+> extends FeaturesStore<TFeatures> {
   /**
    * Create a context provider that sets the feature toggle state for the components within it, and serializes it into the page.
    */
@@ -65,8 +68,7 @@ export interface SsrBackedContextFeaturesStore<TFeatures = DefaultFeatures>
 /**
  * Options accepted by {@link "@web-toggle-point/features/storeFactories/ssrBackedReactContextFeaturesStoreFactory".ssrBackedReactContextFeaturesStoreFactory | ssrBackedReactContextFeaturesStoreFactory}.
  */
-export interface SsrBackedFeaturesStoreFactoryOptions
-  extends FeaturesStoreFactoryOptions {
+export interface SsrBackedFeaturesStoreFactoryOptions extends FeaturesStoreFactoryOptions {
   /**
    * The type of toggle in the store.
    *

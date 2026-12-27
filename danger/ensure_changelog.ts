@@ -1,12 +1,24 @@
 import { gt } from "semver";
 import getPackages from "./get_packages";
 
+interface ChangelogCheck {
+  fileMatches: string[];
+  expectedChangeLogLocation: string;
+  locationDescription: string;
+}
+
+interface UnreleasedSection {
+  isPresent: boolean;
+  level: number;
+  entries: string[];
+}
+
 const changeLogLocation = "docs/CHANGELOG.md";
 const levels = ["patch", "minor", "major"];
 const latestVersion = /^## \[(\d+\.\d+\.\d+)\]/m;
 const topSection = /^## (.*)\n([\s\S]*?)(?=^## \[|(?![\s\S]))/m;
 
-const getUnreleased = (changeLog = "") => {
+const getUnreleased = (changeLog = ""): UnreleasedSection => {
   const [, heading = "", content = ""] = changeLog.match(topSection) ?? [];
   const isPresent = heading.startsWith("[Unreleased]");
   return {
@@ -23,7 +35,7 @@ const checkForNewVersion = async ({
   fileMatches,
   expectedChangeLogLocation,
   locationDescription
-}) => {
+}: ChangelogCheck) => {
   const { edited } = danger.git.fileMatch(
     ...fileMatches,
     `!${expectedChangeLogLocation}`
@@ -43,7 +55,7 @@ const checkUnreleased = async ({
   fileMatches,
   expectedChangeLogLocation,
   locationDescription
-}) => {
+}: ChangelogCheck) => {
   const { edited } = danger.git.fileMatch(
     ...fileMatches,
     `!${expectedChangeLogLocation}`
@@ -99,5 +111,5 @@ schedule(async (resolve) => {
     });
   }
 
-  resolve();
+  resolve(undefined);
 });

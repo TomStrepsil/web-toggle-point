@@ -93,7 +93,8 @@ class TogglePointInjection implements WebpackPluginInstance {
           NormalModule,
           compilation,
           joinPointFiles,
-          pointCuts
+          pointCuts,
+          normalModuleFactory
         });
         resolveJoinPoints({
           compilation,

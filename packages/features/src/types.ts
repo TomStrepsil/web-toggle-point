@@ -6,7 +6,7 @@
 /**
  * Feature toggle state, keyed by feature. Used unless a store factory is given a more specific type argument.
  */
-/* eslint-disable-next-line @typescript-eslint/no-explicit-any -- features are application-defined, so are untyped unless a store is given a type argument */
+/* oxlint-disable-next-line typescript/no-explicit-any -- features are application-defined, so are untyped unless a store is given a type argument */
 export type DefaultFeatures = Record<string, any>;
 
 /**
@@ -36,8 +36,9 @@ export interface FeaturesStore<TFeatures = DefaultFeatures> {
  * A store that holds a single value.
  * @typeParam TFeatures - The type of the feature toggle state.
  */
-export interface SingletonFeaturesStore<TFeatures = DefaultFeatures>
-  extends FeaturesStore<TFeatures> {
+export interface SingletonFeaturesStore<
+  TFeatures = DefaultFeatures
+> extends FeaturesStore<TFeatures> {
   /**
    * Set the current feature toggle state.
    */
@@ -53,8 +54,9 @@ export interface SingletonFeaturesStore<TFeatures = DefaultFeatures>
  * A store that holds a value for the duration of a request.
  * @typeParam TFeatures - The type of the feature toggle state.
  */
-export interface RequestScopedFeaturesStore<TFeatures = DefaultFeatures>
-  extends FeaturesStore<TFeatures> {
+export interface RequestScopedFeaturesStore<
+  TFeatures = DefaultFeatures
+> extends FeaturesStore<TFeatures> {
   /**
    * Set the feature toggle state for everything called by `scopeCallBack`.
    */

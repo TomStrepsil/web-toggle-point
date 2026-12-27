@@ -24,7 +24,7 @@ jobs:
       - name: Workaround actions/checkout#1475
         run: git config core.sparseCheckout false
         shell: bash
-  
+
       - name: Checkout code
         uses: actions/checkout@v7
 

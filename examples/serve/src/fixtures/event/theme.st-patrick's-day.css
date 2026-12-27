@@ -3,7 +3,8 @@
   color: green;
   font-family: Irish Grover;
 }
-.theme:before, .theme:after {
+.theme:before,
+.theme:after {
   content: "☘️";
   padding: 0 0.5em;
 }

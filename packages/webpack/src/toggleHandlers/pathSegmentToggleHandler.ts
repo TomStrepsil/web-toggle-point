@@ -42,7 +42,7 @@ export interface ToggleHandlerOptions<TModule, TToggled> {
    */
   togglePoint: (
     joinPoint: TModule,
-    /* eslint-disable-next-line @typescript-eslint/no-explicit-any -- the depth of the tree depends on the variant folders, so toggle points describe the map they need */
+    /* oxlint-disable-next-line typescript/no-explicit-any -- the depth of the tree depends on the variant folders, so toggle points describe the map they need */
     featuresMap: FeaturesTree<any>
   ) => TToggled;
   /**

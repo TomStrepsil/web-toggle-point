@@ -1,6 +1,6 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
-const setupMockResponses = async (page) => {
+const setupMockResponses = async (page: Page) => {
   await page.route(
     "https://api.thecatapi.com/v1/images/search",
     async (route) => {

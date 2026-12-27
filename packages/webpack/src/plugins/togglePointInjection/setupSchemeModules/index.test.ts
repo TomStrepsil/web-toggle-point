@@ -3,7 +3,12 @@ import generateJoinPoint from "./generateJoinPoint/index.js";
 import generatePointCut from "./generatePointCut.js";
 import setupSchemeModules from "./index.js";
 import type { Compilation } from "webpack";
-import type { JoinPointFiles, PointCut, ResolvedOptions } from "../types.js";
+import type {
+  JoinPointFiles,
+  NormalModuleFactory,
+  PointCut,
+  ResolvedOptions
+} from "../types.js";
 
 vi.mock("../constants", () => ({
   PLUGIN_NAME: "test-plugin-name",
@@ -16,6 +21,12 @@ vi.mock("./generatePointCut", () => ({ default: vi.fn() }));
 
 describe("setupSchemeModules", () => {
   const tap = vi.fn();
+  const resolveForSchemeTap = vi.fn();
+  const normalModuleFactory = {
+    hooks: {
+      resolveForScheme: { for: vi.fn(() => ({ tap: resolveForSchemeTap })) }
+    }
+  };
   const compilationHooks = {
     readResource: { for: vi.fn(() => ({ tap })) }
   };
@@ -34,7 +45,8 @@ describe("setupSchemeModules", () => {
         NormalModule as unknown as ResolvedOptions["webpackNormalModule"],
       compilation,
       joinPointFiles,
-      pointCuts
+      pointCuts,
+      normalModuleFactory: normalModuleFactory as unknown as NormalModuleFactory
     });
   });
 
@@ -45,6 +57,40 @@ describe("setupSchemeModules", () => {
   it("should tap into the readResource hook for the scheme", () => {
     expect(compilationHooks.readResource.for).toHaveBeenCalledWith(SCHEME);
     expect(tap).toHaveBeenCalledWith(PLUGIN_NAME, expect.any(Function));
+  });
+
+  it("should tap into the resolveForScheme hook for the scheme", () => {
+    expect(normalModuleFactory.hooks.resolveForScheme.for).toHaveBeenCalledWith(
+      SCHEME
+    );
+    expect(resolveForSchemeTap).toHaveBeenCalledWith(
+      PLUGIN_NAME,
+      expect.any(Function)
+    );
+  });
+
+  describe("when a resource is resolved for the scheme", () => {
+    const resource = `${SCHEME}:${JOIN_POINTS}:test-path`;
+    let resourceData: { resource: string; path?: string; data: object },
+      result: boolean;
+
+    beforeEach(() => {
+      const [, callback] = resolveForSchemeTap.mock.lastCall!;
+      resourceData = { resource, path: undefined, data: {} };
+      result = callback(resourceData);
+    });
+
+    it("should set the resource as the resolved path, so that the module can be identified by other plugins", () => {
+      expect(resourceData.data).toEqual({ path: resource });
+    });
+
+    it("should not set the path used to match module rules", () => {
+      expect(resourceData.path).toBeUndefined();
+    });
+
+    it("should indicate that the resource has been resolved", () => {
+      expect(result).toBe(true);
+    });
   });
 
   describe("when a resource is read for the scheme", () => {
