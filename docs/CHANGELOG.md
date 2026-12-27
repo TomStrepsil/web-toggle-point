@@ -14,6 +14,12 @@ N.B. See changelogs for individual packages, where most change will occur:
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
+## [0.16.1] - 2026-12-27
+
+### Fixed
+
+- name of the draft release job in the release workflow, which showed an unresolved expression when skipped
+
 ## [0.16.0] - 2026-12-26
 
 ### Added
