@@ -8,14 +8,14 @@ const redirects = {
   "module-web-toggle-point-webpack": "api/webpack/plugins"
 };
 
-const writeLegacyRedirects = ({
+const writeLegacyRedirects = async ({
   outDir,
   siteUrl
 }: {
   outDir: string;
   siteUrl: string;
-}) =>
-  Promise.all(
+}) => {
+  await Promise.all(
     Object.entries(redirects).map(([name, page]) =>
       writeFile(
         join(outDir, `${name}.html`),
@@ -28,5 +28,6 @@ const writeLegacyRedirects = ({
       )
     )
   );
+};
 
 export default writeLegacyRedirects;

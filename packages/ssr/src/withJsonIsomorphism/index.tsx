@@ -1,18 +1,26 @@
 import serializationFactory from "../serializationFactory";
 import { useState, useEffect } from "react";
-import type { ComponentType } from "react";
-import type { JsonIsomorphismOptions, LogWarning } from "../types";
+import type {
+  ComponentProps,
+  ComponentPropsWithoutRef,
+  ComponentType
+} from "react";
+import type {
+  JsonIsomorphismOptions,
+  JsonIsomorphismProps,
+  LogWarning
+} from "../types";
 
 /**
  * Wrap a React component, so that the value of a prop on the server becomes its initial value in the browser.
  *
  * The wrapped component is preceded by a `<script type="application/json">` that holds the value. The initial value is read from the script, if there is one in the document, otherwise the prop is used. Any later value of the prop that is not `undefined` replaces it.
- * @typeParam TProps - The props of the component.
+ * @typeParam TComponent - The type of the component.
  * @typeParam TPropName - The name of the prop to serialize.
  * @param WrappedComponent - The component that receives the prop.
  * @param logWarning - Called when the script contains malformed JSON.
  * @param options - The `id` of the script, and the name of the prop.
- * @returns The wrapped component, for which the serialized prop is optional.
+ * @returns The wrapped component, for which the serialized prop is optional. It does not accept a ref.
  * @example
  * ```ts
  * import { withJsonIsomorphism } from "@web-toggle-point/ssr";
@@ -24,14 +32,15 @@ import type { JsonIsomorphismOptions, LogWarning } from "../types";
  * ```
  */
 const withJsonIsomorphism = <
-  TProps extends object,
-  TPropName extends keyof TProps & string
+  /* oxlint-disable-next-line typescript/no-explicit-any -- components are application-defined, with any props */
+  TComponent extends ComponentType<any>,
+  TPropName extends keyof ComponentPropsWithoutRef<TComponent> & string
 >(
-  WrappedComponent: ComponentType<TProps>,
+  WrappedComponent: TComponent,
   logWarning: LogWarning,
   { scriptId, propName }: JsonIsomorphismOptions<TPropName>
 ): ComponentType<
-  Omit<TProps, TPropName> & Partial<Pick<TProps, TPropName>>
+  JsonIsomorphismProps<ComponentPropsWithoutRef<TComponent>, TPropName>
 > => {
   const serialization = serializationFactory({ id: scriptId, logWarning });
   const WithJsonIsomorphism = ({
@@ -54,7 +63,9 @@ const withJsonIsomorphism = <
         {serialization.getScriptReactElement({
           content: state ?? null
         })}
-        <WrappedComponent {...({ [propName]: state, ...rest } as TProps)} />
+        <WrappedComponent
+          {...({ [propName]: state, ...rest } as ComponentProps<TComponent>)}
+        />
       </>
     );
   };

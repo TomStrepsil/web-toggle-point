@@ -1,0 +1,66 @@
+import Logger from "./logger";
+import { PLUGIN_NAME } from "./constants";
+import type { Compilation } from "webpack";
+import type { JoinPointFiles } from "./types";
+
+vi.mock("./constants", () => ({
+  PLUGIN_NAME: "test-plugin-name"
+}));
+
+describe("logger", () => {
+  let logger: Logger;
+  const compilationLogger = { info: vi.fn(), warn: vi.fn() };
+  const compilation = { getLogger: vi.fn(() => compilationLogger) };
+
+  beforeEach(() => {
+    logger = new Logger(compilation as unknown as Compilation);
+  });
+
+  it("should create a compilation logger with the plugin name", () => {
+    expect(compilation.getLogger).toHaveBeenCalledWith(PLUGIN_NAME);
+  });
+
+  describe("logJoinPoints", () => {
+    const pointCut = { name: "test-point-cut" };
+    const joinPointName = "test-join-point";
+    const variantPathMap = new Map([
+      ["test-key-1", "test-path-1"],
+      ["test-key-2", "test-key-2"]
+    ]);
+    const joinPointFiles = new Map([
+      [
+        joinPointName,
+        {
+          variantPathMap,
+          pointCut
+        }
+      ]
+    ]) as unknown as JoinPointFiles;
+
+    beforeEach(() => {
+      logger.logJoinPoints(joinPointFiles);
+    });
+
+    it("should log the join points", () => {
+      expect(compilationLogger.info).toHaveBeenCalledWith(
+        `Identified '${
+          pointCut.name
+        }' point cut for join point '${joinPointName}' with potential variants:\n${Array.from(
+          variantPathMap.values()
+        ).join("\n")}`
+      );
+    });
+  });
+
+  describe("logWarnings", () => {
+    const warnings = ["test-warning-1", "test-warning-2"];
+
+    beforeEach(() => {
+      logger.logWarnings(warnings);
+    });
+
+    it("should log the warnings", () => {
+      expect(compilationLogger.warn).toHaveBeenCalledWith(warnings.join("\n"));
+    });
+  });
+});

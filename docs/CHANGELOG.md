@@ -21,7 +21,12 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 - lint and format with [oxlint](https://oxc.rs/docs/guide/usage/linter) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter), rather than [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/)
   - a single configuration for each, at the root
   - also covers configuration files, `danger` scripts, the documentation site, CSS, JSON, YAML and MDX
-- **BREAKING**: `npm run lint` and `npm run lint:fix` cover the whole repository, replacing the `lint:danger`, `lint:docs` and `lint:code` scripts, and those of each example. The `lint` script of a package only checks types
+- **BREAKING**: `npm run lint` and `npm run lint:fix` cover the whole repository, replacing the `lint:danger`, `lint:docs` and `lint:code` scripts, and those of each package and example
+- the `typecheck` script includes the `danger` scripts and the configuration of the documentation site
+
+### Fixed
+
+- type errors shown by editors in the `danger` scripts, since the root `tsconfig.json` was added, and in the configuration of the documentation site
 
 ### Removed
 
@@ -35,11 +40,13 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 - a new [documentation site](https://tomstrepsil.github.io/web-toggle-point/), built with [VitePress](https://vitepress.dev/), with search and an API reference generated from types and comments by [TypeDoc](https://typedoc.org/). Links to the previous pages redirect to it
 - `docs:dev` and `docs:preview` scripts, to view the documentation locally
 - a pull request check that builds the documentation, which fails for broken links, or exports without a description
+- `typecheck` script and pull request check
+- `check:attw` script and pull request check, which use [Are The Types Wrong?](https://github.com/arethetypeswrong/arethetypeswrong.github.io) to check that published types match the published code
 
 ### Changed
 
 - **BREAKING**: needs Node 22.22.2, 24.15, or 26 and above, to build and test the packages
-- packages are written in [TypeScript](https://www.typescriptlang.org/), which is checked when linting
+- packages, and their tests, are written in [TypeScript](https://www.typescriptlang.org/)
 - build packages with [tsdown](https://tsdown.dev/), rather than [Rollup](https://rollupjs.org/)
 - run unit tests with [Vitest](https://vitest.dev/), rather than [Jest](https://jestjs.io/)
 - pull request checks for linting and unit tests can no longer write to pull requests, issues or statuses, which only `danger` needs
@@ -48,6 +55,7 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
 - [Babel](https://babeljs.io/) and [JSDoc](https://jsdoc.app/)
 - `eslint-plugin-jsdoc`, since its rules were not enabled, and TypeDoc checks the comments
+- npm version badges in the main `README.md`
 
 ## [0.15.0] - 2026-12-26
 

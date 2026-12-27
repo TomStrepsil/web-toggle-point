@@ -24,9 +24,9 @@ export interface SerializationOptions {
  */
 export interface SerializableContent {
   /**
-   * The content of the script, which must be supported by [`JSON.stringify`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify).
+   * The content of the script, which must be supported by [`JSON.stringify`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify). The script contains `null` if this is omitted.
    */
-  content: unknown;
+  content?: unknown;
 }
 
 /**
@@ -50,6 +50,20 @@ export interface Serialization {
    */
   getJSONFromScript: () => unknown;
 }
+
+/**
+ * The props of a component wrapped by {@link withJsonIsomorphism}, for which the serialized prop is optional.
+ *
+ * Each member of a union of props is kept.
+ * @typeParam TProps - The props of the component.
+ * @typeParam TPropName - The name of the prop to serialize.
+ */
+export type JsonIsomorphismProps<
+  TProps,
+  TPropName extends PropertyKey
+> = TProps extends unknown
+  ? Omit<TProps, TPropName> & Partial<Pick<TProps, TPropName & keyof TProps>>
+  : never;
 
 /**
  * Options accepted by {@link withJsonIsomorphism}.

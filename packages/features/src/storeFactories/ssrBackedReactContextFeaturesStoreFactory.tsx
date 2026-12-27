@@ -6,8 +6,8 @@ import { withJsonIsomorphism } from "@web-toggle-point/ssr";
 import type { ReactNode } from "react";
 import reactContextFeaturesStoreFactory from "./reactContextFeaturesStoreFactory";
 import type {
-  ContextFeaturesStore,
-  FeaturesProviderProps,
+  SsrBackedContextFeaturesStore,
+  SsrBackedFeaturesProviderProps,
   SsrBackedFeaturesStoreFactoryOptions
 } from "../reactTypes";
 import type { DefaultFeatures } from "../types";
@@ -42,7 +42,7 @@ const ssrBackedReactContextFeaturesStoreFactory = <
   namespace = "toggles",
   toggleType,
   logWarning
-}: SsrBackedFeaturesStoreFactoryOptions): ContextFeaturesStore<TFeatures> => {
+}: SsrBackedFeaturesStoreFactoryOptions): SsrBackedContextFeaturesStore<TFeatures> => {
   const { providerFactory, ...rest } =
     reactContextFeaturesStoreFactory<TFeatures>({
       toggleType
@@ -63,7 +63,10 @@ const ssrBackedReactContextFeaturesStoreFactory = <
           propName: toggleType
         }
       );
-      return ({ children, value }: FeaturesProviderProps<TFeatures>) => (
+      return ({
+        children,
+        value
+      }: SsrBackedFeaturesProviderProps<TFeatures>) => (
         <SSRBackedFeaturesProvider {...{ [toggleType]: value }}>
           {children}
         </SSRBackedFeaturesProvider>

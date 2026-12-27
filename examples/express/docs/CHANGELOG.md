@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - the "config" example created a context provider for each render, which remounted everything within it
+- type errors in the test of the "animals" example
 
 ## [0.4.2] - 2026-12-26
 
