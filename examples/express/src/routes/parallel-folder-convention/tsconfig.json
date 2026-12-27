@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "lib": ["dom", "dom.iterable", "esnext"],
-    "baseUrl": ".",
     "paths": {
       "@/component-library/*": ["./component-library/*"],
       "@/components/*": ["./components/*"],
@@ -9,6 +8,7 @@
       "@/constants/*": ["./constants/*"]
     },
     "target": "es2018",
+    "types": ["node"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,

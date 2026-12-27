@@ -42,5 +42,24 @@ test.describe("varying a hook", () => {
         "true"
       );
     });
+
+    test("it only saves the content of the page", async ({ page }) => {
+      let saved = "";
+      await page.route(fixtureURL, async (route) => {
+        [saved] = route.request().postDataJSON() as [string];
+        await route.abort();
+      });
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML(
+          "beforeend",
+          `<script id="injected">"injected";</script>`
+        );
+      });
+
+      await expect(async () => {
+        await page.keyboard.press("Meta+s");
+        expect(saved).toMatch(/^Content Management\n[^]+can interpret\.$/);
+      }).toPass({ timeout: 5000 });
+    });
   });
 });

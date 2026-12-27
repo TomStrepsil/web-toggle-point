@@ -26,10 +26,7 @@
           }
         },
         "additionalProperties": false,
-        "required": [
-          "name",
-          "togglePointModule"
-        ]
+        "required": ["name", "togglePointModule"]
       }
     },
     "webpackNormalModule": {
@@ -37,7 +34,5 @@
     }
   },
   "additionalProperties": false,
-  "required": [
-    "pointCuts"
-  ]
+  "required": ["pointCuts"]
 }

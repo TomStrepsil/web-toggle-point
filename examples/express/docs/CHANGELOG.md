@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.3] - 2026-12-26
+
+### Changed
+
+- linted and formatted from the root of the repository
+
+### Fixed
+
+- the "config" example created a context provider for each render, which remounted everything within it
+- type errors in the test of the "animals" example
+
+## [0.4.2] - 2026-12-26
+
+### Changed
+
+- compile with [`swc-loader`](https://swc.rs/docs/usage/swc-loader), rather than [Babel](https://babeljs.io/)
+- resolve paths of the "parallel folder convention" example with [webpack's support for `tsconfig.json`](https://webpack.js.org/configuration/resolve/#resolvetsconfig), rather than `enhanced-tsconfig-paths-webpack-plugin`
+- updated TypeScript configuration for [version 6](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/), which deprecates `baseUrl`, and only includes the types that are listed
+
 ## [0.4.1] - 2026-12-26
 
 ### Changed

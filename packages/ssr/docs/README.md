@@ -30,7 +30,7 @@ For the browser:
 
 ## Usage
 
-See: [JSDoc output](https://tomstrepsil.github.io/web-toggle-point/module-web-toggle-point-ssr.html)
+See the [API reference](https://tomstrepsil.github.io/web-toggle-point/api/ssr).
 
 > [!NOTE]
 > This package is published as ES2022, and is not transpiled for browsers. To support older browsers, see [browser support](../../../docs/README.md#-browser-support).
