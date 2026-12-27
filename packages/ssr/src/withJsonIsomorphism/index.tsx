@@ -1,6 +1,10 @@
 import serializationFactory from "../serializationFactory";
 import { useState, useEffect } from "react";
-import type { ComponentProps, ComponentType } from "react";
+import type {
+  ComponentProps,
+  ComponentPropsWithoutRef,
+  ComponentType
+} from "react";
 import type { JsonIsomorphismOptions, LogWarning } from "../types";
 
 /**
@@ -12,7 +16,7 @@ import type { JsonIsomorphismOptions, LogWarning } from "../types";
  * @param WrappedComponent - The component that receives the prop.
  * @param logWarning - Called when the script contains malformed JSON.
  * @param options - The `id` of the script, and the name of the prop.
- * @returns The wrapped component, for which the serialized prop is optional.
+ * @returns The wrapped component, for which the serialized prop is optional. It does not accept a ref.
  * @example
  * ```ts
  * import { withJsonIsomorphism } from "@web-toggle-point/ssr";
@@ -26,14 +30,14 @@ import type { JsonIsomorphismOptions, LogWarning } from "../types";
 const withJsonIsomorphism = <
   /* eslint-disable-next-line @typescript-eslint/no-explicit-any -- components are application-defined, with any props */
   TComponent extends ComponentType<any>,
-  TPropName extends keyof ComponentProps<TComponent> & string
+  TPropName extends keyof ComponentPropsWithoutRef<TComponent> & string
 >(
   WrappedComponent: TComponent,
   logWarning: LogWarning,
   { scriptId, propName }: JsonIsomorphismOptions<TPropName>
 ): ComponentType<
-  Omit<ComponentProps<TComponent>, TPropName> &
-    Partial<Pick<ComponentProps<TComponent>, TPropName>>
+  Omit<ComponentPropsWithoutRef<TComponent>, TPropName> &
+    Partial<Pick<ComponentPropsWithoutRef<TComponent>, TPropName>>
 > => {
   const serialization = serializationFactory({ id: scriptId, logWarning });
   const WithJsonIsomorphism = ({

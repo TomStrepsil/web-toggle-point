@@ -1,5 +1,5 @@
 import { forwardRef, memo } from "react";
-import type { ComponentType, ForwardedRef } from "react";
+import type { ComponentProps, ComponentType, ForwardedRef } from "react";
 import { describe, expectTypeOf, it } from "vitest";
 import withJsonIsomorphism from ".";
 
@@ -37,7 +37,7 @@ describe("withJsonIsomorphism", () => {
     expectTypeOf(Wrapped).branded.toEqualTypeOf<ExpectedComponent>();
   });
 
-  it("should only make the serialized prop optional, for a component that forwards a ref", () => {
+  it("should only make the serialized prop optional, and not accept a ref, for a component that forwards a ref", () => {
     const Wrapped = withJsonIsomorphism(
       forwardRef(ComponentWithRef),
       console.warn,
@@ -46,6 +46,7 @@ describe("withJsonIsomorphism", () => {
 
     expectTypeOf(Wrapped).toExtend<ComponentType<{ other: number }>>();
     expectTypeOf(Wrapped).not.toExtend<ComponentType<{ serialized: string }>>();
+    expectTypeOf<ComponentProps<typeof Wrapped>>().not.toHaveProperty("ref");
   });
 
   it("should only accept the name of a prop that the component has", () => {
