@@ -5,15 +5,16 @@
 import { useContext, createContext } from "react";
 import type {
   ContextFeaturesStore,
-  DefaultFeatures,
-  FeaturesProviderProps,
-  FeaturesStoreFactoryOptions
-} from "../types";
+  FeaturesProviderProps
+} from "../reactTypes";
+import type { DefaultFeatures, FeaturesStoreFactoryOptions } from "../types";
 
 /**
  * Create a store for features, held in a [React context](https://react.dev/learn/passing-data-deeply-with-context).
  *
  * The `toggleType` forms the display name of the context provider.
+ *
+ * `getFeatures` returns `undefined` if called outside of the context provider. It must be called following [the rules of hooks](https://react.dev/reference/rules/rules-of-hooks).
  * @typeParam TFeatures - The type of the feature toggle state.
  * @param options - The type of toggle to store.
  * @returns A store for features, held in a React context.
