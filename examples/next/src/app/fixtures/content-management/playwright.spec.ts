@@ -1,8 +1,19 @@
+import { stat } from "fs/promises";
+import { fileURLToPath } from "url";
 import { test, expect } from "@playwright/test";
 import getFixtureURL from "../playwright.getFixtureUrl";
 const fixtureURL = getFixtureURL(import.meta.url);
+const markdownPath = fileURLToPath(new URL("README.mdx", import.meta.url));
 
 test.describe("varying a hook", () => {
+  test("it does not write to the markdown file when visited", async ({
+    page
+  }) => {
+    const { mtimeMs } = await stat(markdownPath);
+    await page.goto(fixtureURL);
+    expect((await stat(markdownPath)).mtimeMs).toBe(mtimeMs);
+  });
+
   test.describe("when no content editor cookie is set", () => {
     test("it shows a default experience", async ({ page }) => {
       await page.goto(fixtureURL);
