@@ -32,7 +32,7 @@ import type {
  * ```
  */
 const withJsonIsomorphism = <
-  /* eslint-disable-next-line @typescript-eslint/no-explicit-any -- components are application-defined, with any props */
+  /* oxlint-disable-next-line typescript/no-explicit-any -- components are application-defined, with any props */
   TComponent extends ComponentType<any>,
   TPropName extends keyof ComponentPropsWithoutRef<TComponent> & string
 >(

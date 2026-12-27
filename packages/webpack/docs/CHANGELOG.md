@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - converted to [TypeScript](https://www.typescriptlang.org/), and built with [tsdown](https://tsdown.dev/)
+- linted and formatted with [oxlint](https://oxc.rs/docs/guide/usage/linter) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter), rather than [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/)
 - documentation links to the [API reference](https://tomstrepsil.github.io/web-toggle-point/api/webpack/plugins)
 - the default `toggleHandler` passes an empty map to the toggle point when there are no variants, rather than `undefined`
 

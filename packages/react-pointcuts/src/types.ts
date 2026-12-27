@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-/* eslint-disable @typescript-eslint/no-explicit-any -- toggled code, and the features driving it, are application-defined */
+/* oxlint-disable typescript/no-explicit-any -- toggled code, and the features driving it, are application-defined */
 /**
  * A React component, with any props.
  */
@@ -32,7 +32,7 @@ export type ActiveFeatures = Record<string, any> | null | undefined;
  * The active features that have at least one variant for a join point, as pairs of feature name and value.
  */
 export type MatchedFeatures = [feature: string, value: any][];
-/* eslint-enable @typescript-eslint/no-explicit-any */
+/* oxlint-enable typescript/no-explicit-any */
 
 /**
  * A [module namespace object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import#module_namespace_object), for a module with toggled code as its default export.
@@ -66,7 +66,7 @@ export interface CodeMatches<TCode> {
 
 export type OnVariantError = (error: Error) => void;
 
-/* eslint-disable-next-line @typescript-eslint/no-explicit-any -- receives code selection details for components, but the arguments of the hook for hooks */
+/* oxlint-disable-next-line typescript/no-explicit-any -- receives code selection details for components, but the arguments of the hook for hooks */
 export type OnCodeSelected = (...args: any[]) => void;
 
 /**
@@ -82,7 +82,7 @@ export interface Plugin {
    *
    * For components, it receives an object with the {@link MatchedFeatures | matched features} and the matched variant. For hooks, it receives the arguments of the hook.
    */
-  onCodeSelected?: (...args: any[]) => void; // eslint-disable-line @typescript-eslint/no-explicit-any -- see OnCodeSelected
+  onCodeSelected?: (...args: any[]) => void; // oxlint-disable-line typescript/no-explicit-any -- see OnCodeSelected
   /**
    * Called when a variant component throws an error that can be caught by an [error boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary). The base component is then rendered instead.
    *

@@ -1,8 +1,19 @@
 import { execFileSync } from "child_process";
 import { satisfies } from "semver";
-import getPackages from "./get_packages";
+import getPackages, { type Package } from "./get_packages";
 
-const getNextVersion = (location) => {
+interface PublishedPackage extends Package {
+  nextVersion?: string;
+}
+
+interface DependencyCheck {
+  dependent: PublishedPackage;
+  range: string;
+  name: string;
+  hasVersionUpdate: boolean;
+}
+
+const getNextVersion = (location: string) => {
   try {
     return execFileSync(
       "bash",
@@ -12,12 +23,17 @@ const getNextVersion = (location) => {
       ],
       { encoding: "utf8", stdio: "pipe" }
     ).trim();
-  } catch ({ stderr }) {
-    fail(stderr.trim());
+  } catch (error) {
+    fail((error as { stderr: string }).stderr.trim());
   }
 };
 
-const checkForUpdates = ({ dependent, range, name, hasVersionUpdate }) => {
+const checkForUpdates = ({
+  dependent,
+  range,
+  name,
+  hasVersionUpdate
+}: DependencyCheck) => {
   const { nextVersion } = dependent;
   if (nextVersion && !satisfies(nextVersion, range) && !hasVersionUpdate) {
     fail(
@@ -55,5 +71,5 @@ schedule(async (resolve) => {
       }
     }
   }
-  resolve();
+  resolve(undefined);
 });

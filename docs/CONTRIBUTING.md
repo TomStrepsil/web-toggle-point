@@ -23,10 +23,16 @@ Therefore you need to branch / fork from `main` and merge into `main`.
 
 Generally try to match the style and conventions of the code around your changes. Ultimately we want code that is clear, concise, consistent and easy to read.
 
-You can format the code with:
+[oxlint](https://oxc.rs/docs/guide/usage/linter) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter) check the code, configured by [`oxlint.config.mts`](../oxlint.config.mts) and [`.oxfmtrc.json`](../.oxfmtrc.json). To fix what can be fixed automatically, and format the code:
 
 ```console
 npm run lint:fix
+```
+
+To check lint and formatting, without changing anything:
+
+```console
+npm run lint
 ```
 
 ### Tests

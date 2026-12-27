@@ -1,1 +1,1 @@
-export default { ANIMAL: "🐶" as "🐶" };
+export default { ANIMAL: "🐶" as const };

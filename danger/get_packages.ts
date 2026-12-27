@@ -1,7 +1,15 @@
 import { spawn } from "child_process";
 
+export interface Package {
+  name: string;
+  location: string;
+  version: string;
+  private: boolean | null;
+  workspaceDependencies: Record<string, string> | null;
+}
+
 const getPackages = () =>
-  new Promise((resolve) => {
+  new Promise<Package[]>((resolve) => {
     const query = spawn("npm", ["query", ".workspace"]);
     const transform = spawn("jq", [
       "map({ name, location, version, private, workspaceDependencies: (.dependencies + .peerDependencies) })"

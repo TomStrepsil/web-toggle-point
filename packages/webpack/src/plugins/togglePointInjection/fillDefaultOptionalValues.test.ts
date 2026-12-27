@@ -72,7 +72,7 @@ describe("fillDefaultOptionalValues", () => {
     ${undefined}    | ${joinPointResolver} | ${toggleHandler} | ${"a toggle handler and a joinPointResolver, but nothing else"} | ${{ variantGlobs: defaultVariantGlobs, joinPointResolver, toggleHandler }}
   `(
     "when configuring pointCuts, supplying $description",
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    // oxlint-disable-next-line no-unused-vars
     ({ expectation, description, ...pointCut }) => {
       beforeEach(async () => {
         result = fillDefaultOptionalValues({ pointCuts: [pointCut] });

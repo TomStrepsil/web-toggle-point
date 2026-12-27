@@ -9,15 +9,13 @@ vi.mock("./getVariantPaths", () => ({
 }));
 
 describe("processPointCuts", () => {
-  const pointCuts = [1, 2, 3].map(
-    (key): ResolvedPointCut => ({
-      name: `test-point-cut-${key}`,
-      togglePointModule: `test-toggle-point-${key}`,
-      variantGlobs: [`test-variant-glob-${key}`],
-      joinPointResolver: vi.fn(),
-      toggleHandler: `test-toggle-handler-${key}`
-    })
-  );
+  const pointCuts = [1, 2, 3].map((key): ResolvedPointCut => ({
+    name: `test-point-cut-${key}`,
+    togglePointModule: `test-toggle-point-${key}`,
+    variantGlobs: [`test-variant-glob-${key}`],
+    joinPointResolver: vi.fn(),
+    toggleHandler: `test-toggle-handler-${key}`
+  }));
   const appRoot = "test-app-root";
   const fileSystem = Symbol("test-file-system") as unknown as FileSystem;
   let warnings: string[], joinPointFiles: JoinPointFiles;

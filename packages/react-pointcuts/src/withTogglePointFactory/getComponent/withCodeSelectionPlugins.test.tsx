@@ -24,7 +24,7 @@ describe("withCodeSelectionPlugins", () => {
         expect(plugin.onCodeSelected).toHaveBeenCalledTimes(1);
         expect(plugin.onCodeSelected).toHaveBeenCalledWith(rest);
         if (lastPlugin) {
-          // eslint-disable-next-line vitest/no-conditional-expect
+          // oxlint-disable-next-line vitest/no-conditional-expect
           expect(plugin.onCodeSelected).toHaveBeenCalledBefore(
             lastPlugin.onCodeSelected
           );

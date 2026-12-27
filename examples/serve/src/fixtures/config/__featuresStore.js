@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-unresolved -- https://github.com/import-js/eslint-plugin-import/issues/1810
 import featuresStoreFactory from "@web-toggle-point/features/storeFactories/globalFeaturesStoreFactory";
 
 const featuresStore = featuresStoreFactory({ toggleType: "config" });

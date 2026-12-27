@@ -14,6 +14,25 @@ N.B. See changelogs for individual packages, where most change will occur:
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
+## [0.17.0] - 2026-12-26
+
+### Changed
+
+- lint and format with [oxlint](https://oxc.rs/docs/guide/usage/linter) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter), rather than [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/)
+  - a single configuration for each, at the root
+  - also covers configuration files, `danger` scripts, the documentation site, CSS, JSON, YAML and MDX
+- **BREAKING**: `npm run lint` and `npm run lint:fix` cover the whole repository, replacing the `lint:danger`, `lint:docs` and `lint:code` scripts, and those of each package and example
+- the `typecheck` script includes the `danger` scripts and the configuration of the documentation site
+
+### Fixed
+
+- type errors shown by editors in the `danger` scripts, since the root `tsconfig.json` was added, and in the configuration of the documentation site
+
+### Removed
+
+- `import/no-unresolved`, `react/no-deprecated` and `@next/next/no-location-assign-relative-destination` rules, which oxlint doesn't have. Unresolved imports still fail the type checks, tests and builds
+- `lint-staged`, which was not configured
+
 ## [0.16.0] - 2026-12-26
 
 ### Added

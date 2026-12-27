@@ -50,7 +50,7 @@ describe("isJoinPointInvalid", () => {
             .mock.calls.filter(([path]) => path === toggleConfigPath)
         ).toHaveLength(1);
         if (vi.mocked(fileSystem.readFile).mock.calls.length) {
-          // eslint-disable-next-line vitest/no-conditional-expect
+          // oxlint-disable-next-line vitest/no-conditional-expect
           expect(
             vi
               .mocked(fileSystem.readFile)
