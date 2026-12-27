@@ -1,7 +1,6 @@
 import ContentEditorContext from "./contentEditorContext";
 import type { ReactNode } from "react";
 import { cookies } from "next/headers";
-import "./actions";
 import "./styles.css";
 
 interface LayoutProps {

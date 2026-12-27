@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { posix } from "path";
 import { ModuleKind, ScriptTarget, transpileModule } from "typescript";
 import TogglePointInjection from "./index.js";
-import { PLUGIN_NAME } from "./constants.js";
+import { JOIN_POINTS, PLUGIN_NAME, POINT_CUTS, SCHEME } from "./constants.js";
 
 describe("togglePointInjection", () => {
   let plugin: TogglePointInjection,
@@ -116,6 +116,20 @@ describe("togglePointInjection", () => {
         expect(getLogOfType("info")).toEqual(
           `Identified '${name}' point cut for join point '${modulesFolder}${moduleName}' with potential variants:\n${modulesFolder}${variantsFolder}/${testFeature}/${testVariant}/${moduleName}`
         );
+      });
+
+      it("should identify each generated module by its resource, for plugins that walk the module graph", () => {
+        const generatedModules = [...built.stats.compilation.modules].filter(
+          ({ resource }) => resource?.startsWith(`${SCHEME}:`)
+        );
+        expect(
+          generatedModules.map(
+            ({ resourceResolveData }) => resourceResolveData.path
+          )
+        ).toEqual([
+          `${SCHEME}:${JOIN_POINTS}:${modulesFolder}${moduleName}`,
+          `${SCHEME}:${POINT_CUTS}:/${name}`
+        ]);
       });
 
       it("should pass the toggled base module and a Map containing the matched variant to the module at the togglePointModule", () => {
