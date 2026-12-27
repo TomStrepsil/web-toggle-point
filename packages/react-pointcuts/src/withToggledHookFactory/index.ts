@@ -37,7 +37,7 @@ const withToggledHookFactory = ({
   const withToggledHook = <THook extends AnyHook>(
     controlModule: ModuleNamespace<THook>,
     featuresMap: FeaturesMap<THook>
-  ) => {
+  ): THook => {
     const useTogglePoint = (...args: Parameters<THook>): ReturnType<THook> => {
       const activeFeatures = getActiveFeatures();
       const { matchedVariant } = useCodeMatches({
@@ -53,7 +53,7 @@ const withToggledHookFactory = ({
       return hook(...args);
     };
 
-    return useTogglePoint;
+    return useTogglePoint as THook;
   };
 
   return withToggledHook;

@@ -219,6 +219,19 @@ describe("withJsonIsomorphism", () => {
       expectTypeOf<ComponentProps<typeof Test>>().not.toHaveProperty("ref");
     });
 
+    it("should keep the props of each member of a union, for a component that has one", () => {
+      type Link = { kind: "link"; href: string };
+      type Button = { kind: "button"; onPress: () => void };
+      const Component = ({
+        serialized
+      }: { serialized: string } & (Link | Button)) => <i>{serialized}</i>;
+      const Test = withJsonIsomorphism(Component, logWarning, options);
+
+      expectTypeOf(Test).branded.toEqualTypeOf<
+        ComponentType<{ serialized?: string } & (Link | Button)>
+      >();
+    });
+
     it("should only accept the name of a prop that the component has", () => {
       expectTypeOf(withJsonIsomorphism).toBeCallableWith(
         Component,

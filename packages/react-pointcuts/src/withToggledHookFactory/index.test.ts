@@ -171,4 +171,33 @@ describe("withToggledHookFactory", () => {
 
     makeCommonAssertions("bucket");
   });
+
+  describe("when given a hook with a known type", () => {
+    const withToggledHook = withToggledHookFactory({ getActiveFeatures });
+
+    it("should keep the type of a generic hook", () => {
+      const useGeneric = <TValue>(value: TValue) => value;
+
+      const useToggled = withToggledHook({ default: useGeneric }, new Map());
+
+      expectTypeOf(useToggled<string>).toEqualTypeOf<
+        (value: string) => string
+      >();
+      expectTypeOf(useToggled<number>).toEqualTypeOf<
+        (value: number) => number
+      >();
+    });
+
+    it("should keep every signature of an overloaded hook", () => {
+      interface UseOverloaded {
+        (value: string): string;
+        (value: number): number;
+      }
+      const useOverloaded: UseOverloaded = vi.fn();
+
+      const useToggled = withToggledHook({ default: useOverloaded }, new Map());
+
+      expectTypeOf(useToggled).toEqualTypeOf<UseOverloaded>();
+    });
+  });
 });

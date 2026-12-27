@@ -5,7 +5,11 @@ import type {
   ComponentPropsWithoutRef,
   ComponentType
 } from "react";
-import type { JsonIsomorphismOptions, LogWarning } from "../types";
+import type {
+  JsonIsomorphismOptions,
+  JsonIsomorphismProps,
+  LogWarning
+} from "../types";
 
 /**
  * Wrap a React component, so that the value of a prop on the server becomes its initial value in the browser.
@@ -36,8 +40,7 @@ const withJsonIsomorphism = <
   logWarning: LogWarning,
   { scriptId, propName }: JsonIsomorphismOptions<TPropName>
 ): ComponentType<
-  Omit<ComponentPropsWithoutRef<TComponent>, TPropName> &
-    Partial<Pick<ComponentPropsWithoutRef<TComponent>, TPropName>>
+  JsonIsomorphismProps<ComponentPropsWithoutRef<TComponent>, TPropName>
 > => {
   const serialization = serializationFactory({ id: scriptId, logWarning });
   const WithJsonIsomorphism = ({
