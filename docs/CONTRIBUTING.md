@@ -17,7 +17,7 @@ On this project we follow mainline development (or trunk based development), and
 Therefore you need to branch / fork from `main` and merge into `main`.
 
 > [!NOTE]
-> To contribute a pull request, [you will need to fork the repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) or be given [write access](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request), so get in touch to discuss the latter!
+> To contribute a pull request, [you will need to fork the repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork).
 
 ### Coding style
 
@@ -95,7 +95,7 @@ The heading ends with how much the version should increase when next released: `
 ```
 
 > [!NOTE]
-> Don't update the `version` in the `package.json` of a package. Versions and dates are set by [the release workflow](#releasing).
+> Don't update the `version` in the `package.json` of a package. Versions and dates are set when releasing.
 
 If a new version of a package will be outside of the range that another package depends on, that package also needs an entry, since it must be released too. The `danger:local` script checks for this.
 
@@ -117,50 +117,8 @@ Once you're confident your branch is ready to review, open a PR against `main` o
 
 Please use the PR template as a guide, but if your change doesn't quite fit it, feel free to customize! 🙃
 
-## Merging and publishing
+## Merging
 
 When your feature branch / PR has been tested and has an approval, it is then ready to merge. Please contact the maintainer to action the merge.
 
 Merging doesn't publish anything. Changes to packages collect in their `[Unreleased]` sections until the next release.
-
-### Releasing
-
-Run the [Release workflow](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/release.yaml):
-
-- on `main`, to release every package with unreleased changes. This will:
-    - set new versions, and update the ranges with which packages depend on each other
-    - move their unreleased changes to a dated section of each changelog
-    - commit the above, with a tag for each package, such as `@web-toggle-point/webpack@0.10.0`
-    - publish the packages to npm
-    - draft a [GitHub release](https://github.com/TomStrepsil/web-toggle-point/releases) for each package, to edit and publish when ready. The notes are its changes, with links to the version on npm and in the changelog
-- on any other branch, to publish beta versions with the `pre-release` tag on npm. The branch isn't changed
-
-The `dry_run` option shows what would be released in the job summary, without pushing or publishing.
-
-If publishing a package or drafting its GitHub release fails, re-run the failed jobs. Releases are only drafted once every package is published.
-
-#### Publishing a new package
-
-Packages are published using [trusted publishing](https://docs.npmjs.com/trusted-publishers), so there are no npm tokens to maintain. This can only be set up for a package that already exists on npm, so the first version must be published by hand:
-
-1. Run the Release workflow on a branch with the `dry_run` option, to prepare beta versions
-2. Check out that branch, then download the prepared versions from [the workflow run](https://github.com/TomStrepsil/web-toggle-point/actions/workflows/release.yaml) and publish the package:
-
-    ```console
-    gh run download <run id> --name packages
-    npm ci
-    npm publish --workspace packages/features --access public --tag pre-release
-    git restore .
-    ```
-
-3. Allow the Release workflow to publish the package:
-
-    ```console
-    npm trust github @web-toggle-point/features --repo TomStrepsil/web-toggle-point --file release.yaml --allow-publish
-    ```
-
-4. Release within 2 days, since npm expires a trusted publisher that hasn't been used by then
-
-#### Protecting `main`
-
-If `main` is protected, the Release workflow needs a GitHub App that can bypass this to push the release commit, with its details in an `APP_CLIENT_ID` variable and `APP_PRIVATE_KEY` secret.
