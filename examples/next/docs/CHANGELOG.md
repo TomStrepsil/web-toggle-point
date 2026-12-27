@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - updated TypeScript configuration for [version 6](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/), which deprecates `baseUrl`, and only includes the types that are listed
+- the "experiments" toggle point allows for a store without a value
 
 ## [0.4.2] - 2026-12-26
 

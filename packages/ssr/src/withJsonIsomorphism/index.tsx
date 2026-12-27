@@ -8,10 +8,11 @@ import type { JsonIsomorphismOptions, LogWarning } from "../types";
  *
  * The wrapped component is preceded by a `<script type="application/json">` that holds the value. The initial value is read from the script, if there is one in the document, otherwise the prop is used. Any later value of the prop that is not `undefined` replaces it.
  * @typeParam TProps - The props of the component.
+ * @typeParam TPropName - The name of the prop to serialize.
  * @param WrappedComponent - The component that receives the prop.
  * @param logWarning - Called when the script contains malformed JSON.
  * @param options - The `id` of the script, and the name of the prop.
- * @returns The wrapped component, for which all props are optional.
+ * @returns The wrapped component, for which the serialized prop is optional.
  * @example
  * ```ts
  * import { withJsonIsomorphism } from "@web-toggle-point/ssr";
@@ -22,11 +23,16 @@ import type { JsonIsomorphismOptions, LogWarning } from "../types";
  * });
  * ```
  */
-const withJsonIsomorphism = <TProps extends object>(
+const withJsonIsomorphism = <
+  TProps extends object,
+  TPropName extends keyof TProps & string
+>(
   WrappedComponent: ComponentType<TProps>,
   logWarning: LogWarning,
-  { scriptId, propName }: JsonIsomorphismOptions
-): ComponentType<Partial<TProps>> => {
+  { scriptId, propName }: JsonIsomorphismOptions<TPropName>
+): ComponentType<
+  Omit<TProps, TPropName> & Partial<Pick<TProps, TPropName>>
+> => {
   const serialization = serializationFactory({ id: scriptId, logWarning });
   const WithJsonIsomorphism = ({
     [propName]: value,
@@ -53,7 +59,7 @@ const withJsonIsomorphism = <TProps extends object>(
     );
   };
 
-  return WithJsonIsomorphism as ComponentType<Partial<TProps>>;
+  return WithJsonIsomorphism;
 };
 
 export default withJsonIsomorphism;

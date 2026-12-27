@@ -36,7 +36,7 @@ import type {
 const reactContextFeaturesStoreFactory = <TFeatures = DefaultFeatures,>({
   toggleType
 }: FeaturesStoreFactoryOptions): ContextFeaturesStore<TFeatures> => {
-  const context = createContext<TFeatures>(undefined as TFeatures);
+  const context = createContext<TFeatures | undefined>(undefined);
 
   return {
     providerFactory: () => {
@@ -49,10 +49,12 @@ const reactContextFeaturesStoreFactory = <TFeatures = DefaultFeatures,>({
       Provider.displayName = `${toggleType[0].toUpperCase() + toggleType.slice(1)}ToggleProvider`;
       return Provider;
     },
-    getFeatures: useContext.bind<undefined, [typeof context], [], TFeatures>(
+    getFeatures: useContext.bind<
       undefined,
-      context
-    )
+      [typeof context],
+      [],
+      TFeatures | undefined
+    >(undefined, context)
   };
 };
 

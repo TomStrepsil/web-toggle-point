@@ -30,8 +30,10 @@ export interface FeaturesStore<TFeatures = DefaultFeatures> {
    *
    * Designed to be passed as the `getActiveFeatures` option of {@link "@web-toggle-point/react-pointcuts".withTogglePointFactory | withTogglePointFactory} or {@link "@web-toggle-point/react-pointcuts".withToggledHookFactory | withToggledHookFactory}.
    * For stores backed by a [React context](https://react.dev/learn/passing-data-deeply-with-context), it must be called following [the rules of hooks](https://react.dev/reference/rules/rules-of-hooks).
+   *
+   * Returns `undefined` if no state has been set, or if called outside of the context provider.
    */
-  getFeatures: () => TFeatures;
+  getFeatures: () => TFeatures | undefined;
 }
 
 /**
@@ -70,6 +72,14 @@ export interface RequestScopedFeaturesStore<TFeatures = DefaultFeatures>
      */
     scopeCallBack: () => unknown;
   }) => void;
+  /**
+   * Get the feature toggle state of the current request.
+   *
+   * Designed to be passed as the `getActiveFeatures` option of {@link "@web-toggle-point/react-pointcuts".withTogglePointFactory | withTogglePointFactory} or {@link "@web-toggle-point/react-pointcuts".withToggledHookFactory | withToggledHookFactory}.
+   *
+   * Throws an error if called outside of a request.
+   */
+  getFeatures: () => TFeatures;
 }
 
 /**

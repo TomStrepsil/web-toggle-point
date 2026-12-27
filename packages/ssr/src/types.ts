@@ -53,8 +53,9 @@ export interface Serialization {
 
 /**
  * Options accepted by {@link withJsonIsomorphism}.
+ * @typeParam TPropName - The name of the prop to serialize.
  */
-export interface JsonIsomorphismOptions {
+export interface JsonIsomorphismOptions<TPropName extends string = string> {
   /**
    * The `id` attribute of the script that holds the value.
    */
@@ -62,5 +63,5 @@ export interface JsonIsomorphismOptions {
   /**
    * The name of the prop to serialize.
    */
-  propName: string;
+  propName: TPropName;
 }
