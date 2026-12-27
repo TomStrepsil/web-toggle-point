@@ -12,6 +12,16 @@ export type AnyComponent = ComponentType<any>;
 export type AnyHook = (...args: any[]) => any;
 
 /**
+ * A toggled hook, which can be called in the same ways as its base hook.
+ *
+ * Any properties of the base hook are omitted, since they are not copied. If it has some, only the last of its overloads is kept, without any type parameters.
+ * @typeParam THook - The type of the base hook.
+ */
+export type ToggledHook<THook extends AnyHook> = [keyof THook] extends [never]
+  ? THook
+  : (...args: Parameters<THook>) => ReturnType<THook>;
+
+/**
  * Feature toggle state, keyed by feature.
  *
  * The value of each feature should have a member that identifies the variant, named by {@link PointCutFactoryOptions.variantKey}.

@@ -24,9 +24,9 @@ export interface SerializationOptions {
  */
 export interface SerializableContent {
   /**
-   * The content of the script, which must be supported by [`JSON.stringify`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify).
+   * The content of the script, which must be supported by [`JSON.stringify`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify). The script contains `null` if this is omitted.
    */
-  content: unknown;
+  content?: unknown;
 }
 
 /**

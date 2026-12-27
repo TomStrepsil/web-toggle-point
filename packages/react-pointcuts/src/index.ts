@@ -13,5 +13,6 @@ export type {
   MatchedFeatures,
   ModuleNamespace,
   Plugin,
-  PointCutFactoryOptions
+  PointCutFactoryOptions,
+  ToggledHook
 } from "./types";

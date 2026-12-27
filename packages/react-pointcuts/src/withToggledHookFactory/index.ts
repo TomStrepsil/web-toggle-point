@@ -5,7 +5,8 @@ import type {
   AnyHook,
   FeaturesMap,
   ModuleNamespace,
-  PointCutFactoryOptions
+  PointCutFactoryOptions,
+  ToggledHook
 } from "../types";
 
 /**
@@ -37,7 +38,7 @@ const withToggledHookFactory = ({
   const withToggledHook = <THook extends AnyHook>(
     controlModule: ModuleNamespace<THook>,
     featuresMap: FeaturesMap<THook>
-  ): THook => {
+  ): ToggledHook<THook> => {
     const useTogglePoint = (...args: Parameters<THook>): ReturnType<THook> => {
       const activeFeatures = getActiveFeatures();
       const { matchedVariant } = useCodeMatches({
@@ -53,7 +54,7 @@ const withToggledHookFactory = ({
       return hook(...args);
     };
 
-    return useTogglePoint as THook;
+    return useTogglePoint as ToggledHook<THook>;
   };
 
   return withToggledHook;
