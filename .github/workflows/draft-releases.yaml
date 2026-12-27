@@ -1,0 +1,40 @@
+name: 📝 Draft Releases
+
+on:
+  workflow_call:
+    inputs:
+      packages:
+        description: JSON array of published packages
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  draft-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJson(inputs.packages) }}
+    name: ${{ format('📝 Draft "{0}" Release', matrix.package.shortName) }}
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout released code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ format('refs/tags/{0}@{1}', matrix.package.name, matrix.package.version) }}
+          persist-credentials: false
+          sparse-checkout: |
+            **/CHANGELOG.md
+            .github/**
+          sparse-checkout-cone-mode: false
+
+      - name: Draft GitHub release
+        uses: ./.github/actions/draft-release
+        with:
+          name: ${{ matrix.package.name }}
+          version: ${{ matrix.package.version }}
+          location: ${{ matrix.package.location }}

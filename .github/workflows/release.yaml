@@ -282,32 +282,12 @@ jobs:
           is-pre-release: ${{ env.IS_PRE_RELEASE }}
           dry-run: ${{ inputs.dry_run }}
 
-  draft-release:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+  draft-releases:
     needs: [reify-workspace, prepare-publish, publish]
     if: needs.reify-workspace.outputs.released == 'true'
-    strategy:
-      fail-fast: false
-      matrix:
-        package: ${{ fromJson(needs.prepare-publish.outputs.matrix) }}
-    name: ${{ format('📝 Draft "{0}" Release', matrix.package.shortName) }}
+    name: 📝 Draft Releases
     permissions:
       contents: write
-    steps:
-      - name: Checkout released code
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ format('refs/tags/{0}@{1}', matrix.package.name, matrix.package.version) }}
-          persist-credentials: false
-          sparse-checkout: |
-            **/CHANGELOG.md
-            .github/**
-          sparse-checkout-cone-mode: false
-
-      - name: Draft GitHub release
-        uses: ./.github/actions/draft-release
-        with:
-          name: ${{ matrix.package.name }}
-          version: ${{ matrix.package.version }}
-          location: ${{ matrix.package.location }}
+    uses: ./.github/workflows/draft-releases.yaml
+    with:
+      packages: ${{ needs.prepare-publish.outputs.matrix }}
