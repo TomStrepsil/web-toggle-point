@@ -76,7 +76,8 @@ class TogglePointInjection {
           NormalModule,
           compilation,
           joinPointFiles,
-          pointCuts
+          pointCuts,
+          normalModuleFactory
         });
         resolveJoinPoints({
           compilation,

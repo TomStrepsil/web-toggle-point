@@ -151,7 +151,8 @@ describe("togglePointInjection", () => {
                 NormalModule: mockNormalModule,
                 compilation,
                 joinPointFiles,
-                pointCuts
+                pointCuts,
+                normalModuleFactory
               });
             });
 

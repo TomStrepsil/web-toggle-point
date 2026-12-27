@@ -6,8 +6,16 @@ const setupSchemeModules = ({
   NormalModule,
   compilation,
   joinPointFiles,
-  pointCuts
+  pointCuts,
+  normalModuleFactory
 }) => {
+  normalModuleFactory.hooks.resolveForScheme
+    .for(SCHEME)
+    .tap(PLUGIN_NAME, (resourceData) => {
+      resourceData.data.path = resourceData.resource;
+      return true;
+    });
+
   NormalModule.getCompilationHooks(compilation)
     .readResource.for(SCHEME)
     .tap(PLUGIN_NAME, ({ resourcePath }) => {
