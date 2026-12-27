@@ -199,5 +199,14 @@ describe("withToggledHookFactory", () => {
 
       expectTypeOf(useToggled).toEqualTypeOf<UseOverloaded>();
     });
+
+    it("should omit properties of the hook, which are not copied", () => {
+      const useProperties = (value: string) => value.length;
+      useProperties.reset = () => {};
+      const useToggled = withToggledHook({ default: useProperties }, new Map());
+
+      expect(useToggled).not.toHaveProperty("reset");
+      expectTypeOf(useToggled).toEqualTypeOf<(value: string) => number>();
+    });
   });
 });
