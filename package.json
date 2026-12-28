@@ -1,6 +1,6 @@
 {
   "name": "web-toggle-point",
-  "version": "0.17.2",
+  "version": "0.17.3",
   "repository": "git@github.com:TomStrepsil/web-toggle-point.git",
   "homepage": "https://tomstrepsil.github.io/web-toggle-point/",
   "license": "MIT",
@@ -12,7 +12,6 @@
     "build": "npm run build --workspace packages",
     "build:examples": "npm run build --workspace examples",
     "danger:local": "danger local --base main",
-    "danger:local:staged": "npm run danger:local --staged",
     "docs": "npm run docs:api && vitepress build docs",
     "docs:api": "typedoc --options docs/typedoc.json",
     "docs:dev": "npm run docs:api && vitepress dev docs",

@@ -55,7 +55,6 @@
   "peerDependencies": {
     "@web-toggle-point/features": "^0.7.0",
     "@web-toggle-point/webpack": "^0.11.0",
-    "prop-types": "^15.7.2",
     "react": ">=17"
   }
 }

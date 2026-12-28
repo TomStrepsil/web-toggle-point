@@ -51,8 +51,6 @@ npm run danger:local
 > N.B. The `danger:local` script requires staged changes to be committed, otherwise you will receive the message:
 >
 > `No git changes detected between head and main`
->
-> If you'd like to check just staged commits, you can instead run `npm run danger:local:staged`
 
 Tests of types use Vitest's [`expectTypeOf`](https://vitest.dev/api/expect-typeof), alongside the other tests of the same code. They are checked by `npm run typecheck`, rather than when the tests run. `npm run check:attw` uses [Are The Types Wrong?](https://github.com/arethetypeswrong/arethetypeswrong.github.io) to check that the published types match the published code, for ES modules and CommonJS. If you add an entry point to the `features` package, add it to [`.attw.json`](../packages/features/.attw.json).
 

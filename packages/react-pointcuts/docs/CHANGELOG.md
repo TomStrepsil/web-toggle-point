@@ -5,7 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [Unreleased] - patch
+
+### Removed
+
+- `prop-types` peer dependency, which was unused
+
+### Fixed
+
+- an active feature with a value of `null` or `undefined` is no longer matched, so the base is used, rather than an error being thrown
 
 ## [0.7.0] - 2026-12-27
 

@@ -5,5 +5,5 @@ export default (joinPoint, featuresMap) => {
   if (featuresMap.has(event)) {
     return featuresMap.get(event).default;
   }
-  return joinPoint;
+  return joinPoint.default;
 };
