@@ -96,15 +96,15 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
-      - name: Read the jactionlint version
+      - name: Read the arbitre version
         id: version
-        run: echo "jactionlint=$(awk '$1 == "jactionlint" { print $2 }' .tool-versions)" >> "$GITHUB_OUTPUT"
+        run: echo "arbitre=$(awk '$1 == "arbitre" { print $2 }' .tool-versions)" >> "$GITHUB_OUTPUT"
         shell: bash
 
-      - name: Run jactionlint
-        uses: jdx/jactionlint@v2.7.0
+      - name: Run arbitre
+        uses: jdx/arbitre@v3.2.0
         with:
-          version: ${{ steps.version.outputs.jactionlint }}
+          version: ${{ steps.version.outputs.arbitre }}
           online: true
 
   automation-test:
