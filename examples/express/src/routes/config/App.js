@@ -1,5 +1,4 @@
 import featuresStore from "./featuresStore.js";
-import PropTypes from "prop-types";
 import Component from "./Component.jsx";
 import Controls from "./Controls.jsx";
 import { useState } from "react";
@@ -15,10 +14,6 @@ const App = ({ config }) => {
       <Controls setConfig={setConfig} />
     </FeaturesProvider>
   );
-};
-
-App.propTypes = {
-  config: PropTypes.object.isRequired
 };
 
 export default App;
