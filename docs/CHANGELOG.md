@@ -14,6 +14,17 @@ N.B. See changelogs for individual packages, where most change will occur:
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
+## [0.18.0] - 2026-12-28
+
+### Changed
+
+- **BREAKING**: lint GitHub workflows and actions with [arbitre](https://arbitre.jdx.dev) 3.2.0, the new name of jactionlint. It must be [installed](https://arbitre.jdx.dev/install) as a new tool
+
+### Removed
+
+- unused `get-alpha.sh` script from the publish action
+- `danger:local:staged` script, which never checked the staged changes. Commit them, then use `danger:local`
+
 ## [0.17.2] - 2026-12-27
 
 ### Removed

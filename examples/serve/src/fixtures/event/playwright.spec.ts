@@ -9,6 +9,14 @@ test.describe("date-specific content", () => {
         await page.getByText("Some event-themed content").screenshot()
       ).toMatchSnapshot("./screenshots/control.png");
     });
+
+    test("it applies the class of the control theme", async ({ page }) => {
+      await page.clock.setFixedTime(new Date(Date.UTC(2025, 1, 1)));
+      await page.goto("/");
+      await expect(page.getByText("Some event-themed content")).toHaveClass(
+        /\S/
+      );
+    });
   });
 
   [

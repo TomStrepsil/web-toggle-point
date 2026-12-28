@@ -7,8 +7,8 @@ const getMatchedFeatures = <TCode>({
   activeFeatures: ActiveFeatures;
   featuresMap: FeaturesMap<TCode>;
 }): MatchedFeatures => {
-  const matchedFeatures = Object.entries(activeFeatures || {}).filter(([key]) =>
-    featuresMap.has(key)
+  const matchedFeatures = Object.entries(activeFeatures || {}).filter(
+    ([key, value]) => featuresMap.has(key) && value != null
   );
 
   return matchedFeatures;

@@ -31,6 +31,24 @@ describe("getMatchedFeatures", () => {
     });
   });
 
+  describe.each([null, undefined])(
+    "when an active feature has a value of %s",
+    (value) => {
+      const activeFeatures = {
+        [feature1]: value,
+        [feature2]: Symbol("test-decision-outcome")
+      };
+
+      beforeEach(() => {
+        result = getMatchedFeatures({ activeFeatures, featuresMap });
+      });
+
+      it("should only return the other features that are in the features map", () => {
+        expect(result).toEqual([[feature2, activeFeatures[feature2]]]);
+      });
+    }
+  );
+
   describe("when there are no active features", () => {
     beforeEach(() => {
       result = getMatchedFeatures({ activeFeatures: {}, featuresMap });
