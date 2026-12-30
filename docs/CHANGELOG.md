@@ -14,6 +14,12 @@ N.B. See changelogs for individual packages, where most change will occur:
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
+## [0.18.2] - 2026-12-30
+
+### Changed
+
+- moved dependabot to weekly grouped PR
+
 ## [0.18.1] - 2026-12-30
 
 ### Changed
