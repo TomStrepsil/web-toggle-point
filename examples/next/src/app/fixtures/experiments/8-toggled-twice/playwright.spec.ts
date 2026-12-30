@@ -25,12 +25,13 @@ test.describe("varying a component and varying again with a different toggle poi
         page
       }) => {
         await page.goto(fixtureURL);
-        await page.waitForTimeout(50);
-        await page.keyboard.down("a");
+        await expect(async () => {
+          await page.keyboard.down("a");
+          await expect(
+            page.locator("p", { hasText: "pressed: a" })
+          ).toBeVisible({ timeout: 100 });
+        }).toPass();
         await expect(locateWithinExample(page, "variant 1")).toBeVisible();
-        await expect(
-          page.locator("p", { hasText: "pressed: a" })
-        ).toBeVisible();
       });
     });
 
@@ -39,12 +40,13 @@ test.describe("varying a component and varying again with a different toggle poi
         page
       }) => {
         await page.goto(fixtureURL);
-        await page.waitForTimeout(50);
-        await page.keyboard.down("n");
+        await expect(async () => {
+          await page.keyboard.down("n");
+          await expect(
+            page.locator("p", { hasText: "pressed: n" })
+          ).toBeVisible({ timeout: 100 });
+        }).toPass();
         await expect(locateWithinExample(page, "variant 2")).toBeVisible();
-        await expect(
-          page.locator("p", { hasText: "pressed: n" })
-        ).toBeVisible();
       });
     });
   });

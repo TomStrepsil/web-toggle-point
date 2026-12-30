@@ -106,7 +106,10 @@ export default defineConfig({
     {
       files: ["examples/**/playwright.spec.{js,ts}"],
       jsPlugins: ["eslint-plugin-playwright"],
-      rules: playwright.configs["flat/recommended"].rules
+      rules: {
+        ...playwright.configs["flat/recommended"].rules,
+        "playwright/max-nested-describe": ["warn", { max: 7 }]
+      }
     }
   ]
 });

@@ -19,6 +19,7 @@ This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 ### Changed
 
 - moved dependabot to weekly grouped PR
+- set [`playwright/max-nested-describe`](https://github.com/mskelton/eslint-plugin-playwright/blob/d7006d861f18b75050de02b00cfcfb8012d82165/docs/rules/max-nested-describe.md) to `{ "max": 7 }`, to match nesting in express tests
 
 ## [0.18.1] - 2026-12-30
 
