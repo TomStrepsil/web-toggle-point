@@ -14,6 +14,12 @@ N.B. See changelogs for individual packages, where most change will occur:
 
 This log covers the [monorepo](https://en.wikipedia.org/wiki/Monorepo).
 
+## [0.18.1] - 2026-12-30
+
+### Changed
+
+- the danger checks don't need changelog updates for [Dependabot](https://docs.github.com/en/code-security/dependabot) PRs, unless they change dependencies that are installed with a published package
+
 ## [0.18.0] - 2026-12-28
 
 ### Changed

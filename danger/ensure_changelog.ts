@@ -1,4 +1,5 @@
 import { gt } from "semver";
+import getManifestsWithoutChangelog from "./get_manifests_without_changelog";
 import getPackages from "./get_packages";
 
 interface ChangelogCheck {
@@ -93,11 +94,15 @@ const checkUnreleased = async ({
 schedule(async (resolve) => {
   const packages = await getPackages();
   const packageLocations = packages.map(({ location }) => location);
+  const exemptions = (await getManifestsWithoutChangelog(packages)).map(
+    (path) => `!${path}`
+  );
   await checkForNewVersion({
     fileMatches: [
       "**/*",
       `!{${packageLocations.join(",")}}/**/*`,
-      "!package-lock.json"
+      "!package-lock.json",
+      ...exemptions
     ],
     expectedChangeLogLocation: changeLogLocation,
     locationDescription: "the repo root"
@@ -105,7 +110,7 @@ schedule(async (resolve) => {
   for (const { location, name, private: isPrivate } of packages) {
     const checkChangelog = isPrivate ? checkForNewVersion : checkUnreleased;
     await checkChangelog({
-      fileMatches: [`${location}/**/*`],
+      fileMatches: [`${location}/**/*`, ...exemptions],
       expectedChangeLogLocation: `${location}/${changeLogLocation}`,
       locationDescription: `package "${name}"`
     });
