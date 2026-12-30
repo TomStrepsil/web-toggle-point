@@ -13,8 +13,8 @@ router.get("/", (_, response) => {
   </body>
 </html>`);
 });
-router.get("/images", (_, response) => {
-  return streamImage(response);
+router.get("/images", (_, response, next) => {
+  streamImage(response).catch(next);
 });
 
 export default router;

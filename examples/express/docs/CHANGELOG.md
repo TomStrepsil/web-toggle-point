@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.5] - 2026-12-30
+
+### Fixed
+
+- errors when fetching or streaming an image in the "animals" example, such as when the browser disconnects, were not handled. They are now passed to [Express](https://expressjs.com/)
+- the "animals" example no longer streams an image if the browser has already disconnected
+
 ## [0.4.4] - 2026-12-28
 
 ### Removed
