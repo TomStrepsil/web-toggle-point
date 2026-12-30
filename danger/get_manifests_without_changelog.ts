@@ -8,29 +8,29 @@ const dependencyFields = [
   "peerDependencies"
 ];
 
-const getExemptManifests = async (packages: Package[]) => {
+const getManifestsWithoutChangelog = async (packages: Package[]) => {
   if (danger.github?.pr.user.login !== "dependabot[bot]") {
     return [];
   }
 
   const manifests = [
-    { path: "package.json", exemptFields: dependencyFields },
+    { path: "package.json", fieldsWithoutChangelog: dependencyFields },
     ...packages.map(({ location, private: isPrivate }) => ({
       path: `${location}/package.json`,
-      exemptFields: isPrivate ? dependencyFields : developmentFields
+      fieldsWithoutChangelog: isPrivate ? dependencyFields : developmentFields
     }))
   ].filter(({ path }) => danger.git.modified_files.includes(path));
 
-  const exemptPaths = await Promise.all(
-    manifests.map(async ({ path, exemptFields }) => {
+  const paths = await Promise.all(
+    manifests.map(async ({ path, fieldsWithoutChangelog }) => {
       const changes = await danger.git.JSONDiffForFile(path);
-      const isExempt = Object.keys(changes).every((field) =>
-        exemptFields.includes(field)
+      const needsNoChangelog = Object.keys(changes).every((field) =>
+        fieldsWithoutChangelog.includes(field)
       );
-      return isExempt ? [path] : [];
+      return needsNoChangelog ? [path] : [];
     })
   );
-  return exemptPaths.flat();
+  return paths.flat();
 };
 
-export default getExemptManifests;
+export default getManifestsWithoutChangelog;

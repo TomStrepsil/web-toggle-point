@@ -1,5 +1,5 @@
 import { gt } from "semver";
-import getExemptManifests from "./get_exempt_manifests";
+import getManifestsWithoutChangelog from "./get_manifests_without_changelog";
 import getPackages from "./get_packages";
 
 interface ChangelogCheck {
@@ -94,7 +94,7 @@ const checkUnreleased = async ({
 schedule(async (resolve) => {
   const packages = await getPackages();
   const packageLocations = packages.map(({ location }) => location);
-  const exemptions = (await getExemptManifests(packages)).map(
+  const exemptions = (await getManifestsWithoutChangelog(packages)).map(
     (path) => `!${path}`
   );
   await checkForNewVersion({
