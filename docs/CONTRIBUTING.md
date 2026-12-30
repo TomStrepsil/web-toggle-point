@@ -109,6 +109,10 @@ Set the same `version` in the `package.json`, then run `npm install` to update `
 
 A breaking change is one that needs people working in this repo to do something differently, such as using a new version of Node or a renamed script. While the version is below `1.0.0`, increase the minor version for these.
 
+#### Dependabot updates
+
+PRs from [Dependabot](https://docs.github.com/en/code-security/dependabot) don't need changelog updates, unless they change the `dependencies`, `optionalDependencies` or `peerDependencies` of a package. Those affect people using the package, so push an entry for its `[Unreleased]` section to the PR.
+
 ## Opening a PR
 
 Once you're confident your branch is ready to review, open a PR against `main` on this repo.
